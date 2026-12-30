@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF9F5'/%3E%3Ccircle cx='15' cy='17' r='9' fill='none' stroke='%231F5B5E' stroke-width='2.6'/%3E%3Cpath d='M15 8v18M6 17h18' stroke='%231F5B5E' stroke-width='2.4'/%3E%3Crect x='21' y='5' width='7' height='7' rx='1' fill='%23C25934'/%3E%3C/svg%3E">
 <title>o-harness</title>
 <style>
 :root{--paper:#FAF9F5;--ink:#181715;--teal:#1F5B5E;--clay:#C25934;--rust:#A74020;--muted:#615E55;--line:#CECABF;--sand:#F3F0E8;--sage:#E6EEE9;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif}
@@ -17,69 +18,129 @@ button:hover:not(:disabled){border-color:var(--teal)}
 button[aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
 :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
 [data-node]:hover rect,[data-node]:focus-visible rect{stroke:var(--clay);stroke-width:4}
-.wrap{width:min(92%,1380px);margin:auto}
+.wrap{width:min(94%,1380px);margin:auto}
 header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:5}
 header .wrap,nav,.row,.brand,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header .wrap{height:72px}
-.brand{font:700 28px/1 var(--serif);letter-spacing:-1px;gap:11px}
-.brand i{position:relative;display:block;width:26px;height:26px;background:linear-gradient(90deg,transparent 41%,var(--teal) 41% 58%,transparent 58%),linear-gradient(transparent 42%,var(--teal) 42% 58%,transparent 58%);border:1.5px solid var(--teal);border-radius:50%}
-.brand i:after{content:"";position:absolute;background:var(--clay);width:8px;height:8px;right:-2px;top:-2px}
-nav{gap:clamp(16px,2.7vw,50px);font-size:14px;font-weight:550}
+header .wrap{height:62px}
+.brand{font:700 26px/1 var(--serif);letter-spacing:-1px;gap:11px}
+.brand i{position:relative;display:block;width:24px;height:24px;background:linear-gradient(90deg,transparent 41%,var(--teal) 41% 58%,transparent 58%),linear-gradient(transparent 42%,var(--teal) 42% 58%,transparent 58%);border:1.5px solid var(--teal);border-radius:50%}
+.brand i:after{content:"";position:absolute;background:var(--clay);width:7px;height:7px;right:-2px;top:-2px}
+nav{gap:clamp(14px,2.5vw,44px);font-size:14px;font-weight:550}
 nav a{display:flex;align-items:baseline;gap:7px}
 nav a[aria-current]{color:var(--rust)}
 nav span,small,.meta,figcaption,.tag{color:var(--rust);font:600 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
 #menu{display:none}
 #lang{border:0;border-left:1px solid var(--line);border-radius:0;background:none;font-weight:600}
-.hero{display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);align-items:center;column-gap:4%;padding:44px 0 58px}
-.hero figure{grid-area:1/2/3/3}
-.hero .intro{align-self:end}
-.hero aside{align-self:start;margin-top:28px}
-.meta:before{content:"";display:inline-block;width:33px;border-top:2px solid var(--clay);margin:0 12px 4px 0}
+.hero{padding:26px 0 42px}
+.hero-head{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:end;gap:28px 44px;margin-bottom:20px}
+.hero-copy p{color:#3F403B;font-size:clamp(16px,1.18vw,18px);line-height:1.58;max-width:none;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.cta{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:4px;font-size:14px;font-weight:600;border:1px solid var(--teal)}
+.cta.primary{background:var(--teal);color:#FFFFFF}
+.cta.primary:hover{background:#17474A;border-color:#17474A;color:#FFFFFF}
+.cta.ghost{background:transparent;color:var(--teal)}
+.cta.ghost:hover{border-color:var(--rust);color:var(--rust)}
+.hero-status{font-size:13px;color:var(--muted)}
+.hero-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.pillar{padding:14px 16px;background:#FFFDF8;border:1px solid var(--line);border-top:2.5px solid var(--teal);border-radius:4px}
+.pillar:nth-child(even){border-top-color:var(--clay)}
+.pillar .p-num{color:var(--rust);font:600 11px/1.2 var(--mono);letter-spacing:.08em}
+.pillar h4{font-family:var(--serif);font-size:16.5px;line-height:1.28;margin:6px 0 5px;color:var(--ink)}
+.pillar p{font-size:13.5px;line-height:1.48;color:#454540;margin:0;max-width:none}
+.hero-figure figure>.row{margin-bottom:8px}
+.meta:before{content:"";display:inline-block;width:30px;border-top:2px solid var(--clay);margin:0 10px 4px 0}
 h1,h2,h3,h4,p,figure{margin:0}
-h1,h2,h3,.big{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.038em;text-wrap:balance}
-h1{font-size:clamp(46px,4.75vw,74px);margin:22px 0}
+h1,h2,h3,.big{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.036em;text-wrap:balance}
+h1{font-size:clamp(36px,4.05vw,56px);margin:10px 0 0}
 em{font-weight:400;color:var(--rust)}
 :lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) h3{line-height:1.22;letter-spacing:.01em;font-weight:600}
 :lang(zh-CN) em{font-style:normal}
-h2{font-size:clamp(38px,4vw,64px);margin:18px 0}
-h3{font-size:clamp(28px,2.65vw,42px);margin:54px 0 22px}
+h2{font-size:clamp(34px,3.6vw,56px);margin:14px 0}
+h3{font-size:clamp(25px,2.4vw,36px);margin:46px 0 18px}
 h4{font-size:18px;line-height:1.4;margin-bottom:8px}
-p{max-width:72ch;margin:12px 0}
-.intro p:not(.note),.lead{color:#41423D;font-size:clamp(17px,1.36vw,21px);line-height:1.55}
+p{max-width:74ch;margin:12px 0}
+.lead{color:#41423D;font-size:clamp(17px,1.3vw,20px);line-height:1.58}
 .note,figcaption{font-size:14px;color:var(--muted);line-height:1.55}
-figcaption{font:14px/1.5 system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:12px 0 0}
+figcaption{font:14px/1.5 system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:10px 0 0}
 figure>.row{margin-bottom:10px;gap:8px}
 figure button{font-size:13px;padding:6px 11px;background:transparent}
 .drawing{border:1px solid #C5BFB2;border-radius:5px;background:var(--paper);min-width:0}
-.hero .drawing{box-shadow:0 10px 25px #4F382709}
+.hero .drawing{box-shadow:0 12px 28px #4F38270B}
 svg{display:block;width:100%;height:auto}
-.zoomed{overflow:auto;max-height:72vh;overscroll-behavior:contain}
+.zoomed{overflow:auto;max-height:76vh;overscroll-behavior:contain}
 .zoomed svg{min-width:var(--natural)}
-#inspector{border-top:2px solid var(--clay);font-size:15px;padding-top:16px}
-#inspector h4{margin-top:9px;font-size:21px}
-#inspector p{margin:7px 0}
+#inspector{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.65fr) minmax(0,1.55fr);gap:16px 26px;align-items:start;margin-top:16px;padding:18px 22px;background:#FFFDF8;border:1px solid var(--line);border-top:3px solid var(--clay);border-radius:5px;font-size:15px}
+#inspector small{display:block;margin-bottom:5px}
+#inspector h4{margin:4px 0;font-size:20px;font-family:var(--serif);line-height:1.25}
+#inspector .insp-sub{font:500 13px/1.4 var(--mono);color:var(--teal);margin:2px 0 0}
+#inspector p{margin:0;max-width:none;line-height:1.54}
+.insp-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.insp-badge{font:600 11px/1.2 var(--mono);padding:3px 7px;border-radius:3px;background:var(--sage);color:var(--teal);text-transform:uppercase;letter-spacing:.04em}
+.insp-badge.clean{background:#F6E6DB;color:var(--rust)}
 .limit{color:var(--rust)}
-[id]{scroll-margin-top:86px}section{scroll-margin-top:70px;border-top:1px solid var(--line);padding:82px 0}
+[id]{scroll-margin-top:78px}section{scroll-margin-top:62px;border-top:1px solid var(--line);padding:70px 0}
 section:nth-of-type(odd){background:var(--sand)}
-section>.wrap{max-width:1140px}
-section .lead{margin-bottom:38px;max-width:70ch}
-.split,.pair,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:22px 0}
+section>.wrap{max-width:1200px}
+#runtime>.wrap{max-width:1380px}
+section .lead{margin-bottom:30px;max-width:74ch}
+.layer-stack{display:flex;flex-direction:column;gap:18px;margin:26px 0 28px}
+.layer-card{display:grid;grid-template-columns:196px minmax(0,1fr);gap:22px 28px;padding:22px 26px;background:#FFFDF8;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:5px}
+.layer-card.l-ext{border-left-color:#7E786B}
+.layer-card.l-ctl{border-left-color:var(--teal)}
+.layer-card.l-adp{border-left-color:#3D726E}
+.layer-card.l-exe{border-left-color:#2F2E2A}
+.layer-card.l-sta{border-left-color:#536C5B}
+.layer-card.l-cln{border-left-color:var(--clay);background:#FDF6F0;border-color:#DFC4B5}
+.layer-head .l-code{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.layer-card.l-cln .layer-head .l-code{color:var(--rust)}
+.layer-head h4{font-family:var(--serif);font-size:21px;line-height:1.28;margin:7px 0 8px}
+.layer-head .l-zone{display:inline-block;font:600 11.5px/1.3 var(--mono);color:var(--muted);background:var(--sand);padding:3px 7px;border-radius:3px}
+.layer-card.l-cln .l-zone{background:#F3E0D3;color:var(--rust)}
+.layer-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 22px}
+.layer-col h5{font:700 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.layer-card.l-cln .layer-col h5{color:#8E4A2F}
+.layer-col p{font-size:14.5px;line-height:1.56;margin:0;max-width:none;color:#2E2E29}
+.inv-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:20px 0 12px}
+.inv-chip{padding:10px 10px;background:var(--paper);border:1px solid var(--line);border-radius:4px;font-size:12.5px;line-height:1.4}
+.inv-chip b{display:block;font:700 12px/1.3 var(--mono);color:var(--rust);margin-bottom:3px}
+.inv-chip span{color:#3E3E38}
+.ortho-box{margin-top:46px;padding-top:34px;border-top:2px solid var(--line)}
+.ortho-banner{padding:18px 22px;background:var(--sage);border-left:4px solid var(--teal);border-radius:4px;margin:14px 0 24px}
+.ortho-banner p{margin:0;max-width:none;font-size:15.5px;line-height:1.58;color:#1D2E2D}
+.zone-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 14px}
+.zbox{padding:14px 15px;border-radius:4px;border:1px solid var(--line);background:#FFFDF8}
+.zbox.frozen{background:var(--sage);border-color:#A8C2B9}
+.zbox.dynamic{background:#F9EFE8;border-color:#D9B39E}
+.zbox small{display:block;margin-bottom:4px;color:var(--teal)}
+.zbox.dynamic small{color:var(--rust)}
+.zbox strong{display:block;font-size:15px;margin-bottom:4px}
+.zbox p{font-size:13.5px;line-height:1.46;margin:0;max-width:none;color:#3F3F3A}
+.gear-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.gear-step{padding:13px 15px;background:var(--paper);border:1px solid var(--line);border-top:2.5px solid var(--teal);border-radius:4px}
+.gear-step.barrier{border-top-color:var(--clay);background:#FDF6F0}
+.gear-step small{display:block;margin-bottom:4px}
+.gear-step p{font-size:13.5px;line-height:1.46;margin:4px 0 0;max-width:none}
+.split,.pair,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:20px 0}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.panel,.out{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:5px}
+.panel,.out{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:5px}
 .panel p,.out p{margin-bottom:0}
 .out{background:var(--sage);border:0;border-left:3px solid var(--teal);margin-top:15px}
 .out h4,code,.tag{color:var(--teal)}
 code,pre{font:14px/1.65 var(--mono)}
 pre{margin:15px 0;padding:22px;background:#212A29;color:var(--paper);overflow:auto;max-height:500px}
-.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
-.scroll{overflow:auto;max-width:100%;margin:20px 0}
-table{border-collapse:collapse;font-size:15px;text-align:left;width:100%;line-height:1.5}
-th,td{padding:14px 18px 14px 4px;vertical-align:top;border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.scroll{overflow:auto;max-width:100%;margin:18px 0}
+table{border-collapse:collapse;font-size:14.5px;text-align:left;width:100%;line-height:1.52}
+th,td{padding:13px 16px 13px 4px;vertical-align:top;border-bottom:1px solid var(--line)}
 th{color:var(--teal);border-top:2px solid var(--teal)}
-td:first-child{width:24%;font:600 14px/1.6 var(--mono)}
-td:nth-child(2){max-width:46ch}
+td:first-child{width:22%;font:600 13.5px/1.55 var(--mono)}
+td:nth-child(2){max-width:44ch}
 .matrix{min-width:920px}
 .matrix td:first-child{width:14%}
+.compare td:first-child{width:18%}
+.compare td:nth-child(2){max-width:none}
+.compare tr.hl{background:var(--sage)}
+.compare tr.hl td:first-child{color:var(--teal)}
 details{padding:9px 0;border-bottom:1px solid var(--line)}
 summary{font-weight:600}
 .tree{font:14px/1.55 var(--mono);max-height:400px;overflow:auto}
@@ -93,33 +154,44 @@ summary{font-weight:600}
 #definitions article{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);padding:16px 0;gap:20px}
 #definitions article p{margin:0}
 footer{padding:28px 0;font-size:15px}
+@media(max-width:1120px){
+ .hero-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .layer-card{grid-template-columns:1fr;gap:14px}
+ .layer-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .inv-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .zone-strip,.gear-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #inspector{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #inspector>div:first-child{grid-column:1/-1}
+}
 @media(max-width:1050px){
- nav span{display:none}.hero{grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:3%}
- .hero aside{grid-column:1/-1}.hero{row-gap:0}.hero figure{grid-area:1/2}
+ nav span{display:none}
+ .hero-head{grid-template-columns:1fr;gap:14px}
  .grid{grid-template-columns:1fr}
 }
 @media(max-width:820px){
- header .wrap{height:60px;gap:8px}.brand{font-size:24px}.brand i{width:22px;height:22px}
+ header .wrap{height:58px;gap:8px}.brand{font-size:23px}.brand i{width:21px;height:21px}
  #menu{display:block;margin-left:auto;border:0}
- nav{display:none}nav.open{display:grid;position:absolute;top:60px;left:0;right:0;padding:24px 5%;background:var(--paper);border-bottom:1px solid var(--line)}
+ nav{display:none}nav.open{display:grid;position:absolute;top:58px;left:0;right:0;padding:22px 5%;background:var(--paper);border-bottom:1px solid var(--line)}
  nav span{display:inline}
  #lang,#menu{padding:6px 9px}
- .hero{display:block;padding:32px 0 40px}
- .wrap{width:90%}
+ .hero{padding:22px 0 32px}
+ .wrap{width:92%}
  .meta,small{font-size:11px}
- h1{font-size:clamp(39px,10vw,56px);margin:14px 0}
- .hero figure{margin-top:22px}
- .hero aside{margin-top:20px}
- section{padding:48px 0;scroll-margin-top:59px}
+ h1{font-size:clamp(31px,8.4vw,44px);margin:10px 0 0}
+ .hero-pillars,.layer-body,.inv-strip,.zone-strip,.gear-flow,#inspector{grid-template-columns:1fr;gap:10px}
+ .layer-card{padding:17px}
+ .pillar{padding:13px 14px}
+ #inspector{padding:15px 16px}
+ section{padding:46px 0;scroll-margin-top:58px}
  .pair,.split{grid-template-columns:minmax(0,1fr);gap:14px}
  .panel,.out{padding:17px}
- h3{margin-top:36px}
+ h3{margin-top:34px}
  .tabs button{padding:7px 10px;font-size:13px}
  pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;font-size:13px}
- table,.matrix,tbody,tr{display:block;min-width:0}
+ table,.matrix,.compare,tbody,tr{display:block;min-width:0}
  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  tr{border-top:1px solid var(--teal);padding:12px 0}
- td,td:first-child,.matrix td:first-child,td:nth-child(2){display:grid;grid-template-columns:31% minmax(0,1fr);gap:12px;padding:6px 0;width:100%;max-width:none;border:0}
+ td,td:first-child,.matrix td:first-child,.compare td:first-child,td:nth-child(2){display:grid;grid-template-columns:32% minmax(0,1fr);gap:12px;padding:6px 0;width:100%;max-width:none;border:0}
  td:before{content:attr(data-label);color:var(--teal);font:600 13px/1.5 system-ui,sans-serif}
  .tree{font-size:13px}
  #definitions article{display:block}
@@ -257,7 +329,7 @@ const network = {
     [58, 1316, 384, 196, 5],
     [510, 1316, 404, 196, 0],
     [938, 1316, 364, 196, 0],
-    [1370, 1316, 248, 196, 1],
+    [1370, 1316, 248, 196, 0],
     [1638, 1316, 224, 196, 2]
   ],
   links: [
@@ -605,10 +677,10 @@ function transitionTable(){
  ['CREATED / RUNNING ↔ WAIT_LOCAL_NODE','Queue until the bound node reconnects. Check cancellation first.~等待绑定节点重连，先检查是否取消。'],
  ['RUNNING ↔ PARKED','Suspend a Swarm seat until mentioned. Investigate after 180 seconds without progress.~会诊席位等点名，180 秒无进展触发巡检。'],
  ['RUNNING → DRAINING_GEAR → RUNNING','Drain steps, seal a receipt, advance epoch and fence, replace tool policy.~排空步骤、封存收据、递增档位代数与栅栏号、替换工具策略。'],
- ['RUNNING → AWAITING_DECISION','Seal the cursor and release compute. Resume on valid approval or cancel and refund on expiry.~封存游标并释放算力。有效批准后续跑，超时取消退款。'],
+ ['RUNNING → AWAITING_DECISION','Seal the cursor and release compute. Resume RUNNING on valid approval, or cancel and refund on expiry.~封存游标并释放算力。有效批准后恢复 RUNNING，超时取消并退款。'],
  ['RUNNING → VERIFYING','Freeze a complete handoff for independent checks.~冻结完整交接内容，送独立验收。'],
  ['VERIFYING → RUNNING','Return failed checks or open P0 findings with evidence.~未通过检查或存在未关闭的 P0 异议，带证据退回。'],
- ['VERIFYING / AWAITING_DECISION → COMPLETED','Require passed checks, no open P0 and final signed approval. Promote evidence and release the hold.~验收通过、无未关闭 P0 且最终签批后晋升证据并释放预留款。'],
+ ['VERIFYING → COMPLETED','Require passed V1–V3 checks and zero open P0 dissent records, then promote evidence and release the hold.~仅当 V1–V3 全部通过且无未关闭 P0 异议时晋升证据并释放预留款。'],
  [t('Any nonterminal','任意非终态')+' → REWINDING','Stop the old worker and restore both cursors. A fork creates a child Run.~停止旧写手并恢复双游标，分叉时创建子运行。'],
  ['→ CANCELLED','Abort or approval timeout. Revoke authority and release the hold.~中止或审批超时，撤权并释放预留款。'],
  ['→ BUDGET_ABORTED','Insufficient budget or turn limit reached. Stop spending.~预算不足或回合耗尽，停止消耗。']
@@ -686,7 +758,7 @@ const flows=[
  ['Independent checks~三关独立验收',[
  [1,3,'V1 scans the diff and runs pinned checks on an isolated tree.~V1 在隔离树中扫描差异并执行锁定检查。','VERIFYING · GateReceipt','Return any failed gate.~任一检查失败即退回。'],
  [1,3,'SpecTester writes V2 tests from the specification alone. A separate environment runs them against the candidate.~V2 盲测员只看规格编写用例，再由独立环境对候选版本执行测试。','artifacts · verify_receipt','403 on private patch access.~读取私有补丁返回 403。'],
- [3,2,'V3 sends the diff to a different model family and records disagreements. Final approval promotes evidence.~V3 由不同模型家族审查差异并记录分歧。最终签批后晋升证据。','dissent_records · DissentRecord','An open P0 returns the Run to RUNNING.~未关闭 P0 则退回 RUNNING。']]],
+ [3,2,'V3 sends the diff to a different model family and records disagreements. Passing V1–V3 with zero open P0 completes the Run and promotes evidence.~V3 由不同模型家族审查差异并记录分歧。V1–V3 全部通过且无未关闭 P0 后结项并晋升证据。','dissent_records · DissentRecord','An open P0 returns the Run to RUNNING.~未关闭 P0 则退回 RUNNING。']]],
  ['Memory & checks~记忆结晶',[
  [3,2,'Record a candidate with AnchorProvenance including file, lines, syntax digest and quote.~登记候选及 AnchorProvenance，包含文件、行范围、语法摘要与引文。','memory_anchors · CANDIDATE','Candidates stay out of Z2.~候选禁止进入 Z2。'],
  [1,2,'Only V1–V3 verified facts qualify. Recheck base_sha on startup and invalidate changed ranges on diff.~只接受通过三关的事实。启动时按 base_sha 复核，差异命中则标旧。','verified_status · STALE_NEEDS_REVERIFY','Quarantine mismatched facts.~隔离不匹配的事实。'],
@@ -715,7 +787,9 @@ const glossary=[
  ['0-Pod','零实例休眠','An approval wait after the sandbox has been destroyed.~销毁沙箱后等待审批的状态。'],
  ['Port','端口','A capability contract implemented by replaceable adapters.~由可替换适配器实现的能力契约。'],
  ['Bridge','协议桥','An external process that translates protocols.~负责协议翻译的外部进程。'],
- ['Plugin','业务插件','A pinned package of skills, roles, hooks or checks.~版本锁定的技能、角色、钩子或检查包。']
+ ['Plugin','业务插件','A pinned package of skills, roles, hooks or checks.~版本锁定的技能、角色、钩子或检查包。'],
+ ['Clean Room','洁净室','An isolated verification environment outside the writing tree.~物理脱离写手工作树的独立验真环境。'],
+ ['Locked Grader','锁定判分器','Read-only :ro evaluation script verified against a control-plane manifest.~以 :ro 只读挂载并对照控制面清单校验指纹的判分脚本。']
 ];
 
 const repos=[
@@ -794,18 +868,51 @@ const changes=[
  ['Share anchors~共享源码锚点','ContextMemoryPort','Switch local search to a shared index and rerun base checks. Z2 ordering stays fixed.~本地检索改接共享索引并重跑基线复核。Z2 排序不变。']
 ];
 function inspector(){
- const [name,,contract,limit]=overviewRows[state.node];
- return `<div class="row"><small>${t('Node contract','节点契约')} / ${num(state.node)}</small><code>${state.node<15?'0'+(1+Math.floor(state.node/3)):'V'} · ${t('Figure 1','图 1')}</code></div>
- <h4>${tr(name)}</h4>${paragraph(contract)}<p class="limit">${tr(limit)}</p>`
+ const [name,sub,contract,limit]=overviewRows[state.node];
+ const clean=state.node>=15;
+ const zoneLabel=clean?'V · '+t('Clean Room','独立洁净室'):'0'+(1+Math.floor(state.node/3))+' · '+tr(zones[0][Math.floor(state.node/3)]);
+ return `<div>
+  <div class="insp-meta"><small>${t('Node contract','节点契约')} ${num(state.node)}</small><span class="insp-badge${clean?' clean':''}">${zoneLabel}</span></div>
+  <h4>${tr(name)}</h4>
+  <p class="insp-sub">${tr(sub)}</p>
+ </div>
+ <div>
+  <small>${t('Contract & role','核心职责与契约')}</small>
+  <p>${tr(contract)}</p>
+ </div>
+ <div>
+  <small>${t('Trust boundary','禁止依赖与红线')}</small>
+  <p class="limit">${tr(limit)}</p>
+ </div>`
 }
 function cover(){
+ const pillars=[
+  ['01','One kernel, three profiles~一套内核，三种部署形态','The same L0 state machine and contracts drive local CLI worktrees, cloud-controlled local edge nodes, and zero-secret cloud sandboxes without changing workflow rules.~同一套状态机与契约驱动本机工作树、云控本地节点（代码留本机）与零密钥云端沙箱，切换底座不改业务规则。'],
+  ['02','Mechanical checks over prompts~机械治理替代口头提示词','CI import firewalls, PreToolUse exit-2 cages, V1 gates, immutable Mandates, and authoritative fencing enforce policy in code instead of relying on prompt reminders.~CI 依赖红线、PreToolUse 退出码 2 铁笼、V1 机械检查、不可变授权令与权威栅栏把规矩焊死在代码里。'],
+  ['03','Writer and judge isolated~写手与裁判物理隔离','V1 zero-token gates, patch-blind V2 SpecTester (403 on private diffs), cross-family V3 Reviewer, and :ro locked graders certify work outside the writing tree.~V1 零词元闸门、盲写 V2 测试员（403 屏蔽补丁）、跨家族 V3 审查员与 :ro 锁定判分器在环外收口，P0 异议直接阻断。'],
+  ['04','Stable context & anchored memory~稳前缀上下文与源码血缘记忆','A four-zone frame freezes Z1/Z2 for KV-cache hits and offloads outputs over 4 KB to artifact://. Anchored facts recheck base_sha and quarantine stale records.~四区帧冻结 Z1/Z2 保前缀缓存，超 4 KB 输出卸载至 artifact://；记忆绑源码锚点，启动复核 base_sha 失配即标旧。']
+ ];
  return `<div class="wrap hero">
- <div class="intro"><div class="meta">${t('Architecture guide','架构设计指南')}</div>
- <h1>${t('Who controls the <em>next step?</em>','谁能接手<br><em>下一步？</em>')}</h1>
- <p>${t('When one coding agent takes over from another, both may still have a copy of the code. In o-harness, a numbered lease decides who can act. A snapshot tells the next agent where to resume.','编程智能体交接时，新旧两端可能都持有代码副本。o-harness 用带编号的租约确定谁能继续操作，用快照告诉接手者从哪一步恢复。')}</p>
- ${caption('A reference design for local and cloud execution. All simulations run in this page.~这是一套面向本地与云端的参考设计。所有模拟都在本页完成。')}</div>
- ${figure(mapSvg(),'Figure 1  /  System architecture~图 1  /  系统总架构','Follow ①–⑥ from a request to independent verification. Select a node to inspect its contract and restrictions.~沿 ① 至 ⑥ 从请求读到独立验真。选择节点，查看契约与依赖红线。')}
- <aside id="inspector" aria-live="polite">${inspector()}</aside></div>`
+ <div class="hero-head">
+  <div>
+   <div class="meta">${t('Reference architecture · <span style="white-space:nowrap">o-harness</span>','全栈参考架构 · <span style="white-space:nowrap">o-harness</span>')}</div>
+   <h1>${t('Full-Stack Architecture for<br><em>Production Multi-Agent Engineering</em>','面向真实工程的<br><em>多智能体全栈架构框架</em>')}</h1>
+  </div>
+  <div class="hero-copy">
+   <p>${t('Single-process prompt wrappers lose control under concurrent agents, rate limits, privilege sprawl, and cloud isolation. o-harness separates execution into five layers plus an isolated clean room—uniting extensible surfaces, deterministic control, hook and zero-secret egress governance, isolated workers, transactional ledger and source-anchored memory, and ring-fenced verification on one kernel.','单进程提示词壳一旦面对多智能体并发、限流、越权与上云隔离，就会失控退化为黑盒脚本。o-harness 用「五层架构 + 独立洁净室」将接入生态、确定性控制面、钩子与零密钥出向网关、隔离执行面、同构账本与血缘记忆及环外验真物理分层，以同一内核支撑本机、云控本地节点与云沙箱。')}</p>
+   <div class="hero-actions">
+    <a class="cta primary" href="#architecture">${t('Explore 5-layer stack','精读五层架构')} ↓</a>
+    <a class="cta ghost" href="#runtime">${t('Three runtime profiles','三模全链路')} →</a>
+    <span class="hero-status">${t('Reference design · offline guide · oh CLI proposed','参考架构设计 · 本页零外链离线模拟 · 运行时与 oh 为规划态')}</span>
+   </div>
+  </div>
+ </div>
+ <div class="hero-pillars">${pillars.map(([n,h,p])=>`<article class="pillar"><span class="p-num">${n}</span><h4>${tr(h)}</h4><p>${tr(p)}</p></article>`).join('')}</div>
+ <div class="hero-figure">
+  ${figure(mapSvg(),'Figure 1  /  Five layers & isolated clean room (1600×1280)~图 1  /  五层架构与独立洁净室全景总图 (1600×1280)','Follow ①–⑥ from client intent through dispatch, hook checks, zero-secret lease egress, and snapshot sealing to independent verification. Click or use Enter on any node to inspect its contract below.~沿 ① 至 ⑥ 依次追踪请求、派单、钩子拦截、零密钥租约代填、快照封存与环外独立验真。点击或按回车选择任意节点，下方同步显示其契约与依赖红线。')}
+  <aside id="inspector" aria-live="polite">${inspector()}</aside>
+ </div>
+</div>`
 }
 function fileInfo(){
  const [path,task,limit]=repos[state.repo][state.file];
@@ -831,31 +938,76 @@ function radius(){
  return tabs('impact',changes.map(r=>r[0]),state.impact)+`<div class="out" aria-live="polite"><small>${t('Affected contract','涉及契约')}</small><h4>${name}</h4>${paragraph(result)}</div>`
 }
 function architecture(){
- return chapter(0,'Orthogonal by design~正交架构设计','A change of database should leave approval rules intact. The kernel makes that possible by deciding what must happen and leaving each external operation to a port with a narrow contract.~更换数据库时，审批规则应当保持原样。内核只决定下一步该做什么，每类外部操作交给一个职责明确的端口。',
- title('One kernel, six ports~一个内核与六个端口')+
- paragraph('INV-1 · L0 imports only contracts. It replays events with a command and an injected clock value. The same inputs produce the same state and outbox. Processes, database drivers, cloud and model SDKs, system clocks and channel fields stay outside.~INV-1 · L0 只依赖 contracts。内核用命令和外部传入的时间重放事件，同一组输入得到相同的状态与发件箱。进程、数据库驱动、云与模型 SDK、系统时钟和渠道字段都留在内核之外。')+
- table(['Port~端口','Responsibility~职责','Contract methods~契约方法'],[
- ['SurfacePort','Normalize requests and replay missing events.~归一化请求，补齐断线期间的事件。','normalizeInbound · pushLedgerDelta'],
- ['RunnerPort','Select a quota slot and run a turn.~选择配额槽位，执行一个回合。','selectQuotaSlot · startTurn'],
- ['SandboxPort','Own the workspace and capture its tree.~管理工作区，记录代码树。','allocate · snapshotTree'],
- ['StorePort','Commit effects and reserve funds.~提交状态与操作，预留预算。','commitTransition · reserveBudget'],
- ['ContextMemoryPort','Validate remembered facts against source.~对照源码复核历史事实。','queryVerifiedAnchors · reverifyAtBaseSha'],
- ['VerifierPort','Collect evidence outside the writing environment.~在写入环境之外收集证据。','runPatchBlindSpecTest · runCrossFamilyReview']
+ const layers=[
+  ['l-ext','Layer 01~第 1 层','Interfaces & Extensions~接入与可插拔插件生态层','Figure 1 · 01~图 1 · 01 区',
+   'Channel-specific card templates and IDE schemas leak into core logic when surfaces live inside the controller. Bundling domain skills with evaluation suites lets a plugin edit its own grader.~如果界面模板与编辑器协议直接塞进控制面，换一个聊天端或 IDE 就得重写核心逻辑；若把业务技能与判分题集捆在一个大仓里，插件改动还可能污染或篡改判分标准。',
+   'Web, TUI, IDE, and CLI clients submit intent and replay missed events via since_seq. SurfacePort implements OH Surface API v1 to normalize requests, verify signed approvals, and update one card per Task in place. PluginHost checks oh-plugins.lock (commit + SHA-256) before mounting external skills, roles, hooks, and gates, while oh-evals stays physically separate and read-only.~Web、TUI、IDE 与 CLI 客户端发送操作意图，断线后凭 since_seq 补齐增量；SurfacePort 通过 OH Surface API v1 归一化请求、核验审批签名并原地刷新单卡。PluginHost 在加载外部技能、角色、钩子与门禁前校验 oh-plugins.lock（提交与 SHA-256），oh-evals 物理独立只读挂载。',
+   'INV-5 · One rolling card per Task; signed actions bind principal_id, mandate_id, tree_hash, rev, nonce, and exp. Plugins can never disable built-in checks or write oh-evals.~INV-5 · 每项任务仅维护一张滚动主卡，审批签名绑定 principal_id、mandate_id、tree_hash、rev、nonce 与 exp；插件禁关内置防线，禁写 oh-evals。'],
+  ['l-ctl','Layer 02~第 2 层','Control Plane & 4-Zone Context Compiler~确定性控制面与四区上下文编译层','Figure 1 · 02~图 1 · 02 区',
+   'Mixing state transitions with databases, SDKs, or wall-clock time destroys deterministic replay. Injecting timestamps and full logs into every prompt busts KV-cache prefixes and spikes cost.~把状态迁移与数据库驱动、云套件或系统时钟混写在一起，内核就无法确定性重放和单测；每轮把时间戳和完整日志塞进系统提示词，则会直接击穿前缀缓存并放大成本。',
+   'L0 kernel is a pure reducer (events + command + injected clock → next state + outbox_effects) governing Mandates, the Run state machine, fencing tokens, DRAINING_GEAR switches, and verification verdicts. ContextCompiler builds the stable Z1–Z4 frame (frozen Z1/Z2, masked Z3, incremental Z4) and offloads outputs over 4 KB. apps/daemon (deployed as oh-controller in cloud) is the sole composition root and dispatches committed outbox work.~L0 纯内核以事件、命令和注入时间为输入，输出新状态与 outbox_effects，统一裁决授权令、状态机、栅栏、DRAINING_GEAR 切档与验真结果。ContextCompiler 编译 Z1–Z4 稳前缀帧并卸载超 4 KB 输出。apps/daemon（云端即 oh-controller）是唯一组装根，只负责装配适配器与分发已提交副作用。',
+   'INV-1 · L0 imports contracts only with injected time and zero I/O or channel fields. INV-6 · Z1 and Z2 stay timestamp-free and sorted by memory_id; offloaded excerpts keep head/tail 10 lines plus errors.~INV-1 · L0 仅依赖 contracts，时钟由外部注入，零 I/O 与渠道字段。INV-6 · Z1/Z2 禁含时间戳并按 memory_id 固定排序，卸载日志保留首尾各 10 行与报错上下文。'],
+  ['l-adp','Layer 03~第 3 层','Scheduling, Hook Cage & Zero-Secret DMZ Gateway~调度路由、钩子防线与零密钥 DMZ 网关层','Figure 1 · 03~图 1 · 03 区',
+   'Prompt reminders cannot stop a runaway agent from crossing paths or editing graders. Putting long-lived API keys inside containers exposes them to prompt injection, while stale workers overwrite newer runs.~口头提示词拦不住越权路径与假跑参数；把长期密钥放进容器环境变量会被提示词注入直接窃取；限流或失联后复活的旧工人还会覆盖新写手并造成并发透支。',
+   'RunnerPort unifies engine events onto 8 lifecycle hooks (pre_tool_use exits 2 on denial or parser failure) and selects quota slots through OH Quota Bridge API v1 with 429 fingerprint cooldown. SandboxPort manages isolated worktrees and snapshot cursors. Independently deployed oh-egress-proxy sits in the DMZ as the sole upstream exit: it verifies signed OH_RUN_LEASE tokens against active_fencing_token, reserves funds atomically before streaming, injects scoped credentials, and settles actual usage.~RunnerPort 将多引擎事件统一映射到 8 类生命周期钩子（pre_tool_use 越权与解析异常均以退出码 2 拒绝），经 OH Quota Bridge API v1 选号并冷却 429 指纹；SandboxPort 分配隔离工作树与游标快照。独立 DMZ 部署的 oh-egress-proxy 作为唯一出向口，核验签名租约与权威 active_fencing_token，流前原子预扣、代填限权凭证、流后精确结算。',
+   'INV-2 · Upstream keys stay in the proxy memory. INV-3 · Stale fence returns 409, lost authority fails closed with 503 (never trusting cache alone), and local takeover SIGKILLs the old process group first.~INV-2 · 上游密钥仅留代理内存。INV-3 · 旧栅栏返 409，权威账本失联一律 fail-closed 返 503（禁单靠缓存放行），单机换棒先 SIGKILL 旧进程组。'],
+  ['l-exe','Layer 04~第 4 层','Isolated Execution Data Plane~隔离执行数据面','Figure 1 · 04~图 1 · 04 区',
+   'Spawning agent subprocesses inside the controller kills active work during rolling deploys. Guessing agent state from terminal colors misfires, and direct sandbox access to databases breaks containment.~控制面直接托管子进程会在滚动发布时打断在跑任务；靠终端颜色猜忙闲极易误判；一旦沙箱可直连数据库、对象存储或上游公网，被注入攻破就会扩散到全平台。',
+   'Workers (local signed-in coding CLIs or headless cloud API loops) execute one scoped step under a short lease. oh-sidecar (~4 MB Go static binary, zero keys, depguard-blocked from importing proxy code) supervises the PTY ring buffer across controller restarts, emits explicit OSC 7501 status frames, reports over mTLS, and transfers large files via 60-second single-object presigned URLs. Model and Git traffic passes strictly through oh-egress-proxy; sandboxes never talk pod-to-pod.~执行工人（本地编程 CLI 或云端无头 API 循环）持短期租约执行授权单步。约 4 MB 零密钥 Go 守护 oh-sidecar（CI 硬禁导入代理代码）用环形缓冲保活伪终端并经 OSC 7501 显式回报状态，经 mTLS 对接控制面，大对象仅走 60 秒单对象预签名 URL。模型与 Git 流量强制走 oh-egress-proxy，沙箱间零直连。',
+   'INV-2 · Zero long-lived secrets, direct DB connections, or object-store credentials in sandboxes. Controller restarts never interrupt live PTY processes.~INV-2 · 沙箱零长期密钥、零直连数据库或对象存储凭证；控制面滚发不杀终端内正在执行的命令。'],
+  ['l-sta','Layer 05~第 5 层','Isomorphic Ledger, Staging Pointers & Anchored Memory~同构事务账本、暂存指针与源码血缘记忆层','Figure 1 · 05~图 1 · 05 区',
+   'In-memory state drops progress on disconnect; pasting 30 KB logs into messages explodes context; unanchored vector memories keep poisoning new sessions after refactors.~纯内存会话断线即丢；把数十 KB 日志和完整 diff 贴进对话会撑爆窗口；无源码来源与失效机制的向量记忆会在代码重构后反复向新会话投毒过期结论。',
+   'StorePort commits the next version, ordered events, idempotent outbox_effects, and budget entries in one ACID transaction across 12 isomorphic tables (SQLite WAL locally, PostgreSQL 16 in cloud). Staging separates shadow_tree_sha (restoring files without touching the developer’s Git index) from artifact:// (role-checked evidence with 7d local / 14d cloud TTL and 24h orphan sweep). ContextMemoryPort stores AnchorProvenance (path, lines, AST digest, quote) and rechecks base_sha at startup.~StorePort 在单事务内提交新版本、有序 events、幂等 outbox_effects 与预算流水（本地 SQLite WAL、云端 PostgreSQL 16，同构 12 表）。暂存层拆离 shadow_tree_sha（无污染还原文件树）与 artifact://（按角色鉴权，终态本地 7 天 / 云端 14 天、孤儿 24 小时回收）。ContextMemoryPort 为每条事实绑定 AnchorProvenance，启动按 base_sha 复核。',
+   'INV-6 · Active pointers stay pinned and keep raw logs out of context. INV-7 · Only V1–V3 verified facts enter default Z2; anchor mismatches mark STALE_NEEDS_REVERIFY and quarantine immediately.~INV-6 · 活跃期指针锁存，避免原文撑爆上下文。INV-7 · 仅经 V1–V3 验真的事实进默认 Z2，锚点失配立即标 STALE_NEEDS_REVERIFY 并隔离。'],
+  ['l-cln','Clean Room~独立洁净室','Ring-Fenced Triple Verification & Locked Grader~环外洁净室三重验真与只读锁死判分区','Figure 1 · V~图 1 · V 洁净室',
+   'When a writer grades its own patch, dry-run flags, tautological tests, and same-family blind spots slip through. Leaving grading scripts writable lets a candidate weaken its own benchmark.~若让写手自测自批，假跑参数、顺着错误实现凑的同构用例和同家族盲区都会漏网；若判分脚本或清单可被候选分支写入，系统甚至会自己降低验收门槛。',
+   'Physically separated from the writing tree in an isolated worktree or offline read-only pod. V1 runs zero-token mechanical checks (scope, secrets, native tests without bypass flags, pinned plugin gates). V2 SpecTester is blocked from private diffs/logs (403) and writes tests from the public specification alone. V3 Reviewer comes from a different model family and files structured DissentRecords. Regression scoring executes locked_grader.py with evals/ mounted :ro against a control-plane frozen_manifest.sha256.~与写手工作树物理隔离，运行在独立工作树或无网只读容器。V1 执行零词元机械检查（越界、密钥、去假跑原生测试、锁定插件门禁）；V2 盲测员被 403 屏蔽补丁与私有日志，仅凭公开规格写用例后离线跑候选树；V3 审查员强制来自另一模型家族并登记 DissentRecord。回归判分以 :ro 挂载 evals/ 并核验控制面固定 frozen_manifest.sha256（仅靠 0444 不足）。',
+   'INV-4 · Writer and verifiers live in separate environments; any open P0 DissentRecord blocks COMPLETED. INV-7 · Manifest pinned on the control plane; candidate branch can never supply or edit the grader.~INV-4 · 写手与裁判物理隔离，任一未关闭 P0 异议阻断结项。INV-7 · 基准清单固定在控制面，候选分支禁改判分器。']
+ ];
+ const invs=[
+  ['INV-1','L02 · pure kernel & clock~L02 · 纯内核与注入时钟'],
+  ['INV-2','L03/L04 · zero-key sandbox~L03/L04 · 零密钥沙箱'],
+  ['INV-3','L03 · fence & reserve~L03 · 权威栅栏与预扣'],
+  ['INV-4','V · isolated V1–V3~V · 写手裁判隔离'],
+  ['INV-5','L01 · single card & 0-Pod~L01 · 单卡防重放与休眠'],
+  ['INV-6','L02/L05 · stable Z1/Z2~L02/L05 · 稳前缀与卸载'],
+  ['INV-7','L05/V · anchors & :ro~L05/V · 血缘记忆与锁死判分']
+ ];
+ return chapter(0,'Five layers and an isolated clean room~五层架构与独立洁净室全景精讲','Figure 1 is the whole architecture—not a collection of port wrappers. Read the stack top to bottom to see what problem each layer solves, how its components coordinate, and which invariant keeps the boundary intact.~图 1 才是 o-harness 的架构本体——绝不是一堆端口包装壳。自上而下逐层读完，就能看清每一层解决什么工程痛点、核心组件如何协同，以及守住哪条硬不变量。',
+ '<div class="layer-stack">'+layers.map(([cls,code,name,zone,pain,how,inv])=>`<article class="layer-card ${cls}">
+  <div class="layer-head"><div class="l-code">${tr(code)}</div><h4>${tr(name)}</h4><span class="l-zone">${tr(zone)}</span></div>
+  <div class="layer-body">
+   <div class="layer-col"><h5>${t('Pain point solved','解决什么工程痛点')}</h5><p>${tr(pain)}</p></div>
+   <div class="layer-col"><h5>${t('Components & coordination','核心组件与协同')}</h5><p>${tr(how)}</p></div>
+   <div class="layer-col"><h5>${t('Enforced invariants','守住哪条硬不变量')}</h5><p>${tr(inv)}</p></div>
+  </div>
+ </article>`).join('')+'</div>'+
+ '<div class="inv-strip">'+invs.map(([k,v])=>`<div class="inv-chip"><b>${k}</b><span>${tr(v)}</span></div>`).join('')+'</div>'+
+ '<div class="ortho-box" id="orthogonality">'+
+ title('Why orthogonal: decoupling, three extension tiers, and four repos~为什么叫「正交」：层间解耦机制、三层扩展与四仓信任边界')+
+ `<div class="ortho-banner"><p>${t('The five layers and isolated clean room above are the capability stack itself. The six internal Ports, external Protocol Bridges, and pinned Plugins below are simply the engineering seams that decouple those layers—so swapping a database, runtime, or client leaves the kernel and workflow rules untouched.','上面五层架构与独立洁净室是系统能力本体；下面常说的 6 个内部 Port 接口、外部协议 Bridge 与锁定 Plugin，只是让这五层代码彼此解耦、换底座不改内核的工程手段——o-harness 远不止 Port。')}</p></div>`+
+ table(['Port~端口','Layer served~服务哪一层','Responsibility~职责','Contract methods~契约方法'],[
+  ['SurfacePort','01 · Interfaces~01 · 接入层','Normalize requests, sign decisions, and replay missing events.~归一化请求、验签审批，补齐断线期间事件。','normalizeInbound · pushLedgerDelta'],
+  ['RunnerPort','03 · Adapters~03 · 调度与防线层','Map 8 hooks, select quota slots, and run turns.~映射 8 类钩子，选择配额槽位并执行回合。','selectQuotaSlot · startTurn'],
+  ['SandboxPort','03/04 · Execution~03/04 · 执行面','Allocate isolated workspaces and capture tree cursors.~分配隔离工作树或沙箱并记录代码树游标。','allocate · snapshotTree'],
+  ['StorePort','05 · Ledger~05 · 持久化状态层','Commit events, outbox effects, and budget holds atomically.~单事务提交事件、发件箱与预算预留。','commitTransition · reserveBudget'],
+  ['ContextMemoryPort','05 · Memory~05 · 血缘记忆层','Recheck source anchors against base_sha.~对照源码基线 base_sha 复核历史事实。','queryVerifiedAnchors · reverifyAtBaseSha'],
+  ['VerifierPort','V · Clean Room~V · 洁净室','Collect V1–V3 evidence outside the writing tree.~在写手工作树之外收集 V1–V3 独立证据。','runPatchBlindSpecTest · runCrossFamilyReview']
  ])+
- title('Four dependency rings~四圈依赖防火墙')+
- paragraph('The five layers in Figure 1 describe traffic at runtime. These four rings describe which code may depend on which package. Only apps/daemon wires the components together.~图 1 的五层展示运行时流量走向。这里的四圈约束代码可以导入哪些包。只有 apps/daemon 负责把组件组装在一起。')+
- table(['Ring~圈层','Allowed dependency~允许的依赖','Boundary~禁止跨越的边界'],[
- ['0 · kernel','contracts','Decisions use no external I/O.~决策过程不进行外部读写。'],
- ['1 · ContextCompiler','contracts','The compiler never imports the kernel.~编译器不导入内核。'],
- ['2 · Ports~2 · 六个端口','contracts','Adapters cannot import another port’s internals or mix local and cloud packages.~适配器不能引用其他端口的内部实现，本地包和云端包也不能互引。'],
- ['3 · DMZ','oh-egress-proxy','The proxy runs separately. The sandbox sidecar cannot import proxy code.~代理独立运行，沙箱边车禁止导入代理代码。']
+ title('Four dependency rings & three extension tiers~四圈依赖防火墙与三层扩展')+
+ table(['Ring~圈层','Allowed dependency~允许依赖','Boundary~禁止跨越边界'],[
+  ['0 · kernel','contracts','Pure deterministic decisions; zero external I/O or wall clock.~纯确定性决策，零外部读写与系统时钟。'],
+  ['1 · ContextCompiler','contracts','Never imports the kernel or queries storage directly.~不导入内核，不直查数据库。'],
+  ['2 · Ports~2 · 六个端口','contracts','Adapters cannot cross-import other ports or mix local/cloud packages.~适配器禁互引其他端口内部，本地与云端包禁互引。'],
+  ['3 · DMZ','oh-egress-proxy','Runs independently; sandbox sidecar cannot import proxy code.~独立进程部署，沙箱边车禁导入代理代码。']
  ])+
- '<div id="blast">'+title('Change radius simulator~变更爆炸半径模拟器')+caption('Choose a change to see which adapter needs work and what to retest.~选择一个变更，查看需要调整的适配器与复测范围。')+'<div id="impact">'+radius()+'</div></div>'+
- title('Where does an extension belong?~扩展应该放在哪一层？')+
- cards([['Port~端口','A port defines what the host needs. StorePort can persist the same transition in SQLite or PostgreSQL.~端口定义宿主需要的能力。StorePort 可以把同一次状态迁移写入 SQLite 或 PostgreSQL。'],
- ['Bridge~协议桥','A bridge translates an external protocol. An external quota service selects accounts without embedding provider logic in L0.~协议桥翻译外部协议。外部配额服务负责选号，L0 无需知道供应方的细节。'],
- ['Plugin~插件','A plugin adds domain skills, roles or gates. PluginHost verifies its SHA-256 against oh-plugins.lock before loading it.~插件添加领域技能、角色或门禁。加载前，插件宿主对照 oh-plugins.lock 校验 SHA-256。']])+
- title('Four proposed repositories~四个核心仓的目录设计')+caption('Explore the proposed file specifications. Clients, quota bridges and domain plugins live outside these four repositories.~展开目录查看规划中的文件规格。客户端、配额桥和领域插件独立于四个核心仓。')+'<div id="repo">'+tree()+'</div>')
+ cards([
+  ['Port~端口','Defines an internal capability seam inside oh-core. Swap SQLite for PostgreSQL 16 or local worktree for cloud sandbox by switching profile.~定义 oh-core 内部底座契约，按部署模式在 SQLite 与 PG 16、本地工作树与云沙箱间互斥替换。'],
+  ['Bridge~协议桥','External process (any language) translating a third-party protocol: quota services, chat clients, or code indexes. Process-isolated with timeout circuit breakers.~仓外独立进程（不限语言）负责翻译外部协议，如配额池、聊天端或既有索引库，进程隔离并受超时熔断保护。'],
+  ['Plugin~业务插件','Domain skills, roles, hooks, and zero-token gates pinned by commit and SHA-256 in oh-plugins.lock. Cannot disable built-in checks or edit oh-evals.~业务领域技能、角色、钩子与零词元门禁包，经 oh-plugins.lock 锁摘要按需加载，禁关内置检查、禁改 oh-evals。']
+ ])+
+ '<div id="blast">'+title('Change radius simulator~变更爆炸半径模拟器')+caption('Choose a change to verify which adapter moves and which contract stays frozen.~选择一个变更，查看需要调整的适配器与保持不变的契约。')+'<div id="impact">'+radius()+'</div></div>'+
+ title('Four core repositories by trust boundary~按信任边界拆分的四个核心仓')+caption('Inspect proposed file specifications. External UIs (oh-ui-*), quota bridges (oh-quota-*), and domain plugins live in independent repositories outside these four.~展开目录查看规划文件规格。外部界面、配额桥与业务插件均位于四个核心仓之外。')+'<div id="repo">'+tree()+'</div></div>')
 }
 function hookBus(){
  const id='hooks';
@@ -892,20 +1044,31 @@ function guards(){
  return canvas(id,1160,396,s,'Three mechanical checks~三道机械防线')
 }
 function capabilities(){
- return chapter(1,'Four capability domains~四大能力域','Once the interfaces are fixed, the next question is when a decision takes effect. Each domain below owns a different moment in the life of a Run.~端口分工明确后，还要确定约束在哪一刻生效。下面四个能力域分别负责执行、交接、上下文和验收。',
- title('I. Enforce policy at the tool boundary~一、在工具调用边界执行规则')+
- paragraph('RunnerPort maps each engine’s native events onto the same eight hooks. The process wrapper supplies missing start and end events. If an engine lacks a pre-tool hook, read-only roles require a read-only mount.~RunnerPort 把不同引擎的事件映射到八个统一钩子。缺失的首尾事件由进程包装器补发。引擎缺少调用前钩子时，只读角色必须使用只读挂载。')+
- figure(hookBus(),'Lifecycle  /  8 events~生命周期  /  八个事件','Mandatory checks run alongside pinned domain hooks. A plugin cannot turn off the baseline.~内置检查与锁定的领域钩子共同生效，插件不能禁用底线规则。')+hooks()+
- title('II. Transfer authority between agents~二、在智能体之间交接权限')+
- paragraph('Board queues independent changes. Lead coordinates edits to shared files. Swarm invites read-only specialists and parks idle seats until mentioned. Only a human or Lead can select a gear allowed by the Mandate.~看板模式排队处理独立改动，主控模式协调共享文件上的修改，会诊模式让多名专家只读讨论，空闲席位等点名再唤醒。只有人或主控能选择授权令允许的档位。')+
- paragraph('DRAINING_GEAR waits for the active step to finish. The kernel records a receipt in Z4, advances gear_epoch and the fence together, then installs new tool rules. A returning worker cannot spend against its old lease.~切档先进入 DRAINING_GEAR，等当前步骤结束。内核把收据写进 Z4，同步递增 gear_epoch 和栅栏号，再替换工具规则。旧工人重连后不能凭原租约继续消费。')+
- title('III. Keep context reproducible~三、让上下文可以复现')+
- paragraph('INV-6 · Each Run freezes rules and roles in Z1 and verified facts ordered by memory_id in Z2. Timestamps and mid-run updates would invalidate this reusable prefix. Z3 masks old observations, while Z4 receives messages, changes of gear and stale notices.~INV-6 · 每次运行把规则和角色冻结在 Z1，把按 memory_id 排序的已验证事实冻结在 Z2。时间戳和中途重排会破坏这段可复用前缀。Z3 遮蔽陈旧观测，Z4 接收新消息、切档收据和标旧通知。')+
- paragraph('Tool output over 4 KB moves to artifact://. The frame retains the first and last ten lines and the context around errors, so an agent can request just the missing range.~超过 4 KB 的工具输出卸载到 artifact://。上下文保留首尾各十行和错误附近的内容，智能体可以按需读取缺失的行。')+
- title('IV. Separate evidence from implementation~四、让验收证据独立于实现')+
- paragraph('INV-4 · V1 reruns checks on the sealed tree. V2 gives SpecTester only the public specification, then runs its tests offline against the candidate. V3 assigns the diff to a different model family. Reviewers record disagreements in DissentRecord. An open P0 returns the work for repair.~INV-4 · V1 在封存树上重跑检查。V2 仅向盲测员提供公开规格，待其写好测试，再离线检验候选代码。V3 把差异交给另一模型家族审查。分歧记入 DissentRecord，未关闭的 P0 会触发返工。')+
- paragraph('INV-7 · Only facts verified by all three stages qualify for default Z2. AnchorProvenance records the source location, quote and syntax digest. At startup the host checks each anchor against base_sha and marks mismatches STALE_NEEDS_REVERIFY.~INV-7 · 只有通过三关的事实才有资格进入默认 Z2。AnchorProvenance 记录源码位置、引文和语法摘要。宿主在启动时按 base_sha 复核，失配条目标记为 STALE_NEEDS_REVERIFY。')+
- paragraph('Recurring findings can become deterministic checks. A trusted host or isolated verification pod runs locked_grader.py with evals/ mounted :ro. The control plane holds frozen_manifest.sha256 so a candidate cannot change its own scoring baseline.~反复出现的问题可以沉淀为确定性检查。可信宿主或独立验证实例以 :ro 挂载 evals/，隔离执行 locked_grader.py。控制面保管 frozen_manifest.sha256，候选代码无法改写自己的判分基准。'))
+ return chapter(2,'Core engineering mechanisms~核心工程机制深潜','Beyond layer boundaries, five deterministic mechanisms govern every moment of a Run: switching collaboration gear at safe step boundaries, enforcing hooks and three lines of defense, rewinding tree and transcript together, preserving stable context prefixes with anchored memory, and verifying patches in a clean room.~划清五层边界之后，五套确定性机制贯穿一次运行的每个关键时刻：步边界安全切档、8 钩子总线与三道防线、影子 Git 双撤回、四区稳前缀与血缘记忆结晶，以及洁净室独立验收。',
+ title('I. Three-gear collaboration & DRAINING_GEAR switching~一、三档协同与 DRAINING_GEAR 步边界切档')+
+ paragraph('Board queues independent changes in parallel. Lead coordinates edits across shared files. Swarm invites read-only specialists onto a whiteboard and parks idle seats at zero tokens until mentioned. The Mandate locks initial_gear and allowed_gears; only a human or Lead may request a switch, and the Board scheduler can only emit a suggestion.~看板模式并行排队处理独立改动，主控模式协调共享文件修改，会诊模式召集专家只读讨论，空闲席位进入 PARKED 零词元等待点名。授权令锁定 initial_gear 与 allowed_gears，仅人类或主控可申请切档，看板调度器只能建议升档。')+
+ '<div class="gear-flow">'+[
+  ['Step 1 · Guard~第 1 步 · 权限校验','Verify actor role (Lead or human) and Mandate.allowed_gears; enter DRAINING_GEAR.~校验调用者身份与允许档位白名单，进入 DRAINING_GEAR 排空态。',false],
+  ['Step 2 · Drain~第 2 步 · 步边界排空','Stop assigning new steps, wait for active work to finish, and seal shadow_tree_sha.~停止派发新步，等待在跑步骤结束并封存 shadow_tree_sha。',true],
+  ['Step 3 · Receipt~第 3 步 · 铸造精简收据','Write GearSwitchReceipt (pointers + summary) into Z4 without replaying old chat logs.~将精简 GearSwitchReceipt 写入 Z4，不灌旧群聊全文、不击穿 Z1/Z2。',false],
+  ['Step 4 · Rotate~第 4 步 · 同步递增换笼','Increment gear_epoch and active_fencing_token together, retire old leases, swap tool rules.~同步递增档位代数与栅栏号，吊销旧席位租约并切换 PreToolUse 铁笼。',true]
+ ].map(([s,p,b])=>`<div class="gear-step${b?' barrier':''}"><small>${tr(s)}</small><p>${tr(p)}</p></div>`).join('')+'</div>'+
+ title('II. 8-event lifecycle hook bus & three lines of defense~二、8 事件钩子总线与三道机械防线')+
+ paragraph('RunnerPort maps each engine’s native events onto the same eight lifecycle hooks. A process wrapper supplies missing start and end events; if an engine lacks a pre-tool hook, read-only roles require a read-only mount.~RunnerPort 将不同引擎的原生事件映射到同一套八事件钩子总线。缺失的首尾事件由外层进程包装器补发；若引擎缺少调用前钩子，只读角色必须降级为只读挂载。')+
+ figure(hookBus(),'Lifecycle  /  8 events~生命周期  /  八个事件','Mandatory baseline checks run alongside pinned plugin hooks. No plugin can turn off the baseline.~内置底线检查与锁定插件钩子串联生效，任何插件不得禁用基线规则。')+hooks()+
+ title('III. Shadow Git & Dual Rewind~三、影子 Git 与代码对话双撤回')+
+ paragraph('Every sealed step stores a shadow_tree_sha cursor in a separate Git object store borrowing objects via alternates with a temporary GIT_INDEX_FILE—never touching HEAD or the developer’s staging area. On Dual Rewind, the host stops the old worker first, restores shadow_tree_sha, and cuts a transcript copy at the paired line (forking starts a child Run). If an engine lacks line-addressable history, it restarts cleanly from the restored tree and a ledger summary.~每个封存步都在独立影子对象库（via alternates 借对象与临时 GIT_INDEX_FILE）记录 shadow_tree_sha，绝不改动 HEAD 或开发者暂存区。触发 Dual Rewind 时，宿主先停旧工人，再恢复代码树并把对话副本截断到配对行（分叉则创建子运行）；不支持逐行截断的引擎从还原树与账本摘要重起干净会话。')+
+ title('IV. Four-zone stable prefix & AnchorProvenance memory~四、四区稳前缀上下文与 AnchorProvenance 记忆')+
+ '<div class="zone-strip">'+[
+  ['Z1 · Frozen~Z1 · 冻结区','Rules & roles~规章与角色','Zero timestamps or random IDs. Reused identically across turns.~零时间戳与随机 ID，同一次运行内逐轮原样复用。',true],
+  ['Z2 · Frozen~Z2 · 冻结区','Verified facts~已验真锚定记忆','Sorted by memory_id at Run start. Rechecked against base_sha.~启动时按 memory_id 固定排序冻结，按 base_sha 复核。',true],
+  ['Z3 · Masked~Z3 · 掩码区','History & excerpts~历史与掩码观测','Old long outputs turn into deterministic masks; >4 KB moves to artifact://.~旧长输出替换为确定性占位，超 4 KB 卸载到 artifact://。',false],
+  ['Z4 · Append~Z4 · 增量区','Turn delta~本轮增量消息','New messages, GearSwitchReceipt, and mid-run stale notices land here.~新指令、切档收据与标旧通知仅进此区，不击穿前缀缓存。',false]
+ ].map(([tag,h,p,f])=>`<div class="zbox ${f?'frozen':'dynamic'}"><small>${tr(tag)}</small><strong>${tr(h)}</strong><p>${tr(p)}</p></div>`).join('')+'</div>'+
+ paragraph('INV-6 · Tool output over 4 KB moves to artifact:// while keeping the first and last ten lines plus error context in view, so agents pull missing line ranges on demand without blowing the context window.~INV-6 · 超过 4 KB 的工具输出卸载到 artifact://，上下文保留首尾各十行与报错附近片段，智能体按需拉取缺失行段。')+
+ paragraph('INV-7 · Unverified guesses stay CANDIDATE and cannot enter default Z2. Only V1–V3 verified facts carrying AnchorProvenance (file, line range, AST digest, quote) qualify. At startup the host rechecks base_sha and marks mismatches STALE_NEEDS_REVERIFY. Recurring failures climb the crystallization ladder: observation note → reusable skill → zero-token deterministic check verified by locked_grader.py mounted :ro.~INV-7 · 未验真猜测仅标 CANDIDATE 不进默认 Z2。仅经 V1–V3 验真且带 AnchorProvenance（路径、行范围、AST 摘要、引文）的事实可入 Z2，启动按 base_sha 复核失配即标 STALE_NEEDS_REVERIFY。重复返工按结晶梯升格：观察笔记 → 复用技能 → 经只读 locked_grader.py 校验的零词元门禁。')+
+ title('V. Clean-room triple verification~五、洁净室三重独立验收')+
+ paragraph('INV-4 · V1 inspects the sealed tree without tokens. V2 SpecTester sees only public specifications (403 on private diffs/logs) and writes tests executed offline against the candidate. V3 Reviewer comes from a different model family and writes DissentRecords. An open P0 blocks COMPLETED. A trusted host or isolated pod runs locked_grader.py with evals/ mounted :ro against the control-plane frozen_manifest.sha256.~INV-4 · V1 零词元复查封存树；V2 盲测员仅看公开规格（读补丁与私有日志返 403）写用例后离线跑候选树；V3 审查员来自另一模型家族并登记 DissentRecord，未关闭 P0 阻断结项。可信宿主或隔离 Pod 以 :ro 挂载 evals/ 并核验控制面固定 frozen_manifest.sha256。'))
 }
 const modes=['local','hybrid-edge','cloud'];
 function panorama(){
@@ -955,9 +1118,9 @@ function simulate(){
  tabs('simulation',scenarios[mode],simulation)+`<div class="out" aria-live="polite"><h4>${result[0]}</h4>${paragraph(result[1])}</div>`
 }
 function runtime(){
- return chapter(2,'Where the code runs~三模运行时与安全边界','The same controller can delegate to a laptop or an isolated cloud worker. The choice determines where credentials live, how a task survives a disconnect and which machine may restore its files.~同一套控制逻辑可以把任务交给本机，也可以交给隔离的云端工人。部署模式决定凭证放在哪里、断线后如何续跑，以及哪台机器可以恢复文件。',
+ return chapter(1,'Three runtime profiles & multi-machine chain~三种部署形态与多机全链路','The same kernel and controller run across laptops, paired edge nodes, and isolated cloud workers. The chosen profile determines where credentials live, how work survives disconnects, and which machine restores source trees.~同一套内核与控制面可运行于个人电脑、配对本地节点和隔离云端沙箱。部署形态决定凭证驻留位置、断线后的恢复方式以及由哪台机器还原源码树。',
  '<div id="owner">'+panorama()+'</div>'+
- title('Three deployment profiles~三种部署模式')+'<div id="mode">'+simulate()+'</div>'+
+ title('Three deployment profiles~三种部署形态')+'<div id="mode">'+simulate()+'</div>'+
  title('What crosses the sandbox boundary?~什么可以穿过沙箱边界？')+
  paragraph('INV-2 · A cloud sandbox holds no persistent secrets and has no direct database or object storage access. The sidecar reports over mutual TLS. For a large object the controller issues a single-object, 60-second signed URL. Model and Git traffic must pass through oh-egress-proxy with an Ed25519-signed OH_RUN_LEASE.~INV-2 · 云沙箱没有长期密钥，不能直连数据库或对象存储。边车通过双向认证连接上报状态。传输大文件时，控制面签发仅限单个对象的 60 秒预签名地址。模型和 Git 请求持 Ed25519 签名的 OH_RUN_LEASE，经 oh-egress-proxy 转发。')+
  paragraph('INV-3 · Before starting a stream, the proxy checks the lease against active_fencing_token in PostgreSQL 16 and atomically reserves the budget. It settles actual use after the stream. A stale fence returns 409. Losing the authoritative ledger closes the route with 503, even if a cache survives.~INV-3 · 代理在开流前对照 PostgreSQL 16 权威账本的 active_fencing_token 核验租约，原子预扣预算，结束后按实际用量结算。栅栏过期返回 409。权威库失联时，即使缓存仍在，也会拒绝放行并返回 503。')+
@@ -981,11 +1144,11 @@ function stateGraph(){
  [[1008,96],[1008,174]],[[144,96],[144,174]],[[624,96],[624,116],[216,116],[216,174]],
  [[668,96],[668,140],[432,140],[432,174]],[[720,96],[720,174]],
  [[796,96],[796,120],[862,120],[862,270],[752,270],[752,316]],
- [[844,348],[884,348]],[[844,362],[868,362],[868,252],[1008,252],[1008,238]],
+ [[844,348],[884,348]],
  [[596,78],[574,78],[574,291],[144,291],[144,316]],[[574,291],[432,291],[432,316]]
  ];
  const body=cells.map(([x,y,s,k])=>box(x,y,248,64,[s],k,19)).join('')+
- routes.map((p,i)=>edge(id,p,[9,10,13].includes(i)?1:0,i>=11,[5,6,7,8,9,12].includes(i))).join('');
+ routes.map((p,i)=>edge(id,p,[9,10,12].includes(i)?1:0,i>=11,[5,6,7,8,9,11].includes(i))).join('');
  return canvas(id,1152,412,body,'Run transitions~运行状态迁移')
 }
 function wire(){
@@ -1005,7 +1168,7 @@ function rulePanel(){
 function contracts(){
  return chapter(3,'The record of a Run~数据模型与协议契约','A Task is a request. Each attempt has its own Run, event sequence, leases and budget entries. The immutable Mandate sets the permitted paths, gears and spending limit before any agent starts.~任务代表一项需求。每次执行都有独立的运行记录、事件序列、租约和预算分录。在智能体启动前，不可变的授权令已经限定可改路径、协作档位和费用上限。',
  title('How a Run changes state~运行状态机')+
- figure(stateGraph(),'Run  /  State transitions~运行  /  状态迁移','Double arrows show a return path. Approval can resume execution or conclude a verified Run. Expiry cancels it. Rewind is available from every nonterminal state.~双向箭头表示可以返回。批准后可恢复执行，已验真并完成终审的运行也可结项。超时则取消。任一非终态均可撤回。')+
+ figure(stateGraph(),'Run  /  State transitions~运行  /  状态迁移','Double arrows show a return path. Approval resumes RUNNING; timeout moves to CANCELLED. Only VERIFYING enters COMPLETED once checks pass. Rewind is available from every nonterminal state.~双向箭头表示可返回路径。批准后恢复 RUNNING，超时进入 CANCELLED。仅 VERIFYING 验真通过且无未关闭 P0 后进入 COMPLETED。任一非终态均可撤回。')+
  paragraph('A rewind stops the worker first. It restores shadow_tree_sha and cuts a transcript copy at the paired line. A fork gets a new Run. Engines without line-addressable history restart from the tree and a ledger summary.~双撤回先停止工人，再恢复 shadow_tree_sha，把对话副本截到游标配对的那一行。分叉会创建新运行。引擎不支持按行截断时，从代码树和账本摘要重新启动会话。')+
  title('Contract reference~契约参考')+
  paragraph('OH Surface API v1 and OH Quota Bridge API v1 are open contracts defined by o-harness for its own integrations. Neither is an industry standard.~OH Surface API v1 与 OH Quota Bridge API v1 都是 o-harness 框架内部定义的开放契约，非外部公认行业标准。')+
@@ -1016,36 +1179,40 @@ function definitions(q=''){
  return glossary.filter(([en,zh,s])=>[en,zh,tr(s)].join(' ').toLowerCase().includes(q.trim().toLowerCase())).map(([en,zh,s])=>`<article><h4>${t(en,zh+' · '+en)}</h4>${paragraph(s)}</article>`).join('')||caption('No matching term.~没有匹配的术语。')
 }
 function roadmap(){
- return chapter(4,'What remains to be built~实施路线与工程代价','A laptop replay test cannot predict what concurrent cloud workers will do. Each phase adds a failure mode to test before deployment.~单机重放通过后，还要验证多个云端工人同时操作时的行为。以下路线按阶段列出部署前需要验证的故障场景。',
+ return chapter(4,'Roadmap, comparison & trade-offs~分期路线、横向对比与工程代价','A laptop replay test cannot predict concurrent cloud behavior. Each phase introduces one harder failure mode before deployment, while the table below compares o-harness honestly against three common engineering approaches.~单机重放无法预判云端并发行为。下面三期路线在部署前逐级引入更严苛的故障模式，并给出与其他三类主流方案的多维横向对比。',
  '<div id="phases">'+cards([
  ['01 · '+t('Local execution','单机执行'),'Build the kernel and CLI first. Replay events across a gear change and restore both the tree and transcript without touching the user’s Git index.~先实现内核和命令行。跨切档重放事件，恢复代码树与轨迹，并验证用户暂存区没有变化。'],
  ['02 · '+t('Verification','独立验真'),'Test blind review, role-scoped artifact reads and anchor invalidation. Measure how often formatting alone marks valid facts stale.~验证盲测、产物分权读取和锚点失效。测量仅格式化代码时有效事实被误标旧的比例。'],
  ['03 · '+t('Cloud isolation','云端隔离'),'Exercise proxy failures, concurrent reservations and cold recovery after approval. Measure mirror mount latency under load.~实测代理失联、并发预扣和批准后的冷恢复，在负载下测量镜像挂载延迟。']
  ])+'</div>'+
- title('Comparing coordination models~协作方式横向对照')+
- table(['Approach~方案','Who owns progress?~谁保存进度？','Engineering cost~工程代价'],[
- ['A single CLI~单一命令行','The local session holds the conversation and files.~本机会话维护对话和文件。','Simple to start. A handoff needs an explicit snapshot.~启动简单，跨人交接需要另存快照。'],
- ['A shared queue~共享队列','The scheduler assigns work and tracks acknowledgements.~调度器派发任务并跟踪确认。','Parallel work is natural. A retry still needs a policy for stale writers.~便于并行，重试时仍需处理旧写手。'],
- ['o-harness','The ledger links a lease, tree and evidence to a Run.~账本把租约、代码树和证据绑定到同一次运行。','Each handoff needs a durable cursor, a fence check and an adapter that can restore the workspace.~每次交接都要持久化游标、校验栅栏，并实现工作区恢复。']
- ])+
- paragraph('Independent tests and cross-family review consume extra model calls. A ledger outage deliberately stops cloud traffic. Keeping the source on an offline device delays recovery until that device returns. Latency and cost remain unmeasured.~独立盲测和跨家族审查会增加模型调用。账本失联会主动阻断云端请求。源码只留本机时，恢复必须等设备重新上线。延迟和花费仍有待实测。')+
+ title('Multi-dimensional comparison~横向方案多维对比')+
+ '<div class="scroll" tabindex="0"><table class="compare"><thead><tr>'+
+ ['Approach~方案','Control & handoff~控制与交接','Enforcement & isolation~防线与隔离','Context & memory~上下文与记忆','Best fit & cost~适用场景与代价'].map(x=>'<th>'+tr(x)+'</th>').join('')+
+ '</tr></thead><tbody>'+[
+  ['Single CLI wrapper~单 CLI 包装壳','Local session owns files and chat; manual snapshot needed to swap workers.~本机会话持有文件与对话，换棒需手工保存快照。','Prompt instructions + host OS permissions; no exit-2 hook cage or DMZ egress.~主要依赖提示词与本机权限，缺退出码 2 铁笼与零密钥出向网关。','Single rolling chat; manual compaction drops exact error context.~单一长对话滚动，压缩容易丢失报错行号与否决条件。','Fastest for solo local edits; breaks down on concurrency and untrusted code.~最适合单人本机小改，不耐受并发与不可信代码。',false],
+  ['Graph orchestration SDK~图编排 SDK','Developer-defined DAG/state graph inside one app process.~在应用进程内由代码编排有向图与节点状态。','App-level guards you write yourself; shared keys and DB connections by default.~防线靠应用自行编码，默认进程内共享密钥与数据库连接。','Custom prompt templates per node; cache prefix and source anchors left to user.~按节点自拼提示词，稳前缀缓存与源码锚点需自行实现。','Great for bespoke workflows; requires building leases, cleanroom, and rewind yourself.~适合定制流程，但租约、洁净室与双撤回均需从零造轮子。',false],
+  ['Cloud monolith agent~云端单体 Agent','Hosted server manages queues, sessions, and containers together.~托管单体服务捆绑队列、会话与容器执行。','Container isolation exists, yet keys and grader often share one repo or trust domain.~具备容器隔离，但密钥与判分常共处同一仓库或信任域。','Platform-managed vector memory; rarely exposes base_sha anchor rechecks.~平台托管向量库，通常缺少基于 base_sha 的锚点复核标旧。','Convenient turnkey cloud UX; weaker local code-stay-local control and hard to swap backends.~开箱即用，但难保源码与凭证留本地，底座也难替换。',false],
+  ['o-harness','5 layers + ledger bind Mandate, numbered lease, fencing token, and paired cursor across 3 profiles.~五层与账本绑定授权令、租约、栅栏与双游标，一套内核通吃三种形态。','CI redlines + exit-2 PreToolUse + V1–V3 clean room + :ro locked_grader.py + fail-closed DMZ proxy.~CI 红线、PreToolUse 铁笼、环外 V1–V3、只读锁定判分器与 fail-closed DMZ 代理。','4-zone Z1/Z2 stable prefix, >4 KB artifact:// offload, AnchorProvenance recheck, 0-token gates.~Z1/Z2 稳前缀、超 4 KB 卸载、AnchorProvenance 复核与零词元门禁结晶。','Built for auditable multi-agent engineering; pays extra model calls, durable cursor writes, and strict stops.~面向可审计多智能体工程；代价是额外验收调用、游标落盘与失联硬停。',true]
+ ].map(r=>'<tr'+(r[5]?' class="hl"':'')+'>'+r.slice(0,5).map((x,i)=>'<td data-label="'+tr(['Approach~方案','Control & handoff~控制与交接','Enforcement & isolation~防线与隔离','Context & memory~上下文与记忆','Best fit & cost~适用场景与代价'][i])+'">'+tr(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+ title('Honest engineering trade-offs~诚实工程代价')+
+ paragraph('Independent V2/V3 checks consume roughly 1.3–1.5× more model calls when all three gates run (risk-tiered to skip V2 on minor edits). Losing the authoritative ledger deliberately halts cloud egress (503) rather than risking stale writes or overspend. Keeping source trees strictly local with code_stay_local delays recovery until the bound laptop reconnects. Formatting-only churn can trigger false anchor staleness until AST normalization is measured. All runtime latency and cost figures remain unmeasured design targets.~全档位运行 V1–V3 预计增加约 1.3–1.5 倍模型调用（微改可按风险分级跳过 V2）。权威账本失联时系统主动阻断云端出向（503），宁可停机也不放行脑裂或透支。启用 code_stay_local 时源码仅留本机，设备离线须等待重连。大面积纯格式化可能误标锚点为旧，待实现期用 AST 归一化实测误报率。所有延迟与成本数据均仍属待实测的设计目标。')+
  title('Glossary~术语词典')+`<input type="search" id="dictionary" aria-label="${t('Search glossary','搜索词典')}" placeholder="${t('Search terms, e.g. lease','搜索术语，例如 租约')}"><div id="definitions" aria-live="polite">${definitions()}</div>`)
 }
 
-const ids=['architecture','capabilities','runtime','contracts','roadmap'];
-const names=['Architecture~架构','Capabilities~能力','Runtime~运行时','Contracts~契约','Roadmap~路线图'];
+const ids=['architecture','runtime','capabilities','contracts','roadmap'];
+const names=['Architecture~架构','Runtime~运行时','Mechanisms~机制','Contracts~契约','Roadmap~路线图'];
 function chapter(i,name,intro,content){
  return `<section id="${ids[i]}"><div class="wrap"><div class="meta">${num(i)} / ${tr(names[i])}</div><h2>${tr(name)}</h2><p class="lead">${tr(intro)}</p>${content}</div></section>`
 }
 function render(){
  document.documentElement.lang=t('en','zh-CN');
- document.title='o-harness · '+t('Architecture guide','架构设计指南');
+ document.title='o-harness · '+t('Full-stack multi-agent architecture','面向真实工程的多智能体全栈架构框架');
  document.querySelector('header').innerHTML=`<div class="wrap">
  <a href="#top" class="brand"><i aria-hidden="true"></i>o-harness</a>
  <button id="menu" aria-controls="nav" aria-expanded="false">${t('Index','目录')} ☰</button>
  <nav id="nav">${ids.map((id,i)=>`<a href="#${id}"><span>${num(i)}</span>${tr(names[i])}</a>`).join('')}</nav>
  <button id="lang" lang="${t('zh-CN','en')}">${t('中文','English')} ⇄</button></div>`;
- document.querySelector('main').innerHTML=cover()+architecture()+capabilities()+runtime()+contracts()+roadmap();
+ document.querySelector('main').innerHTML=cover()+architecture()+runtime()+capabilities()+contracts()+roadmap();
  document.querySelector('footer').innerHTML=`<span>o-harness / ${t('Reference architecture','参考架构')}</span><a href="#top">${t('Back to top','回到顶部')} ↑</a>`;
  highlight()
 }

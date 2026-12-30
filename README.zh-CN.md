@@ -2,81 +2,97 @@
 
 [English](README.md) · [交互架构指南](https://leo-good-staff.github.io/o-harness/?lang=zh)
 
-**一套让编程智能体可以交接工作的参考架构。** 工人断线后，接手者需要知道两件事。带编号的租约决定谁有权继续操作。游标把文件快照与当时的对话位置配成一对，让接手者从同一步恢复代码和上下文。
+**面向真实工程的多智能体全栈架构框架。** 单进程提示词壳一旦面对多智能体并发、账号限流、权限越界与上云隔离，就会失控退化为黑盒脚本。`o-harness` 通过**五层架构 + 独立洁净室**将接入生态、确定性控制面、钩子与零密钥出向网关、隔离执行面、同构账本与血缘记忆以及环外验真物理分层，以同一内核驱动本机、云控本地节点与云沙箱。
 
-![从客户端到持久化账本的五层架构与独立验真洁净室](docs/assets/architecture.zh-CN.svg)
+| 核心卖点 | 工程保证 |
+| --- | --- |
+| **01 · 一套内核，三种部署形态** | 同一套 `L0` 状态机与契约驱动 `local` 本机工作树、`hybrid-edge` 云控本地节点（源码与登录态留本机）及 `cloud` 零密钥云沙箱，切换底座不改业务规则。 |
+| **02 · 机械治理替代口头提示词** | CI 依赖红线、`PreToolUse` 退出码 2 铁笼、V1 机械检查、不可变 `Mandate` 授权令与权威栅栏把规矩焊死在代码里，不靠祈祷模型自觉。 |
+| **03 · 写手与裁判物理隔离** | V1 零词元闸门、盲写 V2 `SpecTester`（`403` 屏蔽补丁）、跨家族 V3 `Reviewer` 与 `:ro` 锁定判分器在环外收口，未关闭 P0 异议直接阻止结项。 |
+| **04 · 稳前缀上下文与源码血缘记忆** | 四区帧冻结 `Z1`/`Z2` 保前缀缓存，超 4 KB 输出卸载至 `artifact://`；记忆携带 `AnchorProvenance`，启动按 `base_sha` 复核失配即标旧隔离。 |
 
-*图 1*　沿 ① 至 ⑥ 可以依次看到请求、派单、工具检查、租约授权、快照封存和独立验真。实线表示请求，虚线表示回传，赤褐色标出需要核验信任关系的路径。
+![从接入生态到持久化账本的五层架构与独立验真洁净室](docs/assets/architecture.zh-CN.svg)
 
-本仓库提供架构设计和离线交互指南。用浏览器打开 `docs/index.html` 即可查看节点契约、操作模拟器。运行时、服务和 `oh` 命令仍处在设计阶段。
+*图 1*　沿 ① 至 ⑥ 依次追踪请求、派单、钩子拦截、零密钥租约代填、快照封存与环外独立验真。实线表示请求，虚线表示回传，赤褐色标出信任校验边界。
 
-## 01 · 正交架构设计
+本仓库提供架构参考设计与离线交互指南。用浏览器打开 `docs/index.html`（或访问[在线指南](https://leo-good-staff.github.io/o-harness/?lang=zh)）即可查看节点契约并运行本地模拟。运行时、服务与 `oh` 命令目前均为规划态。
 
-更换数据库时，批准一项变更的规则应该保持原样。L0 内核负责决定允许执行哪些操作，宿主通过六个平级端口落实这些决定，各端口的适配器彼此独立。
+## 01 · 五层架构与独立洁净室
 
-**INV-1**　L0 只依赖 `contracts`。给定相同的事件历史、命令和外部传入的时间，内核会产生相同的新状态和待执行操作。进程、数据库驱动、云与模型 SDK、系统时钟和渠道私有字段都留在内核之外。
+五层架构与独立洁净室才是 `o-harness` 的系统本体，绝不是一堆端口包装壳。自上而下逐层职责如下：
 
-| 端口 | 负责的操作 | 可替换的实现 |
+| 层次 | 解决什么工程痛点 | 核心组件与协同 | 守住哪条硬不变量 |
+| --- | --- | --- | --- |
+| **01 · 接入与可插拔插件生态层** | 渠道模板与编辑器协议侵入核心，业务技能与判分题集捆绑导致插件可篡改判分。 | 客户端发意图并凭 `since_seq` 重放增量；`SurfacePort`（`OH Surface API v1`）原地更新单卡并验签；`PluginHost` 校验 `oh-plugins.lock`（提交 + SHA-256），`oh-evals` 独立只读挂载。 | **`INV-5`** · 一任务一主卡，签名绑定 `principal_id`、`mandate_id`、`tree_hash`、`rev`、`nonce` 与 `exp`。 |
+| **02 · 确定性控制面与四区编译层** | 状态逻辑混入 I/O 或系统时钟导致不可重放；时间戳进系统提示击穿前缀缓存。 | 纯函数 `L0 kernel` 将事件、命令与注入时钟归约为新状态与 `outbox_effects`；`ContextCompiler` 编译 `Z1–Z4` 并卸载超 4 KB 输出；`apps/daemon`（云端 `oh-controller`）是唯一组装根。 | **`INV-1`** · L0 仅依赖 `contracts` 与注入时间。**`INV-6`** · `Z1`/`Z2` 无时间戳，卸载留首尾各 10 行与报错。 |
+| **03 · 调度、钩子防线与 DMZ 网关层** | 口头提示拦不住越权；容器长期 Key 易被注入窃取；旧工人复活覆盖新写手。 | `RunnerPort` 归一化 8 类钩子（`pre_tool_use` 退出码 2）并冷却 `429` 指纹；`SandboxPort` 管理工作树与游标；DMZ `oh-egress-proxy` 查权威 `active_fencing_token`、流前预扣、代填限权凭证、流后结算。 | **`INV-2`** · 上游密钥仅留代理内存。**`INV-3`** · 旧栅栏 `409`，失联 `503 fail-closed`，单机换棒先 `SIGKILL` 旧进程组。 |
+| **04 · 隔离执行数据面** | 控制面直接托管子进程会在滚发时杀任务；沙箱直连数据库放大失陷影响面。 | 工人持短期租约执行授权单步；约 4 MB 零密钥 Go 守护 `oh-sidecar` 用环形缓冲保活终端、经 `OSC 7501` 显式回报并走 `mTLS`，大对象仅用 60 秒单对象预签名 URL；出向仅经 `oh-egress-proxy`。 | **`INV-2`** · 沙箱零长期密钥、零直连数据库或对象存储凭证；控制面滚发不杀在跑命令。 |
+| **05 · 同构账本、暂存与血缘记忆层** | 纯内存会话断线即丢；大日志撑爆窗口；无锚点向量记忆在重构后反复投毒。 | `StorePort` 单事务提交 12 张同构表（SQLite WAL / PostgreSQL 16）；`shadow_tree_sha` 无污染还原代码树，`artifact://` 按角色鉴权；`ContextMemoryPort` 维护 `AnchorProvenance` 并在启动时复核 `base_sha`。 | **`INV-6`** · 活跃期指针锁存。**`INV-7`** · 仅过 V1–V3 的事实进默认 `Z2`，失配即标 `STALE_NEEDS_REVERIFY`。 |
+| **V · 独立洁净室验真区** | 写手自测掩盖假跑、同构用例与同家族盲区；可写判分脚本易被候选降低标准。 | 隔离工作树或无网只读 Pod 执行 V1 零词元闸门、盲写 V2 `SpecTester`（`403` 屏蔽补丁）与跨家族 V3 `Reviewer`（登记 `DissentRecord`）；`locked_grader.py` 以 `:ro` 挂载 `evals/` 并核验控制面 `frozen_manifest.sha256`。 | **`INV-4`** · 写手与裁判物理隔离，未关闭 P0 阻断 `COMPLETED`。**`INV-7`** · 候选分支禁改判分基准。 |
+
+### 为什么叫「正交」：层间解耦机制、三层扩展与四仓信任边界
+
+常说的 6 个内部 **Port**、外部协议 **Bridge** 与锁定 **Plugin**，只是让上述五层彼此解耦、换底座不改内核的工程手段，而不是系统全部。
+
+| 端口 | 服务哪一层 | 核心职责 | 可替换实现 |
+| --- | --- | --- | --- |
+| `SurfacePort` | 01 · 接入层 | 归一化请求、验签审批、补齐增量事件 | `oh-ui-web` 或 `oh-ui-chatops` |
+| `RunnerPort` | 03 · 调度防线层 | 映射 8 类钩子、选号路由、启动回合 | 编程命令行或无头接口 |
+| `SandboxPort` | 03/04 · 执行面 | 隔离工作区并保存代码树游标 | 本地工作树或云沙箱 |
+| `StorePort` | 05 · 账本层 | 单事务提交事件、发件箱与预算预留 | SQLite WAL 或 PostgreSQL 16 |
+| `ContextMemoryPort` | 05 · 记忆层 | 对照 `base_sha` 复核历史事实锚点 | 本机搜索或共享索引 |
+| `VerifierPort` | V · 洁净室 | 在写手工作树之外收集 V1–V3 证据 | 隔离工作树或一次性验证实例 |
+
+- **四圈依赖防火墙**：`0 kernel` → `contracts`；`1 ContextCompiler` → `contracts`；`2 Ports` → `contracts`（禁止跨端口引用内部或混引本地/云端包）；`3 DMZ` → `oh-egress-proxy`（边车禁导代理代码）。
+- **三层扩展**：**Port** 负责底座互斥替换；**Bridge** 是仓外独立进程（不限语言），经标准协议与超时熔断对接配额池、聊天端或既有索引；**Plugin** 按 `oh-plugins.lock` 摘要叠加领域技能、角色、钩子与零词元门禁。
+- **四个核心仓**：`oh-core`（无头控制面与命令行）、`oh-sandbox-plane`（`oh-sidecar` 与独立部署的 `oh-egress-proxy`）、`oh-evals`（只读题集与 `locked_grader.py`）、`oh-deploy-gitops`（云端基础设施）。外部 UI、配额桥与插件均在四仓之外独立演进。
+
+[精读五层全景、变更爆炸半径模拟器与四仓目录树](https://leo-good-staff.github.io/o-harness/?lang=zh#architecture)
+
+## 02 · 三种部署形态与多机全链路
+
+| 模式 | 执行位置 | 中断或等待后的处理 |
 | --- | --- | --- |
-| `SurfacePort` | 同步任务进度，接收决策 | `oh-ui-web` 或 `oh-ui-chatops` |
-| `RunnerPort` | 选择配额槽位，启动回合 | 编程命令行或无界面接口 |
-| `SandboxPort` | 隔离工作区，保存代码树 | 本地工作树或云沙箱 |
-| `StorePort` | 提交事件、待执行操作与预算预留 | SQLite WAL 或 PostgreSQL 16 |
-| `ContextMemoryPort` | 对照源码复核事实 | 本机搜索或共享索引 |
-| `VerifierPort` | 独立检验封存的代码树 | 隔离工作树或一次性验证实例 |
+| `local` | 本机守护进程管理可信工作树与本地命令行会话。 | 复用目录前先 `SIGKILL` 旧进程组。 |
+| `hybrid-edge` | 配对节点主动 `wss://` 外连，源码与个人登录态留在本机。 | 启用 `code_stay_local=true` 时进入 `WAIT_LOCAL_NODE` 等待原设备上线。 |
+| `cloud` | 控制面向一次性沙箱签发短期租约。 | 在新租约与新栅栏下恢复已封存游标。 |
 
-四圈依赖边界分别约束内核、上下文编译器、六个端口和独立出向代理。增加一种能力时，**端口**规定宿主需要什么，**协议桥**负责对接配额服务等外部协议，**插件**提供领域技能、角色或检查。插件加载前，宿主会对照 `oh-plugins.lock` 核验内容摘要。
+- **边界不变量**：沙箱零长期密钥（`INV-2`）；代理校验权威 `active_fencing_token`（旧租约 `409`、失联 `503 fail-closed`，`INV-3`）；`AWAITING_DECISION` 提交末步游标后销毁沙箱进入 **0-Pod** 休眠，与会诊席位等点名的 `PARKED` 严格区分（`INV-5`）。
+- **暂存双指针与 TTL**：`shadow_tree_sha` 还原代码树，`artifact://` 指向按角色鉴权的证据。活跃期全程锁存；终态后中间对象本地保留 **7 天**、云端保留 **14 天**，孤儿对象 **24 小时**清扫，显式晋升的证据转入 `durable/` 永久保留。
 
-四个规划中的核心仓按信任边界分工。`oh-core` 负责控制面。`oh-sandbox-plane` 构建沙箱边车和独立部署的出向代理。`oh-evals` 保存独立测试与判分器。`oh-deploy-gitops` 描述云端基础设施。[变更模拟器与目录树](https://leo-good-staff.github.io/o-harness/?lang=zh#architecture)可以查看各类改动涉及哪些文件。
+[打开 26 节点多机拓扑图与三模模拟器](https://leo-good-staff.github.io/o-harness/?lang=zh#runtime)
 
-## 02 · 四大能力域
+## 03 · 核心工程机制深潜
 
-### 工具调用约束
+- **三档协同与 `DRAINING_GEAR` 切档**：`Board` 并行排队、`Lead` 协调共享文件、`Swarm` 只读白板会诊并让空闲席位 `PARKED` 零词元等待。仅人类或 `Lead` 可在 `Mandate.allowed_gears` 内发起切档：排空当前步并封存 `shadow_tree_sha` → 精简 `GearSwitchReceipt` 写入 `Z4` → 同步递增 `gear_epoch` 与 `active_fencing_token` → 替换工具铁笼。
+- **8 事件钩子总线与三道机械防线**：`session_start` → `turn_start` → `pre_tool_use` → `post_tool_use` → `pre_compact` → `subagent_stop` → `stop` → `session_end`。构建期由 CI（`dependency-cruiser` / `depguard`）拦越层导入；调用前由 `PreToolUse` 以退出码 2 拦越权（解析异常同样拒放行）；交卷时由 V1 复查差异、密钥、假跑参数与原生测试。
+- **影子 Git 与 `Dual Rewind`**：独立对象库（`alternates` + 临时 `GIT_INDEX_FILE`）绝不污染 `HEAD` 与开发者暂存区。双撤回先停旧工人，再恢复 `shadow_tree_sha` 并截断对话副本到配对行（分叉创建子运行；无逐行轨迹的引擎从代码树与账本摘要重起）。
+- **上下文、记忆结晶与洁净室**：`Z1`/`Z2` 无时间戳冻结（`INV-6`），超 4 KB 输出卸载至 `artifact://`；重复返工按「笔记 → 复用技能 → `:ro` `locked_grader.py` 校验的零词元门禁」结晶（`INV-7`）；V1–V3 物理隔离写手与裁判（`INV-4`）。
 
-八个钩子覆盖会话启动、回合开始、工具调用前后、上下文压缩、交卷和退出。三道检查各有时机。持续集成阻止跨层导入。`PreToolUse` 在越权动作生效前以退出码 2 拒绝执行。交卷后，V1 复查实际差异并独立运行项目原生测试。
+[查看钩子总线、三道防线与机制细节](https://leo-good-staff.github.io/o-harness/?lang=zh#capabilities)
 
-### 团队协作
+## 04 · 数据模型、状态机与开放契约
 
-看板模式为独立任务排队，主控模式协调共享文件上的修改，会诊模式供专家只读讨论。人或主控可以申请切换到授权令允许的档位。`DRAINING_GEAR` 先等当前步骤结束，再把收据写入 Z4，同步递增 `gear_epoch` 和栅栏号，最后替换工具规则。
+- **12 张同构表**（SQLite WAL 与 PostgreSQL 16 共享）：`edge_nodes`、`tasks`、`mandates`、`runs`、`events`、`outbox_effects`、`leases`、`budget_ledger`、`cursors`、`artifacts`、`memory_anchors`、`dissent_records`。`runs.target_node_id` 引用 `edge_nodes.node_id`，确保设备绑定任务重连不丢。
+- **状态机对齐**：`CREATED → LEASED → RUNNING → VERIFYING → COMPLETED`。`AWAITING_DECISION` 有效批准后恢复 `RUNNING`，超时进入 `CANCELLED` 并退款，**不存在 `AWAITING_DECISION → COMPLETED` 直达边**。任一非终态支持 `REWINDING` 撤回或分叉。
+- **两套内部开放契约**（均由 `o-harness` 内部定义，非外部行业标准）：**OH Surface API v1**（6 个控制与 `since_seq` 重放端点）与 **OH Quota Bridge API v1**（`selectSlot`、`reportOutcome`、`getPoolSnapshot`，支持 `passthrough`、`static-rr`、`external-http`、`external-stdio`）。
+- **7 × 6 可见性墙**（`V2 SpecTester` 读取 `impl_private` 与 `swarm_board` 返回 `403`）及 **9 条核心逻辑链路**（覆盖任务准入至云控本地反向节点）。
 
-### 上下文与记忆
+[浏览状态机、12 表 SQL、接口、可见性矩阵与 9 条链路](https://leo-good-staff.github.io/o-harness/?lang=zh#contracts)
 
-**INV-6**　Z1 固定规则与角色。Z2 在每次运行开始时按 `memory_id` 排序并冻结已验证事实。两区都不混入时间戳。Z3 遮蔽陈旧观测，Z4 接收新消息和标旧通知。超过 4 KB 的工具输出卸载到 `artifact://`，上下文保留首尾各十行和错误附近的内容。
+## 05 · 分期路线、横向对比与工程代价
 
-**INV-7**　只有通过 V1 至 V3 验真的事实才有资格进入默认 Z2。每条事实的 `AnchorProvenance` 记录文件、行范围、语法摘要和引文。启动时，宿主按 `base_sha` 复核锚点，失配条目标记为 `STALE_NEEDS_REVERIFY`。
+1. **单机执行**：先落地 `L0` 内核与 `oh` 命令行，跨切档重放并验证无污染双撤回。
+2. **独立验真**：验证盲写 V2 测试、产物分权读取与格式化下的锚点误标旧率。
+3. **云端隔离**：压测 `oh-egress-proxy` 失联 `503`、并发预扣与 `0-Pod` 休眠冷恢复延迟。
 
-### 独立验真
+| 方案 | 控制与交接 | 防线与隔离 | 上下文与记忆 | 适用场景与代价 |
+| --- | --- | --- | --- | --- |
+| 单 CLI 包装壳 | 本机会话持有文件与对话，换棒靠手工快照 | 提示词约束与本机权限 | 单一长对话，压缩易丢精确报错 | 上手最快，不耐受并发与不可信代码 |
+| 图编排 SDK | 应用进程内手写 DAG 与状态图 | 防线自写，默认共享密钥与库连接 | 提示词与缓存前缀自行维护 | 适合定制流程，租约/洁净室/双撤回需自建 |
+| 云端单体 Agent | 托管服务捆绑队列、会话与容器 | 密钥与判分常共处同一仓库或信任域 | 向量记忆通常缺 `base_sha` 复核 | 开箱即用，难保源码留本地与底座替换 |
+| **`o-harness`** | 五层绑定授权令、租约、栅栏与双游标 | CI 红线 + 退出码 2 铁笼 + V1–V3 + `:ro` 判分 + DMZ 代理 | `Z1`/`Z2` 稳前缀、`artifact://`、`AnchorProvenance` | 可审计多智能体工程；代价是额外验收调用、游标落盘与失联硬停 |
 
-**INV-4**　工人与验真人员使用物理隔离的环境。V1 通过后，V2 盲测员只看规格编写用例，再由隔离环境对候选代码离线执行测试。V3 由另一模型家族的审查员检查差异。分歧写入 `DissentRecord`，未关闭的 P0 会阻止结项。
+**诚实工程代价**：全档位运行 V1–V3 约增加 1.3–1.5 倍模型调用（微改按风险分级跳过 V2）；账本失联时主动阻断云端出向（`503`）以换取不脑裂不透支；`code_stay_local` 下节点离线须等重连；大面积纯格式化可能误标锚点为旧。所有延迟与成本指标仍属待实测设计目标。
 
-可信宿主或独立验证实例以 `:ro` 挂载 `evals/`，隔离运行 `locked_grader.py`。控制面在候选分支之外固定 `frozen_manifest.sha256`。仅靠文件权限 `0444` 无法保护判分基准。
-
-## 03 · 三模运行时与安全边界
-
-| 模式 | 执行位置 | 中断后的处理 |
-| --- | --- | --- |
-| `local` | 本机守护进程管理可信工作树与本地命令行会话。 | 复用目录前先终止旧进程组。 |
-| `hybrid-edge` | 配对节点主动连接控制面，源码与个人凭证留在本机。 | 启用 `code_stay_local=true` 后，进入 `WAIT_LOCAL_NODE` 等待原设备上线。 |
-| `cloud` | 控制面向一次性沙箱签发短期租约。 | 在新租约下恢复已封存的游标。 |
-
-**INV-2**　云沙箱没有长期密钥，不能直连数据库或对象存储。边车通过双向认证连接上报状态。传输文件时，控制面可签发仅限单个对象、有效期 60 秒的预签名地址。模型与 Git 请求统一经过 `oh-egress-proxy`。
-
-**INV-3**　代理对照权威账本的 `active_fencing_token` 核验签名租约。旧租约返回 409，权威账本失联则拒绝放行并返回 503。代理在开流前原子预扣预算，结束后按实际用量结算。
-
-**INV-5**　每个渠道为同一任务原地更新一张卡。签名绑定审批人、授权令、代码树哈希、卡片修订号、一次性随机数和有效期。进入 `AWAITING_DECISION` 时，控制面先提交末步游标，再销毁沙箱。零实例休眠（0-Pod）期间，批准后可以恢复，超时则取消并释放预留预算。会诊席位的 `PARKED` 会保留工作区，等待下次点名。
-
-## 04 · 数据模型与协议契约
-
-一项任务（Task）可以有多次独立运行（Run）。不可变的授权令（Mandate）限定路径、协作档位与开销。SQLite 和 PostgreSQL 16 共用 12 张逻辑表。`runs.target_node_id` 引用 `edge_nodes.node_id`，设备断线重连后仍能找到原来绑定的任务。
-
-`shadow_tree_sha` 用来恢复文件，`artifact://` 指向按角色授权读取的证据。任务活跃期间，两类指针都锁定保留。终态后，中间对象本地保留 7 天、云端保留 14 天。未提交的孤儿对象在 24 小时后清理。显式晋升的证据永久保留。
-
-**OH Surface API v1** 规定任务控制和 `since_seq` 事件补齐。**OH Quota Bridge API v1** 规定槽位选择、结果上报和配额池快照。两者都是 o-harness 框架内部定义的开放契约，非外部公认行业标准。[查看状态机、SQL 和九条核心链路](https://leo-good-staff.github.io/o-harness/?lang=zh#contracts)。
-
-## 05 · 路线图与工程代价
-
-1. **单机重放。** 验证不同引擎能否同步撤回代码和对话。若轨迹无法按行截断，就用代码树和账本摘要重建会话。
-2. **证据质量。** 实测独立盲测增加的调用成本，以及仅格式化源码时锚点被误标旧的比例。
-3. **云端隔离。** 验证并发预扣、控制面失联与快照恢复。权威状态不可核验时，系统会牺牲可用性，主动阻断出向请求。
-
-[横向对照与词典](https://leo-good-staff.github.io/o-harness/?lang=zh#roadmap) · [MIT 许可证](LICENSE)
+[查看完整对比表与可检索词典](https://leo-good-staff.github.io/o-harness/?lang=zh#roadmap) · [MIT 许可证](LICENSE)
