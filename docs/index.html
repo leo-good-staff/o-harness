@@ -449,7 +449,7 @@ function hooks(){
 function stateGraph(){
  const states=['CREATED','LEASED','RUNNING','VERIFYING','COMPLETED'];
  let draw=states.map((s,i)=>(i?line(`M78 ${i*71-20}v24m-5 -6 5 6 5 -6`):'')+box(5,i*71+5,146,46,s,i===2?'chosen':'')).join('');
- draw+=line('M151 170H176V27H195M176 98H195M176 169H195M176 240H195');
+ draw+=line('M195 27H176V240H195M176 98H195M151 170H195');
  ['WAIT_LOCAL_NODE','PARKED','DRAINING_GEAR','AWAITING_DECISION'].forEach((s,i)=>draw+=box(195,i*71+5,196,46,s));
  draw+=line('M291 264v23m-5 -6 5 6 5 -6')+box(195,289,196,46,'CANCELLED');
  return canvas(396,344,draw,'Run states and waiting branches~运行主线与等待分支')+
