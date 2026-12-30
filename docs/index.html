@@ -230,7 +230,8 @@ const overview = {
     [36, 94, 1528, 158],
     [36, 300, 1152, 168],
     [36, 516, 1152, 168],
-    [36, 732, 1152, 168],
+    [36, 732, 828, 168],
+    [884, 732, 304, 168],
     [36, 948, 1152, 160],
     [1236, 300, 328, 808]
   ],
@@ -266,7 +267,7 @@ const overview = {
     [4, 5, 0, false, [[844, 376], [904, 376]], 874, 361],
     [5, 4, 0, true, [[904, 416], [844, 416]], 874, 432],
     [12, 3, 0, true, [[84, 1040], [58, 1040], [58, 396], [84, 396]], 98, 924],
-    [4, 6, 0, false, [[530, 452], [530, 492], [249, 492], [249, 556]], 386, 480],
+    [4, 6, 0, false, [[530, 452], [530, 492], [466, 492], [466, 545], [249, 545], [249, 556]], 386, 480],
     [4, 7, 0, false, [[602, 452], [602, 556]], 664, 493],
     [7, 4, 0, true, [[752, 556], [752, 452]], 810, 492],
     [5, 8, 1, true, [[1036, 452], [1036, 556]], 1090, 492],
@@ -274,11 +275,11 @@ const overview = {
     [9, 6, 0, true, [[318, 772], [318, 668]], 372, 708],
     [7, 10, 0, false, [[592, 668], [592, 772]], 532, 708],
     [10, 7, 0, true, [[744, 772], [744, 668]], 798, 708],
-    [9, 10, 0, false, [[414, 828], [484, 828]], 449, 814],
+    [9, 10, 0, false, [[414, 828], [484, 828]], 449, 810],
     [10, 8, 1, false, [[844, 800], [874, 800], [874, 612], [904, 612]], 897, 709],
-    [8, 11, 1, false, [[1036, 668], [1036, 772]], 1084, 708],
+    [8, 11, 1, false, [[1152, 668], [1152, 772]], 1108, 708],
     [10, 13, 0, true, [[664, 884], [664, 986]], 759, 924],
-    [5, 14, 0, false, [[1168, 412], [1196, 412], [1196, 1012], [1168, 1012]], 1177, 487],
+    [5, 14, 0, false, [[1168, 412], [1196, 412], [1196, 1012], [1168, 1012]], 1172, 487],
     [8, 14, 1, true, [[1168, 612], [1210, 612], [1210, 1046], [1168, 1046]], 1186, 924],
     [5, 15, 0, false, [[1168, 368], [1254, 368]], 1211, 352],
     [15, 16, 0, false, [[1400, 488], [1400, 556]], 1448, 522],
@@ -299,7 +300,9 @@ const network = {
     [1468, 452, 416, 336],
     [36, 852, 580, 366],
     [668, 852, 536, 366],
-    [1256, 852, 628, 366],
+    [1256, 852, 308, 174],
+    [1576, 852, 308, 174],
+    [1256, 1040, 628, 178],
     [36, 1280, 428, 252],
     [488, 1280, 836, 252],
     [1348, 1280, 536, 252]
@@ -325,7 +328,7 @@ const network = {
     [690, 1066, 492, 132, 5],
     [1278, 888, 280, 124, 1],
     [1582, 888, 280, 124, 1],
-    [1278, 1066, 584, 132, 5],
+    [1278, 1076, 584, 122, 5],
     [58, 1316, 384, 196, 5],
     [510, 1316, 404, 196, 0],
     [938, 1316, 364, 196, 0],
@@ -356,14 +359,14 @@ const network = {
     [9, 16, 0, false, [[756, 770], [756, 888]], 702, 818],
     [16, 9, 0, true, [[920, 888], [920, 770]], 988, 818],
     [10, 18, 0, false, [[1310, 770], [1310, 888]], 1254, 818],
-    [18, 10, 0, true, [[1408, 888], [1408, 770]], 1472, 818],
+    [18, 10, 0, true, [[1408, 888], [1408, 770]], 1460, 818],
     [13, 14, 0, false, [[170, 1012], [170, 1066]], 122, 1039],
     [14, 13, 0, true, [[296, 1066], [296, 1012]], 336, 1039],
     [13, 15, 0, false, [[503, 1012], [503, 1066]], 548, 1039],
     [16, 17, 0, false, [[840, 1012], [840, 1066]], 776, 1039],
     [17, 16, 0, true, [[1040, 1066], [1040, 1012]], 1094, 1039],
     [18, 19, 1, false, [[1558, 950], [1582, 950]], 1570, 922],
-    [19, 20, 1, false, [[1722, 1012], [1722, 1066]], 1780, 1039],
+    [19, 20, 1, false, [[1722, 1012], [1722, 1076]], 1780, 1034],
     [13, 21, 0, true, [[58, 950], [44, 950], [44, 1414], [58, 1414]], 80, 1252],
     [16, 21, 0, true, [[690, 990], [636, 990], [636, 1244], [250, 1244], [250, 1316]], 446, 1244],
     [9, 22, 0, false, [[652, 770], [652, 1264], [652, 1316]], 652, 1264],
@@ -383,21 +386,21 @@ const network = {
 const owners=['oh-core','oh-sandbox-plane','oh-evals','oh-deploy-gitops','Extensions~外部扩展','External systems~外部系统'];
 const overviewRows=[
  // title, caption, contract, forbidden dependency
- ['Clients~客户端','Web · TUI · IDE · CLI','Clients send intent and resume the stream at since_seq.~客户端发送操作意图，重连时从 since_seq 补齐事件。','Clients cannot write the ledger directly.~客户端不得直写账本。'],
- ['SurfacePort','OH Surface API v1','Normalize an action, verify its signature and update the task card in place.~把操作转成统一命令，核验签名后原地刷新任务卡。','Keep channel fields out of L0.~渠道字段不得进入 L0。'],
- ['Plugins & evaluation suites~插件与评测套件','oh-plugins.lock  /  oh-evals :ro','PluginHost verifies the package digest before loading hooks.~插件宿主加载钩子前先校验包摘要。','A plugin cannot replace a built-in check or edit the grader.~插件不得替换内置检查或改写判分器。'],
- ['ContextCompiler','Z1 + Z2  /  Z3 + Z4','Compile the same prefix for every turn in a Run. New evidence goes into Z4.~同一次运行的每一轮都复用稳定前缀，新证据进入 Z4。','The compiler imports contracts only. It cannot query a database.~编译器只导入 contracts，不能查数据库。'],
- ['L0 kernel~L0 确定性内核','Events → state + outbox~事件 → 状态与发件箱','Replay events with a command and an injected time. The result is a new state and a list of effects.~内核以事件、命令和注入时间为输入，计算新状态和待执行操作。','The kernel imports only contracts. Time comes from the caller.~只允许依赖 contracts，连时间也要由外部传入。'],
- ['apps/daemon','oh-controller','The daemon wires the adapters for one profile and dispatches committed effects.~守护进程按部署模式组装适配器，分发已提交的操作。','State transitions belong to the kernel.~状态迁移只能由内核决定。'],
- ['RunnerPort','8 hooks · quota~8 个钩子与配额路由','Select a quota slot, start a turn and report the outcome to the bridge.~选择配额槽位，启动回合，把结果报告给配额桥。','Keep provider credentials out of the frame.~上下文帧不得携带供应商凭证。'],
- ['SandboxPort','Worktree · snapshot~工作树与快照','Allocate an isolated tree and return a cursor for each sealed step.~分配隔离工作树，每步封存后返回游标。','Snapshots must leave the developer’s Git index intact.~快照不得改动开发者的 Git 暂存区。'],
- ['oh-egress-proxy','DMZ · Ed25519','Check the lease and active_fencing_token, then reserve budget before streaming.~核对租约和 active_fencing_token，在流式请求前原子预扣。','Return 503 if the authority is unavailable, even with a cached token.~权威库失联时即使有缓存也返回 503。'],
- ['Worker~执行工人','Coding CLIs · API~编程命令行与接口','Run one scoped step under a short lease. Report tool results to the controller.~持短期租约执行授权范围内的一步，将结果交回控制面。','The worker cannot certify its own patch.~工人自测不能作为补丁放行依据。'],
- ['oh-sidecar','PTY · OSC 7501','Keep the terminal alive and relay explicit status over mutual TLS.~守护终端，通过双向认证连接回传显式状态。','No long-lived keys, direct database or object store credentials.~禁持长期密钥，禁直连数据库或持有对象存储凭证。'],
- ['Upstreams~上游服务','Models · Git~模型与 Git','The proxy inserts scoped credentials for an allowed host and reference.~代理仅为授权主机和分支代填限权凭证。','A sandbox has no direct route upstream.~沙箱没有直达上游的通路。'],
- ['ContextMemoryPort','AnchorProvenance','Recheck source anchors against base_sha before freezing verified facts.~冻结已验证事实前，按 base_sha 复核源码锚点。','Stale facts cannot enter the next default Z2.~标旧事实不能进入下一次运行的默认 Z2。'],
- ['Staging~暂存对象','shadow_tree_sha · artifact://','A tree restores files. A content digest identifies the evidence for that step.~代码树用于恢复文件，内容摘要用于核对该步证据。','Object reads require a role check and a scoped grant.~读取对象须先核验角色并取得范围受限的授权。'],
- ['StorePort','SQLite · PG 16','Commit the next version, ordered events and outbox in one transaction.~把新版本、有序事件和发件箱写入同一事务。','A stale version must fail the write.~版本过期时必须拒绝写入。'],
+ ['Multi-Surface Clients~多端交互客户端','Web · TUI · IDE · CLI','Clients send intent and resume the stream at since_seq.~客户端发送操作意图，重连时从 since_seq 补齐事件。','Clients cannot write the ledger directly.~客户端不得直写账本。'],
+ ['Surface & Session Gateway~界面与会话网关','OH Surface API v1 · Verify & sync~OH Surface API v1 · 验签与增量同步','Normalize an action, verify its signature and update the task card in place.~把操作转成统一命令，核验签名后原地刷新任务卡。','Keep channel fields out of L0.~渠道字段不得进入 L0。'],
+ ['Plugins & Eval Suites~可插拔插件与评测套件','oh-plugins.lock · oh-evals :ro','PluginHost verifies the package digest before loading hooks.~插件宿主加载钩子前先校验包摘要。','A plugin cannot replace a built-in check or edit the grader.~插件不得替换内置检查或改写判分器。'],
+ ['4-Zone Context Compiler~四区上下文编译器','Stable Z1/Z2 · Offload >4 KB~Z1/Z2 稳前缀 · >4KB 卸载','Compile the same prefix for every turn in a Run. New evidence goes into Z4.~同一次运行的每一轮都复用稳定前缀，新证据进入 Z4。','The compiler imports contracts only. It cannot query a database.~编译器只导入 contracts，不能查数据库。'],
+ ['L0 Deterministic Kernel~L0 确定性内核','Reduce events → state & outbox~事件归约 → 状态与发件箱','Replay events with a command and an injected time. The result is a new state and a list of effects.~内核以事件、命令和注入时间为输入，计算新状态和待执行操作。','The kernel imports only contracts. Time comes from the caller.~只允许依赖 contracts，连时间也要由外部传入。'],
+ ['Control Host · apps/daemon~控制面宿主 apps/daemon','oh-controller · Wires 6 ports~oh-controller · 6 大 Port 装配根','The daemon wires the adapters for one profile and dispatches committed effects.~守护进程按部署模式组装适配器，分发已提交的操作。','State transitions belong to the kernel.~状态迁移只能由内核决定。'],
+ ['Hook Bus & Quota Router~钩子总线与配额路由器','8 lifecycle hooks · 429 handoff~8 类生命周期钩子 · 429 换棒','Select a quota slot, start a turn and report the outcome to the bridge.~选择配额槽位，启动回合，把结果报告给配额桥。','Keep provider credentials out of the frame.~上下文帧不得携带供应商凭证。'],
+ ['Workspace & Snapshot Manager~工作区与快照调度器','Isolated trees · Cursor recovery~隔离工作树分配 · 游标恢复','Allocate an isolated tree and return a cursor for each sealed step.~分配隔离工作树，每步封存后返回游标。','Snapshots must leave the developer’s Git index intact.~快照不得改动开发者的 Git 暂存区。'],
+ ['oh-egress-proxy','DMZ · Ed25519 lease check~DMZ 零密钥网关 · Ed25519 验租约','Check the lease and active_fencing_token, then reserve budget before streaming.~核对租约和 active_fencing_token，在流式请求前原子预扣。','Return 503 if the authority is unavailable, even with a cached token.~权威库失联时即使有缓存也返回 503。'],
+ ['Scoped Worker~受控执行工人','Coding CLIs · API~编程命令行与接口','Run one scoped step under a short lease. Report tool results to the controller.~持短期租约执行授权范围内的一步，将结果交回控制面。','The worker cannot certify its own patch.~工人自测不能作为补丁放行依据。'],
+ ['oh-sidecar','Terminal Keepalive · Status Stream~终端保活 · 结构化状态流','Keep the terminal alive and relay explicit structured terminal status frames (no screen-scraping) over mutual TLS.~保活终端会话，通过双向认证连接回传显式结构化终端状态帧（免正则抓屏）。','No long-lived keys, direct database or object store credentials.~禁持长期密钥，禁直连数据库或持有对象存储凭证。'],
+ ['External LLMs & Git~外部模型与 Git 远端','Proxy access only~仅经代理代填访问','The proxy inserts scoped credentials for an allowed host and reference.~代理仅为授权主机和分支代填限权凭证。','A sandbox has no direct route upstream.~沙箱没有直达上游的通路。'],
+ ['Anchored Memory Store~源码血缘记忆库','SQLite FTS5 · Shared anchors~SQLite FTS5 · 共享锚点索引','Recheck source anchors against base_sha before freezing verified facts.~冻结已验证事实前，按 base_sha 复核源码锚点。','Stale facts cannot enter the next default Z2.~标旧事实不能进入下一次运行的默认 Z2。'],
+ ['Snapshot & Artifact Store~快照与产物对象库','shadow_tree_sha · artifact://','A tree restores files. A content digest identifies the evidence for that step.~代码树用于恢复文件，内容摘要用于核对该步证据。','Object reads require a role check and a scoped grant.~读取对象须先核验角色并取得范围受限的授权。'],
+ ['Transactional State Ledger~权威事务状态账本','SQLite WAL · PostgreSQL 16','Commit the next version, ordered events and outbox in one transaction.~把新版本、有序事件和发件箱写入同一事务。','A stale version must fail the write.~版本过期时必须拒绝写入。'],
  ['V1 / V2','Gates · SpecTester~机械检查与盲测','V1 checks the frozen tree. V2 writes tests from the public specification in isolation.~V1 检查冻结树，V2 在隔离环境里仅看公开规格编写测试。','SpecTester cannot read the patch or private logs.~盲测员不能读取补丁或私有日志。'],
  ['V3 / Reviewer~V3 / 异源审查','Independent review~独立审查与异议记录','Run blind tests offline, then give the diff to a reviewer from a different model family.~离线执行盲测后，把差异交给另一模型家族审查。','An open P0 DissentRecord blocks completion.~未关闭的 P0 异议会阻止完成。'],
  ['Locked grader~锁定判分器','oh-evals · :ro','A trusted host verifies the frozen manifest and runs locked_grader.py in isolation.~可信宿主核验冻结清单，在隔离环境执行 locked_grader.py。','The candidate branch cannot supply the manifest. Mode 0444 alone is insufficient.~候选分支不能提供基准清单，仅设 0444 也不够。']
@@ -408,7 +411,7 @@ const networkRows=[
  ['oh-ui-web','Desktop and mobile~桌面与移动浏览器'],
  ['oh-ui-chatops','ChatOps Card · rev + nonce~单卡审批 · rev + nonce'],
  ['oh-ui-tui / oh CLI','Terminal client · CLI in oh-core~终端客户端 · 命令行归属 oh-core'],
- ['SurfacePort','OH Surface API v1','DecisionDescriptor · since_seq'],
+ ['Surface Gateway~界面接入网关','OH Surface API v1','DecisionDescriptor · since_seq'],
  ['L0 kernel~L0 确定性内核','Mandate · gear_epoch','State → outbox~新状态与待办操作'],
  ['ContextCompiler · PluginHost','Z1–Z4 · oh-plugins.lock','Digest check~插件摘要校验'],
  ['apps/daemon','Local daemon or oh-controller~本地守护进程或云端总控','Wire adapters~组装适配器'],
@@ -418,25 +421,40 @@ const networkRows=[
  ['oh-deploy-gitops','Deployment policies~部署策略','NetworkPolicy · staging TTL~网络策略与暂存保留期'],
  ['oh node / A','Outbound tunnel · local policy~反向长连与本机策略','8 hooks · shadow Git~8 个钩子与影子 Git'],
  ['Coding CLIs~编程命令行','Claude Code / Codex','Local sign-in~本机登录'],
- ['Quota~配额桥','oh-quota-pool','fp8 · 429'],
+ ['Quota~配额桥','oh-quota-pool','Hash · 429~账号指纹 · 429 冷却'],
  ['oh node / B','Owner-controlled access~设备所有者授权','code_stay_local'],
  ['Coding CLIs~编程命令行','Claude Code / Codex','Resume in the same workspace~原工作区续跑'],
- ['oh-sidecar','PTY · OSC 7501','Short lease~短期租约'],
+ ['oh-sidecar','Terminal Keepalive · Status Stream~终端保活 · 结构化状态流','Short lease~短期租约'],
  ['oh-egress-proxy','DMZ · :8443','Fence + reserve~查栅栏并预扣'],
  ['Model gateway~模型网关','Metered model streams~按量计费的模型流','oh-quota-litellm'],
  ['Git remote~代码远端','Each node fetches locally~各节点自行拉取代码','No source relay~云控不转发源码'],
- ['StorePort','SQLite WAL / PostgreSQL 16','12 tables · active_fencing_token~12 张表 · active_fencing_token'],
+ ['State Ledger~权威事务状态账本','SQLite WAL / PostgreSQL 16','12 tables · active_fencing_token~12 张表 · active_fencing_token'],
  ['Artifacts & memory~产物与记忆','artifact:// · base_sha','Scoped reads~按角色授权读取'],
- ['VerifierPort','V1 → V2 → V3','DissentRecord'],
+ ['Cleanroom Verifier~洁净室验真调度器','V1 → V2 → V3','DissentRecord'],
  ['oh-evals','locked_grader.py',':ro']
 ];
+// Each area shares its key, heading and horizontal label offset with the inspector.
 const zones=[
- ['Interfaces & extensions~界面与扩展','Control plane~控制面','Port adapters~端口适配器','Execution~执行面','Persistent state~持久化状态','Clean room~洁净室'],
- ['People~使用者','Interfaces~使用渠道','Control plane~控制面','Extensions & operations~扩展与运维','Device A~本地设备 A','Device B~远端设备 B','Sandbox & DMZ~沙箱与密钥隔离区','Source~代码来源','Ledger & storage~账本与存储','Clean room~洁净室']
+ [
+  ['01','Client Surfaces & Extensions~多端接入与扩展生态',33],
+  ['02','Deterministic Control Plane~确定性控制面',33],
+  ['03','Runtime Governance & DMZ Gateway~运行治理与零密钥网关',33],
+  ['04','Isolated Execution Plane~隔离执行沙箱',302],
+  ['EXT','External Upstreams~外部上游服务',18],
+  ['05','Persistent Ledger, Staging & Memory Backends~持久化账本与血缘存储底座',33],
+  ['V','Clean Room~独立洁净室',23]
+ ],[
+  ['01','People~使用者',33],['02','Interfaces~使用渠道',33],
+  ['03','Control plane~控制面',482],['·','Extensions & operations~扩展与运维',24],
+  ['4A','Device A~本地设备 A',33],['4B','Device B~远端设备 B',272],
+  ['4C','Sandbox~隔离沙箱',168],['DMZ','Egress~出向代理',24],
+  ['EXT','Model service~外部模型服务',24],['EXT','Git remote~外部代码远端',33],
+  ['05','Ledger & storage~账本与存储',303],['V','Clean room~洁净室',182]
+ ]
 ];
 const labels=[
- ['Act~操作','Sync~同步','① Intent~① 请求','Refresh~刷新','Digest~摘要',':ro','State~状态','Frame~帧','Outbox','Lease~租约','base_sha','② Dispatch~② 派单','Allocate~分配','Cursor~游标','Public key~公钥','③ Hooks~③ 钩子','429','mTLS','OSC 7501','PTY','④ Lease~④ 租约','Key~代填','⑤ Snapshot~⑤ 快照','CAS','Fence~栅栏','⑥ Test~⑥ 送验','Tests~用例','Score~判分','Receipt~回执'],
- ['① Web~① 网页','CLI','Web~网页','Card~单卡','HTTPS','since_seq','nonce','rev','CLI','Cmd~命令','Seq~序号','State~状态','Z1–4','② Outbox','Bind~装配','Cloud~云端','SHA','YAML','③ A','WSS','③ B','WSS','mTLS','OSC 7501','PTY','Stream~回传','429','Hooks~钩子','Stream~回传','','④ Key~④ 代填','Git','Git','CAS','Fence~栅栏','base_sha','⑤ Verify~⑤ 验真','','Ack~收据','']
+ ['Act~操作','Sync~同步','① Intent~① 请求','Refresh~刷新','Digest~摘要',':ro','State~状态','Frame~帧','Outbox','Lease~租约','base_sha','② Dispatch~② 派单','Allocate~分配','Cursor~游标','Public key~公钥','③ Hooks~③ 钩子','429','mTLS','Status~状态流','Terminal~终端托管','④ Lease~④ 租约','Key~代填','⑤ Snapshot~⑤ 快照','ACID~事务写入','Fence~栅栏','⑥ Test~⑥ 送验','Tests~用例','Score~判分','Receipt~回执'],
+ ['① Web~① 网页','CLI','Web~网页','Card~单卡','HTTPS','since_seq','nonce','rev','CLI','Cmd~命令','Seq~序号','State~状态','Z1–4','② Outbox','Bind~装配','Cloud~云端','SHA','YAML','③ A','WSS','③ B','WSS','mTLS','Status~状态流','Terminal~终端托管','Stream~回传','429','Hooks~钩子','Stream~回传','','④ Key~④ 代填','Git','Git','ACID~事务写入','Fence~栅栏','base_sha','⑤ Verify~⑤ 验真','','Ack~收据','']
 ];
 const notes=[
  [['Handoffs~权责交接','① Intent → ② dispatch → ③ hooks~① 请求 → ② 派单 → ③ 钩子','④ Lease → ⑤ snapshot → ⑥ verify~④ 租约 → ⑤ 快照 → ⑥ 验真'],
@@ -485,9 +503,10 @@ function mapSvg(full=false,staticImage=false){
  });
  out+='</g>';
  areas.forEach(([x,y,a,b],i)=>{
-  const secure=full?i===9:i===5;
-  const key=full?['01','02','03','·','4A','4B','4C','05','·','·'][i]:i===5?'V':num(i);
-  out+='<g>'+rect(x,y,a,b,secure?'#F6E6DB':['#EEECE4','#E3ECE7','#F1ECE1','#F4EDE0','#E9E9E0'][i%5],secure?'#C25934':'#CBC6B9',9)+label(x+(full?[33,33,482,24,33,272,182,33,303,182][i]:[33,33,33,314,33,23][i]),y+17,key+'  /  '+tr(zones[m][i]),18,secure?red:teal,700,'start')+'</g>'
+  const [key,heading,offset]=zones[m][i];
+  const secure=key==='V'||key==='DMZ';
+  const fill=secure?'#F6E6DB':key==='EXT'?'#E9E9E0':['#EEECE4','#E3ECE7','#F1ECE1','#F4EDE0','#E9E9E0'][i%5];
+  out+='<g>'+rect(x,y,a,b,fill,secure?'#C25934':'#CBC6B9',9)+label(x+offset,y+17,key+'  /  '+tr(heading),18,secure?red:teal,700,'start')+'</g>'
  });
  let tags='';
  links.forEach(([from,to,risk,dash,pts,x,y],i)=>{
@@ -496,7 +515,7 @@ function mapSvg(full=false,staticImage=false){
   out+=`<g${attrs}>${edge(id,pts,risk?1:dash?2:0,dash)}</g>`;
   const s=tr(labels[m][i]);
   if(!s)return;
-  const size=full?13:15;
+  const size=full?13:pts.length===2&&pts[0][1]===pts[1][1]?12:14;
   const width=Math.ceil([...s].reduce((n,c)=>n+(c.charCodeAt(0)>255?1.1:.69),0)*size)+6;
   tags+=`<g${attrs}>${rect(x-width/2,y-11,width,22,paper)}${label(x,y,s,size,risk?red:teal,640)}</g>`
  });
@@ -504,9 +523,10 @@ function mapSvg(full=false,staticImage=false){
   const active=!full&&!staticImage&&i===state.node;
   const tone=full?[1,2,2,0,0,0][owner]:[0,1,0,1,3,0,0,0,2,0,1,0,0,0,1,2,2,2][i];
   const attrs=full?`data-owner="${owner}" opacity="${matches(i)?1:.17}"`:staticImage?'':`data-node="${i}" role="button" tabindex="0" aria-label="${tr(rows[i][0]).replaceAll('&','&amp;')}" aria-pressed="${active}"`;
-  const size=full?(a<255?18:b<60?16:22):a<300?22:25;
+  const size=full?(a<255?18:b<60?16:22):a<280?17:21;
+  const small=full&&b<60?14:a<=280?15:17;
   const words=full?rows[i]:rows[i].slice(0,2);
-  out+=`<g ${attrs}>${active?rect(x-5,y-5,a+10,b+10,'none','#C25934',10):''}${box(x,y,a,b,words,full&&i===6?3:tone,size,full?(b<60?14:a<255?15:17):19)}</g>`
+  out+=`<g ${attrs}>${active?rect(x-5,y-5,a+10,b+10,'none','#C25934',10):''}${box(x,y,a,b,words,full&&i===6?3:tone,size,small)}</g>`
  });
  foot.forEach(([x,y,a,b],i)=>{
   out+='<g>'+rect(x,y,a,b,['#E5EDE8','#F0ECE2','#F9E9DC'][i])+notes[m][i].map((s,j)=>label(x+22,y+b/2+(j-1)*32,s,j?18:21,j?ink:i===2?red:teal,j?480:700,'start')).join('')+'</g>'
@@ -737,7 +757,7 @@ const flows=[
  [1,3,'Compile the four zones and allocate an isolated workspace.~编译四区上下文，分配独立工作区。','outbox_effects → RUNNING','401 · LEASE_INVALID']]],
  ['Execution~回合执行',[
  [3,1,'Request a model stream through the proxy. Verify the fence and reserve funds first.~通过代理请求模型流，先核验栅栏并预扣。','budget_ledger','503 · FENCE_AUTHORITY_UNAVAILABLE'],
- [3,2,'Send OSC 7501 status through the controller. Store large logs behind pointers.~通过控制面上报 OSC 7501 状态，大日志保存为指针。','events + artifacts','Reject a digest mismatch.~摘要不符则拒收。'],
+ [3,2,'Send explicit structured terminal status frames (no screen-scraping) to the controller. Store large logs behind pointers.~向控制面上报显式结构化终端状态帧（免正则抓屏），大日志保存为指针。','events + artifacts','Reject a digest mismatch.~摘要不符则拒收。'],
  [1,2,'Pair the tree and transcript, settle actual usage and refresh the card.~配对代码树与轨迹，结算实际用量并刷新卡片。','cursors + budget_ledger + events','A missing fragment prevents cursor commit.~缺少分片时禁止提交游标。']]],
  ['Tool checks & takeover~工具拦截与换棒',[
  [3,1,'PreToolUse checks the target file against the worker’s allowed paths.~工具调用前核对目标文件是否在写手授权路径内。','Mandate · allowed_paths','Exit 2 on a forbidden path or parser error.~路径越界或解析异常则以退出码 2 拒绝。'],
@@ -838,7 +858,7 @@ const repos=[
  [
   [".golangci.yml", "Enforce Go import boundaries~检查 Go 导入边界", "Keep proxy code out of the sidecar~边车不得导入代理"],
   ["cmd/oh-sidecar/main.go", "Start the terminal supervisor~启动终端守护", "No database credentials~禁止数据库凭证"],
-  ["internal/ptyhost/osc7501.go", "Parse explicit status frames~解析显式状态帧", "Never infer state from terminal colors~禁止根据终端颜色猜态"],
+  ["internal/ptyhost/status_frame.go", "Parse explicit structured terminal status frames (no screen-scraping)~解析显式结构化终端状态帧（免正则抓屏）", "Never infer state from terminal colors~禁止根据终端颜色猜态"],
   ["internal/ptyhost/ringbuf.go", "Buffer recent terminal output~缓冲近期终端输出", "Bound memory usage~限制内存用量"],
   ["internal/workspace/overlay_mount.go", "Mount a writable overlay~挂载可写叠加层", "Base mirror stays read-only~底层镜像只读"],
   ["internal/workspace/shadow_snapshot.go", "Pack the current tree delta~打包当前树增量", "Use a single-object upload grant~仅用单对象上传授权"],
@@ -869,8 +889,11 @@ const changes=[
 ];
 function inspector(){
  const [name,sub,contract,limit]=overviewRows[state.node];
- const clean=state.node>=15;
- const zoneLabel=clean?'V · '+t('Clean Room','独立洁净室'):'0'+(1+Math.floor(state.node/3))+' · '+tr(zones[0][Math.floor(state.node/3)]);
+ const [x,y]=overview.nodes[state.node];
+ const zone=overview.areas.findIndex(([left,top,w,h])=>x>=left&&x<left+w&&y>=top&&y<top+h);
+ const [key,heading]=zones[0][zone];
+ const clean=key==='V';
+ const zoneLabel=key+' · '+tr(heading);
  return `<div>
   <div class="insp-meta"><small>${t('Node contract','节点契约')} ${num(state.node)}</small><span class="insp-badge${clean?' clean':''}">${zoneLabel}</span></div>
   <h4>${tr(name)}</h4>
@@ -939,25 +962,25 @@ function radius(){
 }
 function architecture(){
  const layers=[
-  ['l-ext','Layer 01~第 1 层','Interfaces & Extensions~接入与可插拔插件生态层','Figure 1 · 01~图 1 · 01 区',
+  ['l-ext','Layer 01~第 1 层','Client Surfaces & Extensions~多端接入与扩展生态','Figure 1 · 01~图 1 · 01 区',
    'Channel-specific card templates and IDE schemas leak into core logic when surfaces live inside the controller. Bundling domain skills with evaluation suites lets a plugin edit its own grader.~如果界面模板与编辑器协议直接塞进控制面，换一个聊天端或 IDE 就得重写核心逻辑；若把业务技能与判分题集捆在一个大仓里，插件改动还可能污染或篡改判分标准。',
-   'Web, TUI, IDE, and CLI clients submit intent and replay missed events via since_seq. SurfacePort implements OH Surface API v1 to normalize requests, verify signed approvals, and update one card per Task in place. PluginHost checks oh-plugins.lock (commit + SHA-256) before mounting external skills, roles, hooks, and gates, while oh-evals stays physically separate and read-only.~Web、TUI、IDE 与 CLI 客户端发送操作意图，断线后凭 since_seq 补齐增量；SurfacePort 通过 OH Surface API v1 归一化请求、核验审批签名并原地刷新单卡。PluginHost 在加载外部技能、角色、钩子与门禁前校验 oh-plugins.lock（提交与 SHA-256），oh-evals 物理独立只读挂载。',
+   'Web, TUI, IDE, and CLI clients submit intent and replay missed events via since_seq. The surface and session gateway implements OH Surface API v1 to normalize requests, verify signed approvals, and update one card per Task in place. PluginHost checks oh-plugins.lock (commit + SHA-256) before mounting external skills, roles, hooks, and gates, while oh-evals stays physically separate and read-only.~Web、TUI、IDE 与 CLI 客户端发送操作意图，断线后凭 since_seq 补齐增量；界面与会话网关通过 OH Surface API v1 归一化请求、核验审批签名并原地刷新单卡。PluginHost 在加载外部技能、角色、钩子与门禁前校验 oh-plugins.lock（提交与 SHA-256），oh-evals 物理独立只读挂载。',
    'INV-5 · One rolling card per Task; signed actions bind principal_id, mandate_id, tree_hash, rev, nonce, and exp. Plugins can never disable built-in checks or write oh-evals.~INV-5 · 每项任务仅维护一张滚动主卡，审批签名绑定 principal_id、mandate_id、tree_hash、rev、nonce 与 exp；插件禁关内置防线，禁写 oh-evals。'],
-  ['l-ctl','Layer 02~第 2 层','Control Plane & 4-Zone Context Compiler~确定性控制面与四区上下文编译层','Figure 1 · 02~图 1 · 02 区',
+  ['l-ctl','Layer 02~第 2 层','Deterministic Control Plane~确定性控制面','Figure 1 · 02~图 1 · 02 区',
    'Mixing state transitions with databases, SDKs, or wall-clock time destroys deterministic replay. Injecting timestamps and full logs into every prompt busts KV-cache prefixes and spikes cost.~把状态迁移与数据库驱动、云套件或系统时钟混写在一起，内核就无法确定性重放和单测；每轮把时间戳和完整日志塞进系统提示词，则会直接击穿前缀缓存并放大成本。',
    'L0 kernel is a pure reducer (events + command + injected clock → next state + outbox_effects) governing Mandates, the Run state machine, fencing tokens, DRAINING_GEAR switches, and verification verdicts. ContextCompiler builds the stable Z1–Z4 frame (frozen Z1/Z2, masked Z3, incremental Z4) and offloads outputs over 4 KB. apps/daemon (deployed as oh-controller in cloud) is the sole composition root and dispatches committed outbox work.~L0 纯内核以事件、命令和注入时间为输入，输出新状态与 outbox_effects，统一裁决授权令、状态机、栅栏、DRAINING_GEAR 切档与验真结果。ContextCompiler 编译 Z1–Z4 稳前缀帧并卸载超 4 KB 输出。apps/daemon（云端即 oh-controller）是唯一组装根，只负责装配适配器与分发已提交副作用。',
    'INV-1 · L0 imports contracts only with injected time and zero I/O or channel fields. INV-6 · Z1 freezes rules and roles; only Z2 freezes verified facts sorted by memory_id at Run start; both stay timestamp-free, and offloaded excerpts keep head/tail 10 lines plus errors.~INV-1 · L0 仅依赖 contracts，时钟由外部注入，零 I/O 与渠道字段。INV-6 · Z1 冻结规则与角色，仅 Z2 在启动时按 memory_id 固定排序冻结已验真事实，两区均禁含时间戳；卸载日志保留首尾各 10 行与报错上下文。'],
-  ['l-adp','Layer 03~第 3 层','Scheduling, Hook Cage & Zero-Secret DMZ Gateway~调度路由、钩子防线与零密钥 DMZ 网关层','Figure 1 · 03~图 1 · 03 区',
+  ['l-adp','Layer 03~第 3 层','Runtime Governance & DMZ Gateway~运行治理与零密钥网关','Figure 1 · 03~图 1 · 03 区',
    'Prompt reminders cannot stop a runaway agent from crossing paths or editing graders. Putting long-lived API keys inside containers exposes them to prompt injection, while stale workers overwrite newer runs.~口头提示词拦不住越权路径与假跑参数；把长期密钥放进容器环境变量会被提示词注入直接窃取；限流或失联后复活的旧工人还会覆盖新写手并造成并发透支。',
-   'RunnerPort unifies engine events onto 8 lifecycle hooks (pre_tool_use exits 2 on denial or parser failure) and selects quota slots through OH Quota Bridge API v1 with 429 fingerprint cooldown. SandboxPort manages isolated worktrees and snapshot cursors. Independently deployed oh-egress-proxy sits in the DMZ as the sole upstream exit: it verifies signed OH_RUN_LEASE tokens against active_fencing_token, reserves funds atomically before streaming, injects scoped credentials, and settles actual usage.~RunnerPort 将多引擎事件统一映射到 8 类生命周期钩子（pre_tool_use 越权与解析异常均以退出码 2 拒绝），经 OH Quota Bridge API v1 选号并冷却 429 指纹；SandboxPort 分配隔离工作树与游标快照。独立 DMZ 部署的 oh-egress-proxy 作为唯一出向口，核验签名租约与权威 active_fencing_token，流前原子预扣、代填限权凭证、流后精确结算。',
+   'The hook bus maps engine events to 8 lifecycle hooks (pre_tool_use exits 2 on denial or parser failure). The quota router selects slots via OH Quota Bridge API v1 and cools down the affected account after HTTP 429. The workspace and snapshot manager allocates isolated worktrees and restores cursors. Independently deployed oh-egress-proxy sits in the DMZ as the sole upstream exit: it verifies signed OH_RUN_LEASE tokens against active_fencing_token, reserves funds atomically before streaming, injects scoped credentials, and settles actual usage.~钩子总线将多引擎事件统一映射到 8 类生命周期钩子（pre_tool_use 越权与解析异常均以退出码 2 拒绝）。配额路由器经 OH Quota Bridge API v1 选号，遇到 HTTP 429 时按账号指纹冷却并换棒。工作区与快照调度器分配隔离工作树并按游标恢复。独立 DMZ 部署的 oh-egress-proxy 作为唯一出向口，核验签名租约与权威 active_fencing_token，流前原子预扣、代填限权凭证、流后精确结算。',
    'INV-2 · Upstream keys stay in the proxy memory. INV-3 · Stale fence returns 409, lost authority fails closed with 503 (never trusting cache alone), and local takeover SIGKILLs the old process group first.~INV-2 · 上游密钥仅留代理内存。INV-3 · 旧栅栏返 409，权威账本失联一律 fail-closed 返 503（禁单靠缓存放行），单机换棒先 SIGKILL 旧进程组。'],
-  ['l-exe','Layer 04~第 4 层','Isolated Execution Data Plane~隔离执行数据面','Figure 1 · 04~图 1 · 04 区',
+  ['l-exe','Layer 04~第 4 层','Isolated Execution Plane~隔离执行沙箱','Figure 1 · 04~图 1 · 04 区',
    'Spawning agent subprocesses inside the controller kills active work during rolling deploys. Guessing agent state from terminal colors misfires, and direct sandbox access to databases breaks containment.~控制面直接托管子进程会在滚动发布时打断在跑任务；靠终端颜色猜忙闲极易误判；一旦沙箱可直连数据库、对象存储或上游公网，被注入攻破就会扩散到全平台。',
-   'Workers (local signed-in coding CLIs or headless cloud API loops) execute one scoped step under a short lease. oh-sidecar (≈4 MB Go static binary, zero keys, depguard-blocked from importing proxy code) supervises the PTY ring buffer across controller restarts, emits explicit OSC 7501 status frames, reports over mTLS, and transfers large files via 60-second single-object presigned URLs. Model and Git traffic passes strictly through oh-egress-proxy; sandboxes never talk pod-to-pod.~执行工人（本地编程 CLI 或云端无头 API 循环）持短期租约执行授权单步。约 4 MB 零密钥 Go 守护 oh-sidecar（CI 硬禁导入代理代码）用环形缓冲保活伪终端并经 OSC 7501 显式回报状态，经 mTLS 对接控制面，大对象仅走 60 秒单对象预签名 URL。模型与 Git 流量强制走 oh-egress-proxy，沙箱间零直连。',
-   'INV-2 · Zero long-lived secrets, direct DB connections, or object-store credentials in sandboxes. Controller restarts never interrupt live PTY processes.~INV-2 · 沙箱零长期密钥、零直连数据库或对象存储凭证；控制面滚发不杀终端内正在执行的命令。'],
-  ['l-sta','Layer 05~第 5 层','Isomorphic Ledger, Staging Pointers & Anchored Memory~同构事务账本、暂存指针与源码血缘记忆层','Figure 1 · 05~图 1 · 05 区',
+   'Workers (local signed-in coding CLIs or headless cloud API loops) execute one scoped step under a short lease. oh-sidecar (≈4 MB Go static binary, zero keys, depguard-blocked from importing proxy code) keeps terminal sessions alive across controller restarts with a ring buffer, sends explicit structured terminal status frames (no screen-scraping) over mTLS, and transfers large files via 60-second single-object presigned URLs. Model and Git traffic passes strictly through oh-egress-proxy; sandboxes never talk pod-to-pod.~执行工人（本地编程 CLI 或云端无头 API 循环）持短期租约执行授权单步。约 4 MB 零密钥 Go 守护 oh-sidecar（CI 硬禁导入代理代码）用环形缓冲保活终端会话，经 mTLS 向控制面回传显式结构化终端状态帧（免正则抓屏），大对象仅走 60 秒单对象预签名 URL。模型与 Git 流量强制走 oh-egress-proxy，沙箱间零直连。',
+   'INV-2 · Zero long-lived secrets, direct DB connections, or object-store credentials in sandboxes. Controller restarts never interrupt live terminal processes.~INV-2 · 沙箱零长期密钥、零直连数据库或对象存储凭证；控制面滚发不杀终端内正在执行的命令。'],
+  ['l-sta','Layer 05~第 5 层','Persistent Ledger, Staging & Memory Backends~持久化账本与血缘存储底座','Figure 1 · 05~图 1 · 05 区',
    'In-memory state drops progress on disconnect; pasting 30 KB logs into messages explodes context; unanchored vector memories keep poisoning new sessions after refactors.~纯内存会话断线即丢；把数十 KB 日志和完整 diff 贴进对话会撑爆窗口；无源码来源与失效机制的向量记忆会在代码重构后反复向新会话投毒过期结论。',
-   'StorePort commits the next version, ordered events, idempotent outbox_effects, and budget entries in one ACID transaction across 12 isomorphic tables (SQLite WAL locally, PostgreSQL 16 in cloud). Staging separates shadow_tree_sha (restoring files without touching the developer’s Git index) from artifact:// (role-checked evidence with 7d local / 14d cloud TTL and 24h orphan sweep). ContextMemoryPort stores AnchorProvenance (path, lines, AST digest, quote) and rechecks base_sha at startup.~StorePort 在单事务内提交新版本、有序 events、幂等 outbox_effects 与预算流水（本地 SQLite WAL、云端 PostgreSQL 16，同构 12 表）。暂存层拆离 shadow_tree_sha（无污染还原文件树）与 artifact://（按角色鉴权，终态本地 7 天 / 云端 14 天、孤儿 24 小时回收）。ContextMemoryPort 为每条事实绑定 AnchorProvenance，启动按 base_sha 复核。',
+   'The transactional state ledger commits the next version, ordered events, idempotent outbox_effects, and budget entries in one ACID transaction across 12 isomorphic tables (SQLite WAL locally, PostgreSQL 16 in cloud). Staging separates shadow_tree_sha (restoring files without touching the developer’s Git index) from artifact:// (role-checked evidence with 7d local / 14d cloud TTL and 24h orphan sweep). The anchored memory store records AnchorProvenance (path, lines, AST digest, quote) and rechecks base_sha at startup.~权威事务状态账本在单事务内提交新版本、有序 events、幂等 outbox_effects 与预算流水（本地 SQLite WAL、云端 PostgreSQL 16，同构 12 表）。暂存层拆离 shadow_tree_sha（无污染还原文件树）与 artifact://（按角色鉴权，终态本地 7 天 / 云端 14 天、孤儿 24 小时回收）。源码血缘记忆库为每条事实绑定 AnchorProvenance，启动按 base_sha 复核。',
    'INV-6 · Outputs over 4 KB offload to artifact:// with head/tail 10 lines and error context kept inline (active-pointer pinning is a staging retention rule). INV-7 · Only V1–V3 verified facts enter default Z2; anchor mismatches mark STALE_NEEDS_REVERIFY and quarantine immediately.~INV-6 · 超 4 KB 输出卸载至 artifact:// 并保留首尾各 10 行与报错上下文（活跃期指针锁存属暂存回收规则）。INV-7 · 仅经 V1–V3 验真的事实进默认 Z2，锚点失配立即标 STALE_NEEDS_REVERIFY 并隔离。'],
   ['l-cln','Clean Room~独立洁净室','Ring-Fenced Triple Verification & Locked Grader~环外洁净室三重验真与只读锁死判分区','Figure 1 · V~图 1 · V 洁净室',
    'When a writer grades its own patch, dry-run flags, tautological tests, and same-family blind spots slip through. Leaving grading scripts writable lets a candidate weaken its own benchmark.~若让写手自测自批，假跑参数、顺着错误实现凑的同构用例和同家族盲区都会漏网；若判分脚本或清单可被候选分支写入，系统甚至会自己降低验收门槛。',
@@ -973,7 +996,7 @@ function architecture(){
   ['INV-6','L02/L05 · stable Z1/Z2~L02/L05 · 稳前缀与卸载'],
   ['INV-7','L05/V · anchors & :ro~L05/V · 血缘记忆与锁死判分']
  ];
- return chapter(0,'Five layers and an isolated clean room~五层架构与独立洁净室全景精讲','Figure 1 is the whole architecture—not a collection of port wrappers. Read the stack top to bottom to see what problem each layer solves, how its components coordinate, and which invariant keeps the boundary intact.~图 1 才是 o-harness 的架构本体——绝不是一堆端口包装壳。自上而下逐层读完，就能看清每一层解决什么工程痛点、核心组件如何协同，以及守住哪条硬不变量。',
+ return chapter(0,'Five layers and an isolated clean room~五层架构与独立洁净室全景精讲','Figure 1 shows the running components and storage backends. The sandbox contains only the scoped worker and its sidecar. The proxy supplies credentials for requests to external model providers and Git remotes (EXT).~图 1 展示运行组件与存储底座。隔离沙箱中只有受控执行工人和边车。沙箱访问外部模型与 Git 远端（EXT）时，由代理代填凭证。',
  '<div class="layer-stack">'+layers.map(([cls,code,name,zone,pain,how,inv])=>`<article class="layer-card ${cls}">
   <div class="layer-head"><div class="l-code">${tr(code)}</div><h4>${tr(name)}</h4><span class="l-zone">${tr(zone)}</span></div>
   <div class="layer-body">
@@ -985,10 +1008,10 @@ function architecture(){
  '<div class="inv-strip">'+invs.map(([k,v])=>`<div class="inv-chip"><b>${k}</b><span>${tr(v)}</span></div>`).join('')+'</div>'+
  '<div class="ortho-box" id="orthogonality">'+
  title('Why orthogonal: decoupling, three extension tiers, and four repos~为什么叫「正交」：层间解耦机制、三层扩展与四仓信任边界')+
- `<div class="ortho-banner"><p>${t('The five layers and isolated clean room above are the capability stack itself. The six internal Ports, external Protocol Bridges, and pinned Plugins below are simply the engineering seams that decouple those layers—so swapping a database, runtime, or client leaves the kernel and workflow rules untouched.','上面五层架构与独立洁净室是系统能力本体；下面常说的 6 个内部 Port 接口、外部协议 Bridge 与锁定 Plugin，只是让这五层代码彼此解耦、换底座不改内核的工程手段——o-harness 远不止 Port。')}</p></div>`+
+ `<div class="ortho-banner"><p>${t('All six Port interfaces are defined in the control plane’s oh-core/packages/contracts. At startup, apps/daemon binds each interface to the implementation for the selected deployment. For example, SandboxPort connects to a local worktree or cloud sandbox in layer 4, and StorePort connects to a SQLite WAL or PostgreSQL 16 ledger in layer 5. These code contracts let the kernel keep the same rules when a backend changes. The diagrams show the running subsystems and storage backends.','六个 Port 接口全部定义在控制面的 oh-core/packages/contracts 中。apps/daemon 启动时按部署模式装配各接口的实现。例如，SandboxPort 接入第 4 层的本地工作树或云沙箱，StorePort 接入第 5 层的 SQLite WAL 或 PostgreSQL 16 账本。代码通过这六个接口解耦，更换底座时内核规则保持不变。架构图展示实际运行的子系统和存储底座。')}</p></div>`+
  table(['Port~端口','Layer served~服务哪一层','Responsibility~职责','Contract methods~契约方法'],[
   ['SurfacePort','01 · Interfaces~01 · 接入层','Normalize requests, verify signed approvals, and replay missing events.~归一化请求、验签审批，补齐断线期间事件。','normalizeInbound · pushLedgerDelta'],
-  ['RunnerPort','03 · Adapters~03 · 调度与防线层','Map 8 hooks, select quota slots, and run turns.~映射 8 类钩子，选择配额槽位并执行回合。','selectQuotaSlot · startTurn'],
+  ['RunnerPort','03 · Runtime governance~03 · 运行治理','Map 8 hooks, select quota slots, and run turns.~映射 8 类钩子，选择配额槽位并执行回合。','selectQuotaSlot · startTurn'],
   ['SandboxPort','03/04 · Execution~03/04 · 执行面','Allocate isolated workspaces and capture tree cursors.~分配隔离工作树或沙箱并记录代码树游标。','allocate · snapshotTree'],
   ['StorePort','05 · Ledger~05 · 持久化状态层','Commit events, outbox effects, and budget holds atomically.~单事务提交事件、发件箱与预算预留。','commitTransition · reserveBudget'],
   ['ContextMemoryPort','05 · Memory~05 · 血缘记忆层','Recheck source anchors against base_sha.~对照源码基线 base_sha 复核历史事实。','queryVerifiedAnchors · reverifyAtBaseSha'],
@@ -998,7 +1021,7 @@ function architecture(){
  table(['Ring~圈层','Allowed dependency~允许依赖','Boundary~禁止跨越边界'],[
   ['0 · kernel','contracts','Pure deterministic decisions; zero external I/O or wall clock.~纯确定性决策，零外部读写与系统时钟。'],
   ['1 · ContextCompiler','contracts','Never imports the kernel or queries storage directly.~不导入内核，不直查数据库。'],
-  ['2 · Ports~2 · 六个端口','contracts','Adapters cannot cross-import other ports or mix local/cloud packages.~适配器禁互引其他端口内部，本地与云端包禁互引。'],
+  ['2 · Adapters~2 · 接口适配器','contracts','Adapters cannot cross-import other ports or mix local/cloud packages.~适配器禁互引其他端口内部，本地与云端包禁互引。'],
   ['3 · DMZ','oh-egress-proxy','Runs independently; sandbox sidecar cannot import proxy code.~独立进程部署，沙箱边车禁导入代理代码。']
  ])+
  cards([
@@ -1013,7 +1036,7 @@ function hookBus(){
  const id='hooks';
  let s=box(40,20,496,68,['Built-in hooks~内置钩子','builtin-kit/hooks/'],1)+box(624,20,496,68,['Pinned plugins~锁定的领域插件','hooks/hooks.json'],0)
  +edge(id,[[288,88],[288,128]])+edge(id,[[872,88],[872,128]],2,true)
- +box(140,128,880,68,['RunnerPort · LifecycleHookBridge','oh hook run'],3)+edge(id,[[580,196],[580,232]])
+ +box(140,128,880,68,['Hook Bus · LifecycleHookBridge~钩子总线 · LifecycleHookBridge','oh hook run'],3)+edge(id,[[580,196],[580,232]])
  +rect(20,232,1120,204,'#EEECE4');
  const events=['session_start','turn_start','pre_tool_use','post_tool_use','pre_compact','subagent_stop','stop','session_end'];
  const desc=['Verify anchors~复核锚点','Update Z4~写入 Z4','Check scope~检查权限','Offload logs~卸载日志','Save evidence~保存证据','Check receipt~核对收据','Check open work~检查未完事项','Seal snapshot~封存快照'];
@@ -1054,7 +1077,7 @@ function capabilities(){
   ['Step 4 · Rotate~第 4 步 · 同步递增换笼','Increment gear_epoch and active_fencing_token together, retire old leases, swap tool rules.~同步递增档位代数与栅栏号，吊销旧席位租约并切换 PreToolUse 铁笼。',true]
  ].map(([s,p,b])=>`<div class="gear-step${b?' barrier':''}"><small>${tr(s)}</small><p>${tr(p)}</p></div>`).join('')+'</div>'+
  title('II. 8-event lifecycle hook bus & three lines of defense~二、8 事件钩子总线与三道机械防线')+
- paragraph('RunnerPort maps each engine’s native events onto the same eight lifecycle hooks. A process wrapper supplies missing start and end events; if an engine lacks a pre-tool hook, read-only roles require a read-only mount.~RunnerPort 将不同引擎的原生事件映射到同一套八事件钩子总线。缺失的首尾事件由外层进程包装器补发；若引擎缺少调用前钩子，只读角色必须降级为只读挂载。')+
+ paragraph('The hook bus maps each engine’s native events onto the same eight lifecycle hooks. A process wrapper supplies missing start and end events; if an engine lacks a pre-tool hook, read-only roles require a read-only mount.~钩子总线将不同引擎的原生事件映射到同一套八事件钩子总线。缺失的首尾事件由外层进程包装器补发；若引擎缺少调用前钩子，只读角色必须降级为只读挂载。')+
  figure(hookBus(),'Lifecycle  /  8 events~生命周期  /  八个事件','Mandatory baseline checks run alongside pinned plugin hooks. No plugin can turn off the baseline.~内置底线检查与锁定插件钩子串联生效，任何插件不得禁用基线规则。')+hooks()+
  title('III. Shadow Git & Dual Rewind~三、影子 Git 与代码对话双撤回')+
  paragraph('Every sealed step stores a shadow_tree_sha cursor in a separate Git object store borrowing objects via alternates with a temporary GIT_INDEX_FILE—never touching HEAD or the developer’s staging area. On Dual Rewind, the host stops the old worker first, restores shadow_tree_sha, and cuts a transcript copy at the paired line (forking starts a child Run). If an engine lacks line-addressable history, it restarts cleanly from the restored tree and a ledger summary.~每个封存步都在独立影子对象库（via alternates 借对象与临时 GIT_INDEX_FILE）记录 shadow_tree_sha，绝不改动 HEAD 或开发者暂存区。触发 Dual Rewind 时，宿主先停旧工人，再恢复代码树并把对话副本截断到配对行（分叉则创建子运行）；不支持逐行截断的引擎从还原树与账本摘要重起干净会话。')+
@@ -1079,9 +1102,9 @@ function topology(){
  const {mode,simulation}=state,id='topology';
  const stopped=simulation===1||simulation===3;
  const boxes=[
- [['oh CLI','oh.sock'],['apps/daemon','L0 kernel'],['Worktree~本地工作树','PTY · CLI'],['SQLite WAL','Shadow Git~影子 Git']],
- [['oh-ui-web','SurfacePort'],['oh-controller','EdgeTunnelHub'],['oh node',stopped?'Offline~已离线':'WSS'],['Local files~本地文件','Coding CLIs~编程命令行']],
- [['oh-ui-chatops','SurfacePort'],['oh-controller','StorePort'],[stopped?'0-Pod':'oh-sidecar',stopped?'Sealed~已封存':'OH_RUN_LEASE'],[stopped?'No traffic~无流量':'oh-egress-proxy','DMZ']]
+ [['oh CLI','oh.sock'],['apps/daemon','L0 kernel'],['Worktree~本地工作树','Scoped CLI session~受控 CLI 会话'],['SQLite WAL','Shadow Git~影子 Git']],
+ [['oh-ui-web','Surface Gateway~界面网关'],['oh-controller','EdgeTunnelHub'],['oh node',stopped?'Offline~已离线':'WSS'],['Local files~本地文件','Coding CLIs~编程命令行']],
+ [['oh-ui-chatops','Surface Gateway~界面网关'],['oh-controller','State Ledger~权威账本'],[stopped?'0-Pod':'oh-sidecar',stopped?'Sealed~已封存':'OH_RUN_LEASE'],[stopped?'No traffic~无流量':'oh-egress-proxy','DMZ']]
  ][mode];
  let s='';
  boxes.forEach((lines,i)=>{
@@ -1109,7 +1132,7 @@ function simulate(){
  [['RUNNING','A paired node opens an outbound tunnel. The controller routes a typed task to runs.target_node_id.~配对节点主动建立长连。控制面按 runs.target_node_id 路由类型化任务。'],
  ['WAIT_LOCAL_NODE','With code_stay_local enabled, the task waits for the bound machine. No cloud worker fetches a copy.~启用 code_stay_local 后，任务等待绑定设备重新上线，云端不会拉取源码。'],
  ['RUNNING','The node checks for cancellation and validates its local policy before resuming from last_offset.~节点先检查任务是否取消并核验本机策略，再从 last_offset 续传。']],
- [['RUNNING','The sidecar relays terminal status to the controller. Only the proxy can inject upstream credentials.~边车把终端状态传给控制面，只有代理可以代填上游凭证。'],
+ [['RUNNING','The sidecar sends explicit structured terminal status frames (no screen-scraping) to the controller. Only the proxy can inject upstream credentials.~边车向控制面回传显式结构化终端状态帧（免正则抓屏），只有代理可以代填上游凭证。'],
  ['AWAITING_DECISION','Commit the final cursor atomically, then destroy the sandbox. The card stays live with zero pods and zero model tokens.~原子提交末步游标后销毁沙箱。卡片仍可操作，等待期间零实例、零词元消耗。'],
  ['RUNNING','A valid, unused signature authorizes a fresh lease and a new sandbox restored from the approved tree.~验签通过且操作未被使用，签发新租约，在新沙箱还原获批代码树。'],
  ['CANCELLED','The approval expires. Cancel the Run and release the budget hold without starting a pod.~审批超时，取消运行并释放预留预算，无需启动实例。']]
@@ -1122,7 +1145,7 @@ function runtime(){
  '<div id="owner">'+panorama()+'</div>'+
  title('Three deployment profiles~三种部署形态')+'<div id="mode">'+simulate()+'</div>'+
  title('What crosses the sandbox boundary?~什么可以穿过沙箱边界？')+
- paragraph('INV-2 · A cloud sandbox holds no persistent secrets and has no direct database or object storage access. The sidecar reports over mutual TLS. For a large object the controller issues a single-object, 60-second signed URL. Model and Git traffic must pass through oh-egress-proxy with an Ed25519-signed OH_RUN_LEASE.~INV-2 · 云沙箱没有长期密钥，不能直连数据库或对象存储。边车通过双向认证连接上报状态。传输大文件时，控制面签发仅限单个对象的 60 秒预签名地址。模型和 Git 请求持 Ed25519 签名的 OH_RUN_LEASE，经 oh-egress-proxy 转发。')+
+ paragraph('INV-2 · A cloud sandbox holds no persistent secrets and has no direct database or object storage access. The sidecar sends explicit structured terminal status frames (no screen-scraping) over mutual TLS. For a large object the controller issues a single-object, 60-second signed URL. Model and Git traffic must pass through oh-egress-proxy with an Ed25519-signed OH_RUN_LEASE.~INV-2 · 云沙箱没有长期密钥，不能直连数据库或对象存储。边车通过双向认证连接回传显式结构化终端状态帧（免正则抓屏）。传输大文件时，控制面签发仅限单个对象的 60 秒预签名地址。模型和 Git 请求持 Ed25519 签名的 OH_RUN_LEASE，经 oh-egress-proxy 转发。')+
  paragraph('INV-3 · Before starting a stream, the proxy checks the lease against active_fencing_token in PostgreSQL 16 and atomically reserves the budget. It settles actual use after the stream. A stale fence returns 409. Losing the authoritative ledger closes the route with 503, even if a cache survives.~INV-3 · 代理在开流前对照 PostgreSQL 16 权威账本的 active_fencing_token 核验租约，原子预扣预算，结束后按实际用量结算。栅栏过期返回 409。权威库失联时，即使缓存仍在，也会拒绝放行并返回 503。')+
  paragraph('INV-5 · A channel updates one card per Task in place. A signature binds the approver, Mandate, tree_hash, revision, nonce and expiry. A replay or a changed tree invalidates the decision. AWAITING_DECISION releases the sandbox after sealing, while PARKED preserves a Swarm seat for the next mention.~INV-5 · 每个渠道为同一任务原地更新一张主卡。签名绑定审批人、授权令、代码树哈希、修订号、一次性随机数和有效期。重复请求或代码树改变都会使审批失效。AWAITING_DECISION 在封存后释放沙箱，PARKED 则保留会诊席位，等待下次点名。')+
  title('Two staging pointers~两类暂存指针')+

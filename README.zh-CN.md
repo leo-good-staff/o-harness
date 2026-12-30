@@ -19,31 +19,33 @@
 
 ## 01 · 五层架构与独立洁净室
 
-五层架构与独立洁净室才是 `o-harness` 的系统本体，绝不是一堆端口包装壳。自上而下逐层职责如下：
+图 1 展示运行组件与存储底座。隔离沙箱中只有受控执行工人和边车。沙箱访问外部模型与 Git 远端（EXT）时，由代理代填凭证。
 
 | 层次 | 解决什么工程痛点 | 核心组件与协同 | 守住哪条硬不变量 |
 | --- | --- | --- | --- |
-| **01 · 接入与可插拔插件生态层** | 渠道模板与编辑器协议侵入核心，业务技能与判分题集捆绑导致插件可篡改判分。 | 客户端发意图并凭 `since_seq` 重放增量；`SurfacePort`（`OH Surface API v1`）原地更新单卡并验签；`PluginHost` 校验 `oh-plugins.lock`（提交 + SHA-256），`oh-evals` 独立只读挂载。 | **`INV-5`** · 一任务一主卡，签名绑定 `principal_id`、`mandate_id`、`tree_hash`、`rev`、`nonce` 与 `exp`。 |
-| **02 · 确定性控制面与四区编译层** | 状态逻辑混入 I/O 或系统时钟导致不可重放；时间戳进系统提示击穿前缀缓存。 | 纯函数 `L0 kernel` 将事件、命令与注入时钟归约为新状态与 `outbox_effects`；`ContextCompiler` 编译 `Z1–Z4` 并卸载超 4 KB 输出；`apps/daemon`（云端 `oh-controller`）是唯一组装根。 | **`INV-1`** · L0 仅依赖 `contracts` 与注入时间。**`INV-6`** · `Z1`/`Z2` 无时间戳（仅 `Z2` 按 `memory_id` 排序），卸载留首尾各 10 行与报错。 |
-| **03 · 调度、钩子防线与 DMZ 网关层** | 口头提示拦不住越权；容器长期 Key 易被注入窃取；旧工人复活覆盖新写手。 | `RunnerPort` 归一化 8 类钩子（`pre_tool_use` 退出码 2）并冷却 `429` 指纹；`SandboxPort` 管理工作树与游标；DMZ `oh-egress-proxy` 查权威 `active_fencing_token`、流前预扣、代填限权凭证、流后结算。 | **`INV-2`** · 上游密钥仅留代理内存。**`INV-3`** · 旧栅栏 `409`，失联 `503 fail-closed`，单机换棒先 `SIGKILL` 旧进程组。 |
-| **04 · 隔离执行数据面** | 控制面直接托管子进程会在滚发时杀任务；沙箱直连数据库放大失陷影响面。 | 工人持短期租约执行授权单步；约 4 MB 零密钥 Go 守护 `oh-sidecar` 用环形缓冲保活终端、经 `OSC 7501` 显式回报并走 `mTLS`，大对象仅用 60 秒单对象预签名 URL；出向仅经 `oh-egress-proxy`。 | **`INV-2`** · 沙箱零长期密钥、零直连数据库或对象存储凭证；控制面滚发不杀在跑命令。 |
-| **05 · 同构账本、暂存与血缘记忆层** | 纯内存会话断线即丢；大日志撑爆窗口；无锚点向量记忆在重构后反复投毒。 | `StorePort` 单事务提交 12 张同构表（SQLite WAL / PostgreSQL 16）；`shadow_tree_sha` 无污染还原代码树，`artifact://` 按角色鉴权；`ContextMemoryPort` 维护 `AnchorProvenance` 并在启动时复核 `base_sha`。 | **`INV-6`** · 超 4 KB 输出卸载至 `artifact://` 并留首尾各 10 行与报错上下文（活跃期指针锁存属暂存回收规则）。**`INV-7`** · 仅过 V1–V3 的事实进默认 `Z2`，失配即标 `STALE_NEEDS_REVERIFY`。 |
+| **01 · 多端接入与扩展生态** | 渠道模板与编辑器协议侵入核心，业务技能与判分题集捆绑导致插件可篡改判分。 | 客户端发意图并凭 `since_seq` 重放增量；界面与会话网关（`OH Surface API v1`）原地更新单卡并验签；`PluginHost` 校验 `oh-plugins.lock`（提交 + SHA-256），`oh-evals` 独立只读挂载。 | **`INV-5`** · 一任务一主卡，签名绑定 `principal_id`、`mandate_id`、`tree_hash`、`rev`、`nonce` 与 `exp`。 |
+| **02 · 确定性控制面** | 状态逻辑混入 I/O 或系统时钟导致不可重放；时间戳进系统提示击穿前缀缓存。 | 纯函数 `L0 kernel` 将事件、命令与注入时钟归约为新状态与 `outbox_effects`；`ContextCompiler` 编译 `Z1–Z4` 并卸载超 4 KB 输出；`apps/daemon`（云端 `oh-controller`）是唯一组装根。 | **`INV-1`** · L0 仅依赖 `contracts` 与注入时间。**`INV-6`** · `Z1`/`Z2` 无时间戳（仅 `Z2` 按 `memory_id` 排序），卸载留首尾各 10 行与报错。 |
+| **03 · 运行治理与零密钥网关** | 口头提示拦不住越权；容器长期 Key 易被注入窃取；旧工人复活覆盖新写手。 | 钩子总线归一化 8 类生命周期钩子（`pre_tool_use` 退出码 2）。配额路由器遇到 `429` 时按账号指纹冷却并换棒。工作区与快照调度器分配隔离工作树并按游标恢复。DMZ `oh-egress-proxy` 查权威 `active_fencing_token`、流前预扣、代填限权凭证、流后结算。 | **`INV-2`** · 上游密钥仅留代理内存。**`INV-3`** · 旧栅栏 `409`，失联 `503 fail-closed`，单机换棒先 `SIGKILL` 旧进程组。 |
+| **04 · 隔离执行沙箱** | 控制面直接托管子进程会在滚发时杀任务；沙箱直连数据库放大失陷影响面。 | 工人持短期租约执行授权单步；约 4 MB 零密钥 Go 守护 `oh-sidecar` 用环形缓冲保活终端会话，经 `mTLS` 回传显式结构化终端状态帧（免正则抓屏），大对象仅用 60 秒单对象预签名 URL；出向仅经 `oh-egress-proxy`。 | **`INV-2`** · 沙箱零长期密钥、零直连数据库或对象存储凭证；控制面滚发不杀在跑命令。 |
+| **05 · 持久化账本与血缘存储底座** | 纯内存会话断线即丢；大日志撑爆窗口；无锚点向量记忆在重构后反复投毒。 | 权威事务状态账本在单个事务内写入事件、发件箱与预算流水，使用 12 张同构表（SQLite WAL / PostgreSQL 16）；`shadow_tree_sha` 无污染还原代码树，`artifact://` 按角色鉴权；源码血缘记忆库维护 `AnchorProvenance` 并在启动时复核 `base_sha`。 | **`INV-6`** · 超 4 KB 输出卸载至 `artifact://` 并留首尾各 10 行与报错上下文（活跃期指针锁存属暂存回收规则）。**`INV-7`** · 仅过 V1–V3 的事实进默认 `Z2`，失配即标 `STALE_NEEDS_REVERIFY`。 |
 | **V · 独立洁净室验真区** | 写手自测掩盖假跑、同构用例与同家族盲区；可写判分脚本易被候选降低标准。 | 隔离工作树或无网只读 Pod 执行 V1 零词元闸门、盲写 V2 `SpecTester`（`403` 屏蔽补丁）与跨家族 V3 `Reviewer`（登记 `DissentRecord`）；`locked_grader.py` 以 `:ro` 挂载 `evals/` 并核验控制面 `frozen_manifest.sha256`。 | **`INV-4`** · 写手与裁判物理隔离，未关闭 P0 阻断 `COMPLETED`。**`INV-7`** · 候选分支禁改判分基准。 |
+
+<a id="orthogonality"></a>
 
 ### 为什么叫「正交」：层间解耦机制、三层扩展与四仓信任边界
 
-常说的 6 个内部 **Port**、外部协议 **Bridge** 与锁定 **Plugin**，只是让上述五层彼此解耦、换底座不改内核的工程手段，而不是系统全部。
+六个 Port 接口全部定义在控制面的 `oh-core/packages/contracts` 中。`apps/daemon` 启动时按部署模式装配各接口的实现。例如，`SandboxPort` 接入第 4 层的本地工作树或云沙箱，`StorePort` 接入第 5 层的 SQLite WAL 或 PostgreSQL 16 账本。代码通过这六个接口解耦，更换底座时内核规则保持不变。架构图展示实际运行的子系统和存储底座。
 
 | 端口 | 服务哪一层 | 核心职责 | 可替换实现 |
 | --- | --- | --- | --- |
 | `SurfacePort` | 01 · 接入层 | 归一化请求、验签审批、补齐增量事件 | `oh-ui-web` 或 `oh-ui-chatops` |
-| `RunnerPort` | 03 · 调度防线层 | 映射 8 类钩子、选号路由、启动回合 | 编程命令行或无头接口 |
+| `RunnerPort` | 03 · 运行治理 | 映射 8 类钩子、选号路由、启动回合 | 编程命令行或无头接口 |
 | `SandboxPort` | 03/04 · 执行面 | 隔离工作区并保存代码树游标 | 本地工作树或云沙箱 |
 | `StorePort` | 05 · 账本层 | 单事务提交事件、发件箱与预算预留 | SQLite WAL 或 PostgreSQL 16 |
 | `ContextMemoryPort` | 05 · 记忆层 | 对照 `base_sha` 复核历史事实锚点 | 本机搜索或共享索引 |
 | `VerifierPort` | V · 洁净室 | 在写手工作树之外收集 V1–V3 证据 | 隔离工作树或一次性验证实例 |
 
-- **四圈依赖防火墙**：`0 kernel` → `contracts`；`1 ContextCompiler` → `contracts`；`2 Ports` → `contracts`（禁止跨端口引用内部或混引本地/云端包）；`3 DMZ` → `oh-egress-proxy`（边车禁导代理代码）。
+- **四圈依赖防火墙**：`0 kernel` → `contracts`；`1 ContextCompiler` → `contracts`；`2 Adapters` → `contracts`（禁止跨端口引用内部或混引本地/云端包）；`3 DMZ` → `oh-egress-proxy`（边车禁导代理代码）。
 - **三层扩展**：**Port** 负责底座互斥替换；**Bridge** 是仓外独立进程（不限语言），经标准协议与超时熔断对接配额池、聊天端或既有索引；**Plugin** 按 `oh-plugins.lock` 摘要叠加领域技能、角色、钩子与零词元门禁。
 - **四个核心仓**：`oh-core`（无头控制面与命令行）、`oh-sandbox-plane`（`oh-sidecar` 与独立部署的 `oh-egress-proxy`）、`oh-evals`（只读题集与 `locked_grader.py`）、`oh-deploy-gitops`（云端基础设施）。外部 UI、配额桥与插件均在四仓之外独立演进。
 
