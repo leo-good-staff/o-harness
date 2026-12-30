@@ -24,10 +24,10 @@
 | 层次 | 解决什么工程痛点 | 核心组件与协同 | 守住哪条硬不变量 |
 | --- | --- | --- | --- |
 | **01 · 接入与可插拔插件生态层** | 渠道模板与编辑器协议侵入核心，业务技能与判分题集捆绑导致插件可篡改判分。 | 客户端发意图并凭 `since_seq` 重放增量；`SurfacePort`（`OH Surface API v1`）原地更新单卡并验签；`PluginHost` 校验 `oh-plugins.lock`（提交 + SHA-256），`oh-evals` 独立只读挂载。 | **`INV-5`** · 一任务一主卡，签名绑定 `principal_id`、`mandate_id`、`tree_hash`、`rev`、`nonce` 与 `exp`。 |
-| **02 · 确定性控制面与四区编译层** | 状态逻辑混入 I/O 或系统时钟导致不可重放；时间戳进系统提示击穿前缀缓存。 | 纯函数 `L0 kernel` 将事件、命令与注入时钟归约为新状态与 `outbox_effects`；`ContextCompiler` 编译 `Z1–Z4` 并卸载超 4 KB 输出；`apps/daemon`（云端 `oh-controller`）是唯一组装根。 | **`INV-1`** · L0 仅依赖 `contracts` 与注入时间。**`INV-6`** · `Z1`/`Z2` 无时间戳，卸载留首尾各 10 行与报错。 |
+| **02 · 确定性控制面与四区编译层** | 状态逻辑混入 I/O 或系统时钟导致不可重放；时间戳进系统提示击穿前缀缓存。 | 纯函数 `L0 kernel` 将事件、命令与注入时钟归约为新状态与 `outbox_effects`；`ContextCompiler` 编译 `Z1–Z4` 并卸载超 4 KB 输出；`apps/daemon`（云端 `oh-controller`）是唯一组装根。 | **`INV-1`** · L0 仅依赖 `contracts` 与注入时间。**`INV-6`** · `Z1`/`Z2` 无时间戳（仅 `Z2` 按 `memory_id` 排序），卸载留首尾各 10 行与报错。 |
 | **03 · 调度、钩子防线与 DMZ 网关层** | 口头提示拦不住越权；容器长期 Key 易被注入窃取；旧工人复活覆盖新写手。 | `RunnerPort` 归一化 8 类钩子（`pre_tool_use` 退出码 2）并冷却 `429` 指纹；`SandboxPort` 管理工作树与游标；DMZ `oh-egress-proxy` 查权威 `active_fencing_token`、流前预扣、代填限权凭证、流后结算。 | **`INV-2`** · 上游密钥仅留代理内存。**`INV-3`** · 旧栅栏 `409`，失联 `503 fail-closed`，单机换棒先 `SIGKILL` 旧进程组。 |
 | **04 · 隔离执行数据面** | 控制面直接托管子进程会在滚发时杀任务；沙箱直连数据库放大失陷影响面。 | 工人持短期租约执行授权单步；约 4 MB 零密钥 Go 守护 `oh-sidecar` 用环形缓冲保活终端、经 `OSC 7501` 显式回报并走 `mTLS`，大对象仅用 60 秒单对象预签名 URL；出向仅经 `oh-egress-proxy`。 | **`INV-2`** · 沙箱零长期密钥、零直连数据库或对象存储凭证；控制面滚发不杀在跑命令。 |
-| **05 · 同构账本、暂存与血缘记忆层** | 纯内存会话断线即丢；大日志撑爆窗口；无锚点向量记忆在重构后反复投毒。 | `StorePort` 单事务提交 12 张同构表（SQLite WAL / PostgreSQL 16）；`shadow_tree_sha` 无污染还原代码树，`artifact://` 按角色鉴权；`ContextMemoryPort` 维护 `AnchorProvenance` 并在启动时复核 `base_sha`。 | **`INV-6`** · 活跃期指针锁存。**`INV-7`** · 仅过 V1–V3 的事实进默认 `Z2`，失配即标 `STALE_NEEDS_REVERIFY`。 |
+| **05 · 同构账本、暂存与血缘记忆层** | 纯内存会话断线即丢；大日志撑爆窗口；无锚点向量记忆在重构后反复投毒。 | `StorePort` 单事务提交 12 张同构表（SQLite WAL / PostgreSQL 16）；`shadow_tree_sha` 无污染还原代码树，`artifact://` 按角色鉴权；`ContextMemoryPort` 维护 `AnchorProvenance` 并在启动时复核 `base_sha`。 | **`INV-6`** · 超 4 KB 输出卸载至 `artifact://` 并留首尾各 10 行与报错上下文（活跃期指针锁存属暂存回收规则）。**`INV-7`** · 仅过 V1–V3 的事实进默认 `Z2`，失配即标 `STALE_NEEDS_REVERIFY`。 |
 | **V · 独立洁净室验真区** | 写手自测掩盖假跑、同构用例与同家族盲区；可写判分脚本易被候选降低标准。 | 隔离工作树或无网只读 Pod 执行 V1 零词元闸门、盲写 V2 `SpecTester`（`403` 屏蔽补丁）与跨家族 V3 `Reviewer`（登记 `DissentRecord`）；`locked_grader.py` 以 `:ro` 挂载 `evals/` 并核验控制面 `frozen_manifest.sha256`。 | **`INV-4`** · 写手与裁判物理隔离，未关闭 P0 阻断 `COMPLETED`。**`INV-7`** · 候选分支禁改判分基准。 |
 
 ### 为什么叫「正交」：层间解耦机制、三层扩展与四仓信任边界
@@ -93,6 +93,6 @@
 | 云端单体 Agent | 托管服务捆绑队列、会话与容器 | 密钥与判分常共处同一仓库或信任域 | 向量记忆通常缺 `base_sha` 复核 | 开箱即用，难保源码留本地与底座替换 |
 | **`o-harness`** | 五层绑定授权令、租约、栅栏与双游标 | CI 红线 + 退出码 2 铁笼 + V1–V3 + `:ro` 判分 + DMZ 代理 | `Z1`/`Z2` 稳前缀、`artifact://`、`AnchorProvenance` | 可审计多智能体工程；代价是额外验收调用、游标落盘与失联硬停 |
 
-**诚实工程代价**：全档位运行 V1–V3 约增加 1.3–1.5 倍模型调用（微改按风险分级跳过 V2）；账本失联时主动阻断云端出向（`503`）以换取不脑裂不透支；`code_stay_local` 下节点离线须等重连；大面积纯格式化可能误标锚点为旧。所有延迟与成本指标仍属待实测设计目标。
+**诚实工程代价**：全档位运行 V1–V3 预计增加约 1.3–1.5 倍词元开销（微改按风险分级跳过 V2）；账本失联时主动阻断云端出向（`503`）以换取不脑裂不透支；`code_stay_local` 下节点离线须等重连；大面积纯格式化可能误标锚点为旧。所有延迟与成本指标仍属待实测设计目标。
 
 [查看完整对比表与可检索词典](https://leo-good-staff.github.io/o-harness/?lang=zh#roadmap) · [MIT 许可证](LICENSE)
