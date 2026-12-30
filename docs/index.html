@@ -2,145 +2,451 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>o-harness</title>
-<link rel="icon" href="data:,">
 <style>
-:root{color-scheme:light dark;--bg:#f8f9f6;--panel:#fff;--ink:#122c33;--soft:#475e64;--line:#d3dfdb;--accent:#006b5c;--wash:#dff4eb;--hot:#aa401c;--paper:#eef3f0;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
-@media(prefers-color-scheme:dark){:root{--bg:#0c191f;--panel:#13262c;--ink:#ecf6f4;--soft:#b0c6c7;--line:#32494e;--accent:#81e8ca;--wash:#193e39;--hot:#ffad85;--paper:#162c32}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+:root{--paper:#FAF9F5;--ink:#181715;--teal:#1F5B5E;--clay:#C25934;--rust:#A74020;--muted:#615E55;--line:#CECABF;--sand:#F3F0E8;--sage:#E6EEE9;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif;overflow-wrap:anywhere}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1184px,91%);margin:auto}
-header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
-.bar,nav,.row{display:flex;align-items:center;gap:16px}
-.bar{height:72px;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;font-weight:740;font-size:23px;letter-spacing:-1px;white-space:nowrap}
-nav{gap:clamp(14px,2.2vw,36px);font-size:14px;font-weight:560;color:var(--soft)}
-nav a{border-bottom:2px solid transparent;padding:6px 0}
-nav a:hover,nav a.active{color:var(--accent);border-color:currentColor}
-button,summary,select{font:inherit;font-weight:590;color:inherit;cursor:pointer}
-button,select{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:10px 15px;font-size:14px;line-height:1.45}
-button:hover,select:hover,summary:hover{color:var(--accent);border-color:var(--accent)}
-button[aria-pressed=true],button.primary{color:var(--bg);background:var(--ink);border-color:var(--ink)}
-button:disabled{cursor:default;opacity:.45}
-:focus-visible{outline:3px solid #de7934;outline-offset:2px}
-#jump{display:none}
-.hero{scroll-margin-top:72px;background:#0c2930;color:#f5fcf9}
-.cover{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:60px 0 46px}
-.k,.tag,small{font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
-.hero .k{color:#98ebd0;display:flex;align-items:center;gap:12px}
-.hero .k:before{content:"";width:25px;border-top:2px solid #87e9c6}
-h1,h2,h3,h4,p{margin:0}
-h1{font-size:clamp(50px,6.1vw,88px);line-height:1.02;letter-spacing:-.035em;margin:24px 0}
-h1 span{color:#92efcf}
-:lang(zh) h1{font-size:clamp(42px,5vw,74px);letter-spacing:-.045em;line-height:1.17}
-.hero p{color:#c6dbdd;font-size:19px;line-height:1.55;max-width:490px}
-.hero .row{margin-top:30px;flex-wrap:wrap;gap:12px}
-.cta{display:inline-flex;align-items:center;justify-content:space-between;padding:13px 19px;font-size:15px;font-weight:650;border-radius:8px;border:1px solid #567177;gap:20px}
-.cta:first-child{background:#98efcf;color:#0c2930;border-color:#98efcf}
-.cta:hover,.chapters a:hover{background:#fff;color:#123239}
-.hero aside{margin-top:20px;color:#acc5c9;font-size:14px}
+a:hover,summary:hover{color:var(--rust)}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);background:var(--paper);padding:9px 15px;border-radius:4px;max-width:100%;font-size:14px}
+button,summary,[data-node]{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled){border-color:var(--teal)}
+button[aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+[data-node]:hover rect,[data-node]:focus-visible rect{stroke:var(--clay);stroke-width:4}
+.wrap{width:min(92%,1380px);margin:auto}
+header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:5}
+header .wrap,nav,.row,.brand,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header .wrap{height:72px}
+.brand{font:700 28px/1 var(--serif);letter-spacing:-1px;gap:11px}
+.brand i{position:relative;display:block;width:26px;height:26px;background:linear-gradient(90deg,transparent 41%,var(--teal) 41% 58%,transparent 58%),linear-gradient(transparent 42%,var(--teal) 42% 58%,transparent 58%);border:1.5px solid var(--teal);border-radius:50%}
+.brand i:after{content:"";position:absolute;background:var(--clay);width:8px;height:8px;right:-2px;top:-2px}
+nav{gap:clamp(16px,2.7vw,50px);font-size:14px;font-weight:550}
+nav a{display:flex;align-items:baseline;gap:7px}
+nav a[aria-current]{color:var(--rust)}
+nav span,small,.meta,figcaption,.tag{color:var(--rust);font:600 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+#menu{display:none}
+#lang{border:0;border-left:1px solid var(--line);border-radius:0;background:none;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);align-items:center;column-gap:4%;padding:44px 0 58px}
+.hero figure{grid-area:1/2/3/3}
+.hero .intro{align-self:end}
+.hero aside{align-self:start;margin-top:28px}
+.meta:before{content:"";display:inline-block;width:33px;border-top:2px solid var(--clay);margin:0 12px 4px 0}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2,h3,.big{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.038em;text-wrap:balance}
+h1{font-size:clamp(46px,4.75vw,74px);margin:22px 0}
+em{font-weight:400;color:var(--rust)}
+:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) h3{line-height:1.22;letter-spacing:.01em;font-weight:600}
+:lang(zh-CN) em{font-style:normal}
+h2{font-size:clamp(38px,4vw,64px);margin:18px 0}
+h3{font-size:clamp(28px,2.65vw,42px);margin:54px 0 22px}
+h4{font-size:18px;line-height:1.4;margin-bottom:8px}
+p{max-width:72ch;margin:12px 0}
+.intro p:not(.note),.lead{color:#41423D;font-size:clamp(17px,1.36vw,21px);line-height:1.55}
+.note,figcaption{font-size:14px;color:var(--muted);line-height:1.55}
+figcaption{font:14px/1.5 system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:12px 0 0}
+figure>.row{margin-bottom:10px;gap:8px}
+figure button{font-size:13px;padding:6px 11px;background:transparent}
+.drawing{border:1px solid #C5BFB2;border-radius:5px;background:var(--paper);min-width:0}
+.hero .drawing{box-shadow:0 10px 25px #4F382709}
 svg{display:block;width:100%;height:auto}
-.chapters{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #37545b}
-.chapters a{display:flex;align-items:center;gap:12px;padding:22px 10px;font-weight:550;font-size:14px}
-.chapters b{color:#68c8ae;font:13px var(--mono)}
-section{scroll-margin-top:72px;padding:78px 0;border-bottom:1px solid var(--line)}
-h2{font-size:clamp(34px,4vw,54px);line-height:1.13;letter-spacing:-.028em;margin:12px 0 18px}
-h3{font-size:clamp(22px,2.4vw,30px);line-height:1.23;letter-spacing:-.03em;margin:42px 0 14px}
-h4{font-size:18px;line-height:1.35;margin-bottom:8px;letter-spacing:-.015em}
-:lang(zh) h2,:lang(zh) h3{letter-spacing:0;line-height:1.3}
-p,.note{color:var(--soft)}
-.lede{font-size:19px;max-width:810px;margin-bottom:30px}
-.grid,.split,.pair{display:grid;gap:16px;margin:20px 0;grid-template-columns:repeat(3,1fr)}
-.split{grid-template-columns:1.4fr 1fr;align-items:start}
-.pair{grid-template-columns:1fr 1fr}
-.panel,details,.scroll{border:1px solid var(--line);border-radius:13px;background:var(--panel)}
-.panel{padding:24px}
-.panel h4:not(:first-child){margin-top:14px}
-.panel p+p,details p+p{margin-top:12px}
-.problem{border-top:1px solid var(--line);padding:16px 5px 8px 0;display:flex;gap:13px}
-.problem b{font:14px var(--mono);color:var(--hot);padding-top:4px;min-width:21px}
-.note{font-size:14px;margin:12px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.out{border-left:3px solid var(--accent);padding:18px 22px;background:var(--wash);border-radius:0 9px 9px 0;margin:16px 0}
-details{margin:10px 0}
-summary{padding:17px 20px}
-details>div{padding:0 20px 20px}
-pre,code,.id{font:14px/1.6 var(--mono)}
-code,.id{color:var(--accent)}
-pre{background:var(--paper);white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:8px}
-.scroll{margin:14px 0;overflow:auto}
-table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
-td,th{padding:13px 16px;vertical-align:top;border-bottom:1px solid var(--line);min-width:112px}
-th{background:var(--paper);font-weight:650}
-tr:last-child td{border:none}
-.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:var(--paper);min-width:114px}
-.diagram text{fill:var(--ink);font:600 15px var(--mono)}
-.diagram .caption{font:600 15px system-ui}
-.diagram rect{fill:var(--paper);stroke:var(--line)}
-.diagram .edge{stroke:var(--soft);stroke-width:1.6;fill:none}
-.diagram .node{cursor:pointer}
-.diagram .node:is(:hover,:focus-visible) rect,.diagram .chosen rect{stroke:var(--accent);fill:var(--wash);stroke-width:2}
-.diagram .chosen text{fill:var(--accent)}
-.diagram .muted{fill:var(--soft)}
-.diagram .marked{fill:var(--hot)}
-#detail{align-self:start;position:sticky;top:92px}
-#detail .out{margin-bottom:0}
-@media(min-width:961px){#map svg{max-height:740px}}
-#detail h3{margin:10px 0}
-#steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#steps button{text-align:left}
-input{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px 16px;color:inherit;font:inherit;width:100%}
-footer{padding:40px 0}
-footer .row,.controls{justify-content:space-between}
-.controls{margin-top:15px;gap:5px}
-@media(max-width:960px){
-#detail{position:static}nav{display:none}#jump{display:block;margin-left:auto;max-width:42%}
-.split,.cover{grid-template-columns:1fr}.cover{gap:15px;padding-top:44px}.cover>svg{max-width:570px;margin:auto}
-.grid,.chapters{grid-template-columns:repeat(2,1fr)}.chapters a{padding:13px 4px}.hero p{max-width:680px}
+.zoomed{overflow:auto;max-height:72vh;overscroll-behavior:contain}
+.zoomed svg{min-width:var(--natural)}
+#inspector{border-top:2px solid var(--clay);font-size:15px;padding-top:16px}
+#inspector h4{margin-top:9px;font-size:21px}
+#inspector p{margin:7px 0}
+.limit{color:var(--rust)}
+[id]{scroll-margin-top:86px}section{scroll-margin-top:70px;border-top:1px solid var(--line);padding:82px 0}
+section:nth-of-type(odd){background:var(--sand)}
+section>.wrap{max-width:1140px}
+section .lead{margin-bottom:38px;max-width:70ch}
+.split,.pair,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:22px 0}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel,.out{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:5px}
+.panel p,.out p{margin-bottom:0}
+.out{background:var(--sage);border:0;border-left:3px solid var(--teal);margin-top:15px}
+.out h4,code,.tag{color:var(--teal)}
+code,pre{font:14px/1.65 var(--mono)}
+pre{margin:15px 0;padding:22px;background:#212A29;color:var(--paper);overflow:auto;max-height:500px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.scroll{overflow:auto;max-width:100%;margin:20px 0}
+table{border-collapse:collapse;font-size:15px;text-align:left;width:100%;line-height:1.5}
+th,td{padding:14px 18px 14px 4px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:var(--teal);border-top:2px solid var(--teal)}
+td:first-child{width:24%;font:600 14px/1.6 var(--mono)}
+td:nth-child(2){max-width:46ch}
+.matrix{min-width:920px}
+.matrix td:first-child{width:14%}
+details{padding:9px 0;border-bottom:1px solid var(--line)}
+summary{font-weight:600}
+.tree{font:14px/1.55 var(--mono);max-height:400px;overflow:auto}
+.tree details{border:0;padding:4px 0}
+.tree details>*:not(summary){margin-left:14px}
+.tree button{text-align:left;display:block;padding:5px 7px;border:0;max-width:calc(100% - 14px)}
+#file,#wire .panel{align-self:start}
+#file p{margin-bottom:18px}
+#dictionary{width:100%;padding:14px;font-size:17px}
+#definitions{margin-top:20px}
+#definitions article{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);padding:16px 0;gap:20px}
+#definitions article p{margin:0}
+footer{padding:28px 0;font-size:15px}
+@media(max-width:1050px){
+ nav span{display:none}.hero{grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:3%}
+ .hero aside{grid-column:1/-1}.hero{row-gap:0}.hero figure{grid-area:1/2}
+ .grid{grid-template-columns:1fr}
 }
-@media(max-width:630px){
-body{font-size:15px}.bar{height:62px;gap:7px}.logo{font-size:18px;gap:6px}.bar button,.bar select{padding:9px;font-size:13px}.bar svg{max-width:25px}
-.cover{padding:36px 0 12px}.hero p,.lede{font-size:17px}.hero .row{margin-top:20px;gap:8px}.hero aside{margin-top:14px;font-size:13px}
-.cta{font-size:13px;gap:8px;padding:12px}.chapters a{font-size:13px}.chapters{padding:6px 0}.k{font-size:11px}
-section{padding:43px 0;scroll-margin-top:62px}.grid,.pair{grid-template-columns:1fr;gap:10px}.panel{padding:16px}.drawing{padding:7px}.problem{padding:13px 0 6px}
-#steps{grid-template-columns:1fr 1fr}button{padding:10px;font-size:13px}td,th{padding:10px;min-width:90px;font-size:14px}
-table:not(.matrix) :is(td,th){min-width:0}
-pre,code{font-size:13px}details>div{padding:0 12px 14px}.diagram .caption{font-size:16px}
+@media(max-width:820px){
+ header .wrap{height:60px;gap:8px}.brand{font-size:24px}.brand i{width:22px;height:22px}
+ #menu{display:block;margin-left:auto;border:0}
+ nav{display:none}nav.open{display:grid;position:absolute;top:60px;left:0;right:0;padding:24px 5%;background:var(--paper);border-bottom:1px solid var(--line)}
+ nav span{display:inline}
+ #lang,#menu{padding:6px 9px}
+ .hero{display:block;padding:32px 0 40px}
+ .wrap{width:90%}
+ .meta,small{font-size:11px}
+ h1{font-size:clamp(39px,10vw,56px);margin:14px 0}
+ .hero figure{margin-top:22px}
+ .hero aside{margin-top:20px}
+ section{padding:48px 0;scroll-margin-top:59px}
+ .pair,.split{grid-template-columns:minmax(0,1fr);gap:14px}
+ .panel,.out{padding:17px}
+ h3{margin-top:36px}
+ .tabs button{padding:7px 10px;font-size:13px}
+ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;font-size:13px}
+ table,.matrix,tbody,tr{display:block;min-width:0}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tr{border-top:1px solid var(--teal);padding:12px 0}
+ td,td:first-child,.matrix td:first-child,td:nth-child(2){display:grid;grid-template-columns:31% minmax(0,1fr);gap:12px;padding:6px 0;width:100%;max-width:none;border:0}
+ td:before{content:attr(data-label);color:var(--teal);font:600 13px/1.5 system-ui,sans-serif}
+ .tree{font-size:13px}
+ #definitions article{display:block}
+ .controls{gap:4px}
+ #wire button{font-size:13px;padding:7px 9px}
 }
 </style>
 </head>
-<body>
-<header id="header"></header>
-<main id="main"></main>
-<footer id="foot" class="wrap"></footer>
+<body id="top">
+<header></header>
+<main></main>
+<footer class="wrap"></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-let lang=new URLSearchParams(location.search).get('lang');
-try{lang=lang||localStorage.getItem('oh-lang')}catch{}
-if(lang!=='zh')lang='en';
+const state={node:4,impact:0,repo:0,file:0,owner:0,mode:0,simulation:0,contract:0,flow:0,step:0};
+const query=new URL(location.href);
+let saved;
+try{saved=localStorage.getItem('lang')}catch{}
+let lang=(query.searchParams.get('lang')||saved)==='zh'?'zh':'en';
+const title=s=>'<h3>'+tr(s)+'</h3>';
+const caption=s=>'<p class="note">'+tr(s)+'</p>';
+const paragraph=s=>'<p>'+tr(s)+'</p>';
+const cards=(items,cls='grid')=>'<div class="'+cls+'">'+items.map(([h,p])=>'<article class="panel"><h4>'+tr(h)+'</h4>'+paragraph(p)+'</article>').join('')+'</div>';
+const drawing=svg=>'<div class="drawing">'+svg+'</div>';
+function figure(svg,name,hint){
+ return `<figure><div class="row"><small>${tr(name)}</small><button data-zoom aria-pressed="false">${t('Enlarge','放大')} ＋</button></div>${drawing(svg)}<figcaption>${tr(hint)}</figcaption></figure>`
+}
+
 const t=(en,zh)=>lang==='zh'?zh:en;
 const tr=s=>s.includes('~')?s.split('~')[lang==='zh'?1:0]:s;
 const num=i=>String(i+1).padStart(2,'0');
-const ids=['features','architecture','runtime','contracts','flows','roadmap'];
-const names=['Capabilities~功能全景','Architecture~架构设计','Runtime~三模运行','Contracts~协议契约','Wire flows~交互链路','Roadmap~路线图'];
+// Geometry uses the same coordinate system in both languages.
+const overview = {
+  areas: [
+    [36, 94, 1528, 158],
+    [36, 300, 1152, 168],
+    [36, 516, 1152, 168],
+    [36, 732, 1152, 168],
+    [36, 948, 1152, 160],
+    [1236, 300, 328, 808]
+  ],
+  nodes: [
+    [84, 132, 340, 106],
+    [484, 132, 360, 106],
+    [904, 132, 640, 106],
+    [84, 340, 330, 112],
+    [484, 340, 360, 112],
+    [904, 340, 264, 112],
+    [84, 556, 330, 112],
+    [484, 556, 360, 112],
+    [904, 556, 264, 112],
+    [84, 772, 330, 112],
+    [484, 772, 360, 112],
+    [904, 772, 264, 112],
+    [84, 986, 330, 108],
+    [484, 986, 360, 108],
+    [904, 986, 264, 108],
+    [1254, 340, 292, 148],
+    [1254, 556, 292, 148],
+    [1254, 772, 292, 164]
+  ],
+  links: [
+    [0, 1, 0, false, [[424, 166], [484, 166]], 454, 152],
+    [1, 0, 0, true, [[484, 206], [424, 206]], 454, 222],
+    [1, 4, 0, false, [[592, 238], [592, 340]], 542, 276],
+    [4, 1, 0, true, [[736, 340], [736, 238]], 784, 276],
+    [2, 5, 0, true, [[1036, 238], [1036, 340]], 1096, 276],
+    [2, 15, 1, true, [[1400, 238], [1400, 340]], 1400, 276],
+    [4, 3, 0, false, [[484, 376], [414, 376]], 449, 362],
+    [3, 4, 0, true, [[414, 416], [484, 416]], 449, 432],
+    [4, 5, 0, false, [[844, 376], [904, 376]], 874, 361],
+    [5, 4, 0, true, [[904, 416], [844, 416]], 874, 432],
+    [12, 3, 0, true, [[84, 1040], [58, 1040], [58, 396], [84, 396]], 98, 924],
+    [4, 6, 0, false, [[530, 452], [530, 492], [249, 492], [249, 556]], 386, 480],
+    [4, 7, 0, false, [[602, 452], [602, 556]], 664, 493],
+    [7, 4, 0, true, [[752, 556], [752, 452]], 810, 492],
+    [5, 8, 1, true, [[1036, 452], [1036, 556]], 1090, 492],
+    [6, 9, 0, false, [[178, 668], [178, 772]], 132, 708],
+    [9, 6, 0, true, [[318, 772], [318, 668]], 372, 708],
+    [7, 10, 0, false, [[592, 668], [592, 772]], 532, 708],
+    [10, 7, 0, true, [[744, 772], [744, 668]], 798, 708],
+    [9, 10, 0, false, [[414, 828], [484, 828]], 449, 814],
+    [10, 8, 1, false, [[844, 800], [874, 800], [874, 612], [904, 612]], 897, 709],
+    [8, 11, 1, false, [[1036, 668], [1036, 772]], 1084, 708],
+    [10, 13, 0, true, [[664, 884], [664, 986]], 759, 924],
+    [5, 14, 0, false, [[1168, 412], [1196, 412], [1196, 1012], [1168, 1012]], 1177, 487],
+    [8, 14, 1, true, [[1168, 612], [1210, 612], [1210, 1046], [1168, 1046]], 1186, 924],
+    [5, 15, 0, false, [[1168, 368], [1254, 368]], 1211, 352],
+    [15, 16, 0, false, [[1400, 488], [1400, 556]], 1448, 522],
+    [16, 17, 1, true, [[1400, 704], [1400, 772]], 1456, 738],
+    [16, 14, 0, true, [[1254, 668], [1224, 668], [1224, 1080], [1168, 1080]], 1286, 981]
+  ],
+  foot: [
+    [36, 1130, 492, 128],
+    [554, 1130, 492, 128],
+    [1072, 1130, 492, 128]
+  ]
+};
+const network = {
+  areas: [
+    [36, 118, 1848, 96],
+    [36, 260, 1848, 138],
+    [36, 452, 1404, 336],
+    [1468, 452, 416, 336],
+    [36, 852, 580, 366],
+    [668, 852, 536, 366],
+    [1256, 852, 628, 366],
+    [36, 1280, 428, 252],
+    [488, 1280, 836, 252],
+    [1348, 1280, 536, 252]
+  ],
+  nodes: [
+    [84, 150, 820, 54, 5],
+    [960, 150, 880, 54, 5],
+    [64, 294, 560, 92, 4],
+    [680, 294, 560, 92, 4],
+    [1296, 294, 560, 92, 4],
+    [64, 488, 420, 114, 0],
+    [528, 488, 432, 114, 0],
+    [1004, 488, 412, 114, 0],
+    [64, 652, 420, 118, 0],
+    [528, 652, 432, 118, 0],
+    [1004, 652, 412, 118, 0],
+    [1492, 488, 368, 114, 4],
+    [1492, 652, 368, 118, 3],
+    [58, 888, 536, 124, 0],
+    [58, 1066, 336, 132, 5],
+    [412, 1066, 182, 132, 4],
+    [690, 888, 492, 124, 0],
+    [690, 1066, 492, 132, 5],
+    [1278, 888, 280, 124, 1],
+    [1582, 888, 280, 124, 1],
+    [1278, 1066, 584, 132, 5],
+    [58, 1316, 384, 196, 5],
+    [510, 1316, 404, 196, 0],
+    [938, 1316, 364, 196, 0],
+    [1370, 1316, 248, 196, 1],
+    [1638, 1316, 224, 196, 2]
+  ],
+  links: [
+    [0, 2, 0, false, [[344, 204], [344, 294]], 294, 238],
+    [0, 4, 0, false, [[780, 204], [780, 224], [1576, 224], [1576, 294]], 1350, 224],
+    [1, 2, 0, false, [[1060, 204], [1060, 240], [490, 240], [490, 294]], 760, 240],
+    [1, 3, 0, false, [[1260, 204], [1260, 250], [960, 250], [960, 294]], 1100, 250],
+    [2, 5, 0, false, [[190, 386], [190, 488]], 142, 428],
+    [5, 2, 0, true, [[360, 488], [360, 386]], 424, 428],
+    [3, 5, 0, false, [[820, 386], [820, 414], [420, 414], [420, 488]], 602, 412],
+    [5, 3, 0, true, [[456, 488], [456, 434], [960, 434], [960, 386]], 763, 433],
+    [4, 5, 0, false, [[1400, 386], [1400, 404], [1120, 404], [1120, 444], [274, 444], [274, 488]], 1250, 404],
+    [5, 6, 0, false, [[484, 526], [528, 526]], 506, 512],
+    [6, 5, 0, true, [[528, 566], [484, 566]], 506, 582],
+    [6, 7, 0, false, [[960, 526], [1004, 526]], 982, 513],
+    [7, 6, 0, true, [[1004, 566], [960, 566]], 982, 582],
+    [6, 8, 0, false, [[620, 602], [620, 628], [274, 628], [274, 652]], 360, 628],
+    [8, 9, 0, false, [[484, 710], [528, 710]], 506, 694],
+    [8, 10, 0, false, [[420, 652], [420, 616], [1210, 616], [1210, 652]], 1106, 616],
+    [11, 7, 0, true, [[1492, 545], [1416, 545]], 1454, 530],
+    [12, 10, 0, true, [[1492, 710], [1416, 710]], 1454, 694],
+    [9, 13, 0, false, [[580, 770], [580, 814], [240, 814], [240, 888]], 396, 814],
+    [13, 9, 0, true, [[410, 888], [410, 834], [628, 834], [628, 770]], 516, 834],
+    [9, 16, 0, false, [[756, 770], [756, 888]], 702, 818],
+    [16, 9, 0, true, [[920, 888], [920, 770]], 988, 818],
+    [10, 18, 0, false, [[1310, 770], [1310, 888]], 1254, 818],
+    [18, 10, 0, true, [[1408, 888], [1408, 770]], 1472, 818],
+    [13, 14, 0, false, [[170, 1012], [170, 1066]], 122, 1039],
+    [14, 13, 0, true, [[296, 1066], [296, 1012]], 336, 1039],
+    [13, 15, 0, false, [[503, 1012], [503, 1066]], 548, 1039],
+    [16, 17, 0, false, [[840, 1012], [840, 1066]], 776, 1039],
+    [17, 16, 0, true, [[1040, 1066], [1040, 1012]], 1094, 1039],
+    [18, 19, 1, false, [[1558, 950], [1582, 950]], 1570, 922],
+    [19, 20, 1, false, [[1722, 1012], [1722, 1066]], 1780, 1039],
+    [13, 21, 0, true, [[58, 950], [44, 950], [44, 1414], [58, 1414]], 80, 1252],
+    [16, 21, 0, true, [[690, 990], [636, 990], [636, 1244], [250, 1244], [250, 1316]], 446, 1244],
+    [9, 22, 0, false, [[652, 770], [652, 1264], [652, 1316]], 652, 1264],
+    [19, 22, 1, true, [[1862, 950], [1874, 950], [1874, 1244], [770, 1244], [770, 1316]], 1575, 1241],
+    [7, 23, 0, true, [[1222, 602], [1222, 628], [1446, 628], [1446, 804], [1222, 804], [1222, 1264], [1120, 1264], [1120, 1316]], 1120, 1264],
+    [10, 24, 0, false, [[1240, 770], [1240, 1264], [1494, 1264], [1494, 1316]], 1372, 1266],
+    [25, 24, 1, true, [[1638, 1414], [1618, 1414]], 1628, 1348],
+    [24, 23, 0, true, [[1370, 1414], [1302, 1414]], 1336, 1396],
+    [23, 22, 0, true, [[938, 1414], [914, 1414]], 926, 1348]
+  ],
+  foot: [
+    [36, 1554, 598, 152],
+    [661, 1554, 598, 152],
+    [1286, 1554, 598, 152]
+  ]
+};
+const owners=['oh-core','oh-sandbox-plane','oh-evals','oh-deploy-gitops','Extensions~外部扩展','External systems~外部系统'];
+const overviewRows=[
+ // title, caption, contract, forbidden dependency
+ ['Clients~客户端','Web · TUI · IDE · CLI','Clients send intent and resume the stream at since_seq.~客户端发送操作意图，重连时从 since_seq 补齐事件。','Clients cannot write the ledger directly.~客户端不得直写账本。'],
+ ['SurfacePort','OH Surface API v1','Normalize an action, verify its signature and update the task card in place.~把操作转成统一命令，核验签名后原地刷新任务卡。','Keep channel fields out of L0.~渠道字段不得进入 L0。'],
+ ['Plugins & evaluation suites~插件与评测套件','oh-plugins.lock  /  oh-evals :ro','PluginHost verifies the package digest before loading hooks.~插件宿主加载钩子前先校验包摘要。','A plugin cannot replace a built-in check or edit the grader.~插件不得替换内置检查或改写判分器。'],
+ ['ContextCompiler','Z1 + Z2  /  Z3 + Z4','Compile the same prefix for every turn in a Run. New evidence goes into Z4.~同一次运行的每一轮都复用稳定前缀，新证据进入 Z4。','The compiler imports contracts only. It cannot query a database.~编译器只导入 contracts，不能查数据库。'],
+ ['L0 kernel~L0 确定性内核','Events → state + outbox~事件 → 状态与发件箱','Replay events with a command and an injected time. The result is a new state and a list of effects.~内核以事件、命令和注入时间为输入，计算新状态和待执行操作。','The kernel imports only contracts. Time comes from the caller.~只允许依赖 contracts，连时间也要由外部传入。'],
+ ['apps/daemon','oh-controller','The daemon wires the adapters for one profile and dispatches committed effects.~守护进程按部署模式组装适配器，分发已提交的操作。','State transitions belong to the kernel.~状态迁移只能由内核决定。'],
+ ['RunnerPort','8 hooks · quota~8 个钩子与配额路由','Select a quota slot, start a turn and report the outcome to the bridge.~选择配额槽位，启动回合，把结果报告给配额桥。','Keep provider credentials out of the frame.~上下文帧不得携带供应商凭证。'],
+ ['SandboxPort','Worktree · snapshot~工作树与快照','Allocate an isolated tree and return a cursor for each sealed step.~分配隔离工作树，每步封存后返回游标。','Snapshots must leave the developer’s Git index intact.~快照不得改动开发者的 Git 暂存区。'],
+ ['oh-egress-proxy','DMZ · Ed25519','Check the lease and active_fencing_token, then reserve budget before streaming.~核对租约和 active_fencing_token，在流式请求前原子预扣。','Return 503 if the authority is unavailable, even with a cached token.~权威库失联时即使有缓存也返回 503。'],
+ ['Worker~执行工人','Coding CLIs · API~编程命令行与接口','Run one scoped step under a short lease. Report tool results to the controller.~持短期租约执行授权范围内的一步，将结果交回控制面。','The worker cannot certify its own patch.~工人自测不能作为补丁放行依据。'],
+ ['oh-sidecar','PTY · OSC 7501','Keep the terminal alive and relay explicit status over mutual TLS.~守护终端，通过双向认证连接回传显式状态。','No long-lived keys, direct database or object store credentials.~禁持长期密钥，禁直连数据库或持有对象存储凭证。'],
+ ['Upstreams~上游服务','Models · Git~模型与 Git','The proxy inserts scoped credentials for an allowed host and reference.~代理仅为授权主机和分支代填限权凭证。','A sandbox has no direct route upstream.~沙箱没有直达上游的通路。'],
+ ['ContextMemoryPort','AnchorProvenance','Recheck source anchors against base_sha before freezing verified facts.~冻结已验证事实前，按 base_sha 复核源码锚点。','Stale facts cannot enter the next default Z2.~标旧事实不能进入下一次运行的默认 Z2。'],
+ ['Staging~暂存对象','shadow_tree_sha · artifact://','A tree restores files. A content digest identifies the evidence for that step.~代码树用于恢复文件，内容摘要用于核对该步证据。','Object reads require a role check and a scoped grant.~读取对象须先核验角色并取得范围受限的授权。'],
+ ['StorePort','SQLite · PG 16','Commit the next version, ordered events and outbox in one transaction.~把新版本、有序事件和发件箱写入同一事务。','A stale version must fail the write.~版本过期时必须拒绝写入。'],
+ ['V1 / V2','Gates · SpecTester~机械检查与盲测','V1 checks the frozen tree. V2 writes tests from the public specification in isolation.~V1 检查冻结树，V2 在隔离环境里仅看公开规格编写测试。','SpecTester cannot read the patch or private logs.~盲测员不能读取补丁或私有日志。'],
+ ['V3 / Reviewer~V3 / 异源审查','Independent review~独立审查与异议记录','Run blind tests offline, then give the diff to a reviewer from a different model family.~离线执行盲测后，把差异交给另一模型家族审查。','An open P0 DissentRecord blocks completion.~未关闭的 P0 异议会阻止完成。'],
+ ['Locked grader~锁定判分器','oh-evals · :ro','A trusted host verifies the frozen manifest and runs locked_grader.py in isolation.~可信宿主核验冻结清单，在隔离环境执行 locked_grader.py。','The candidate branch cannot supply the manifest. Mode 0444 alone is insufficient.~候选分支不能提供基准清单，仅设 0444 也不够。']
+];
+const networkRows=[
+ ['Developer on A~设备 A 的开发者','Create, inspect and resume a Run~发起、查看和恢复运行'],
+ ['Mobile approver~移动端审批人','Inspect the proposed tree and sign a decision~核对代码树并签署决策'],
+ ['oh-ui-web','Desktop and mobile~桌面与移动浏览器'],
+ ['oh-ui-chatops','ChatOps Card · rev + nonce~单卡审批 · rev + nonce'],
+ ['oh-ui-tui / oh CLI','Terminal client · CLI in oh-core~终端客户端 · 命令行归属 oh-core'],
+ ['SurfacePort','OH Surface API v1','DecisionDescriptor · since_seq'],
+ ['L0 kernel~L0 确定性内核','Mandate · gear_epoch','State → outbox~新状态与待办操作'],
+ ['ContextCompiler · PluginHost','Z1–Z4 · oh-plugins.lock','Digest check~插件摘要校验'],
+ ['apps/daemon','Local daemon or oh-controller~本地守护进程或云端总控','Wire adapters~组装适配器'],
+ ['EdgeTunnelHub','NodeTaskEnvelope','target_node_id · last_offset'],
+ ['Cloud adapters~云端适配器','Lease issuer · sandbox scheduler~租约签发与沙箱调度','Ed25519 · OH_RUN_LEASE'],
+ ['Domain plugins~领域插件','Skills · roles · gates~技能、角色与门禁','hooks/hooks.json'],
+ ['oh-deploy-gitops','Deployment policies~部署策略','NetworkPolicy · staging TTL~网络策略与暂存保留期'],
+ ['oh node / A','Outbound tunnel · local policy~反向长连与本机策略','8 hooks · shadow Git~8 个钩子与影子 Git'],
+ ['Coding CLIs~编程命令行','Claude Code / Codex','Local sign-in~本机登录'],
+ ['Quota~配额桥','oh-quota-pool','fp8 · 429'],
+ ['oh node / B','Owner-controlled access~设备所有者授权','code_stay_local'],
+ ['Coding CLIs~编程命令行','Claude Code / Codex','Resume in the same workspace~原工作区续跑'],
+ ['oh-sidecar','PTY · OSC 7501','Short lease~短期租约'],
+ ['oh-egress-proxy','DMZ · :8443','Fence + reserve~查栅栏并预扣'],
+ ['Model gateway~模型网关','Metered model streams~按量计费的模型流','oh-quota-litellm'],
+ ['Git remote~代码远端','Each node fetches locally~各节点自行拉取代码','No source relay~云控不转发源码'],
+ ['StorePort','SQLite WAL / PostgreSQL 16','12 tables · active_fencing_token~12 张表 · active_fencing_token'],
+ ['Artifacts & memory~产物与记忆','artifact:// · base_sha','Scoped reads~按角色授权读取'],
+ ['VerifierPort','V1 → V2 → V3','DissentRecord'],
+ ['oh-evals','locked_grader.py',':ro']
+];
+const zones=[
+ ['Interfaces & extensions~界面与扩展','Control plane~控制面','Port adapters~端口适配器','Execution~执行面','Persistent state~持久化状态','Clean room~洁净室'],
+ ['People~使用者','Interfaces~使用渠道','Control plane~控制面','Extensions & operations~扩展与运维','Device A~本地设备 A','Device B~远端设备 B','Sandbox & DMZ~沙箱与密钥隔离区','Source~代码来源','Ledger & storage~账本与存储','Clean room~洁净室']
+];
+const labels=[
+ ['Act~操作','Sync~同步','① Intent~① 请求','Refresh~刷新','Digest~摘要',':ro','State~状态','Frame~帧','Outbox','Lease~租约','base_sha','② Dispatch~② 派单','Allocate~分配','Cursor~游标','Public key~公钥','③ Hooks~③ 钩子','429','mTLS','OSC 7501','PTY','④ Lease~④ 租约','Key~代填','⑤ Snapshot~⑤ 快照','CAS','Fence~栅栏','⑥ Test~⑥ 送验','Tests~用例','Score~判分','Receipt~回执'],
+ ['① Web~① 网页','CLI','Web~网页','Card~单卡','HTTPS','since_seq','nonce','rev','CLI','Cmd~命令','Seq~序号','State~状态','Z1–4','② Outbox','Bind~装配','Cloud~云端','SHA','YAML','③ A','WSS','③ B','WSS','mTLS','OSC 7501','PTY','Stream~回传','429','Hooks~钩子','Stream~回传','','④ Key~④ 代填','Git','Git','CAS','Fence~栅栏','base_sha','⑤ Verify~⑤ 验真','','Ack~收据','']
+];
+const notes=[
+ [['Handoffs~权责交接','① Intent → ② dispatch → ③ hooks~① 请求 → ② 派单 → ③ 钩子','④ Lease → ⑤ snapshot → ⑥ verify~④ 租约 → ⑤ 快照 → ⑥ 验真'],
+ ['Recovery~恢复依据','A cursor pairs a tree with a transcript.~游标配对代码树和对话位置。','A new fence retires the old worker.~新栅栏号让旧工人失去权限。'],
+ ['Trust boundary~信任边界','Reserve funds before the first token.~首个词元发出前先预扣预算。','No authority → 503~权威账本失联 → 503']],
+ [['Control~控制面','oh-controller runs apps/daemon.~oh-controller 运行 apps/daemon。','One kernel serves all three profiles.~三种模式共用同一个内核。'],
+ ['Locality~数据驻留','Nodes dial out and keep their credentials.~节点主动连接，凭证留在本机。','Offline → WAIT_LOCAL_NODE~节点离线 → WAIT_LOCAL_NODE'],
+ ['Isolation~物理隔离','Only the proxy supplies upstream keys.~只有代理能为上游请求代填密钥。','The verifier mounts oh-evals read-only.~验真环境只读挂载 oh-evals。']]
+];
+const ink='#181715', teal='#1F5B5E', red='#A74020', paper='#FAF9F5';
+function canvas(id,w,h,body,label){
+ return `<svg xmlns="http://www.w3.org/2000/svg" id="${id}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="group" aria-label="${tr(label)}" font-family="system-ui,sans-serif" text-anchor="middle">
+ <title>${tr(label)}</title>
+ <defs>${[teal,red,'#756D62'].map((c,i)=>`<marker id="${id}-${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`).join('')}</defs>
+ <rect width="${w}" height="${h}" fill="${paper}"/>
+ ${body}</svg>`
+}
+function rect(x,y,w,h,fill,stroke='none',r=4){
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>`
+}
+function label(x,y,s,size,color=ink,bold=500,align='middle'){
+ return `<text x="${x}" y="${y}" dy=".34em" text-anchor="${align}" font-size="${size}" font-weight="${bold}" fill="${color}">${tr(s).replaceAll('&','&amp;')}</text>`
+}
+function box(x,y,w,h,rows,kind=0,size=20,small=17){
+ const [bg,stroke,fg,sub]=[
+  ['#FFFDF8','#918B7F',ink,'#49483F'],['#E0ECE7',teal,teal,teal],['#FAE6D9','#C25934',red,'#77381F'],[teal,teal,'#FFFFFF','#DFF4EA'],[ink,ink,paper,'#E9DFCD']
+ ][kind];
+ const gap=Math.min(size+8,(h-10)/rows.length);
+ return `<g>${rect(x,y,w,h,bg,stroke,6)}${rows.map((s,i)=>label(x+w/2,y+h/2+(i-(rows.length-1)/2)*gap,s,i?small:size,i?sub:fg,i?500:680)).join('')}</g>`
+}
+function edge(id,points,k=0,dash=false,both=false){
+ const mark=`url(#${id}-${k})`;
+ return `<polyline points="${points.map(p=>p.join(',')).join(' ')}" stroke="${[teal,red,'#756D62'][k]}" stroke-width="2.6" fill="none" marker-end="${mark}" ${both?'marker-start="'+mark+'"':''} ${dash?'stroke-dasharray="7 5"':''}/>`
+}
+function mapSvg(full=false,staticImage=false){
+ const m=full?1:0,id=full?'network':'overview',w=full?1920:1600,h=full?1730:1280;
+ const {areas,nodes,links,foot}=full?network:overview;
+ const rows=full?networkRows:overviewRows;
+ const name=full?'Multi-machine runtime~多机运行时':'Five layers and a clean room~五层架构与独立洁净室';
+ const filter=full?state.owner:0;
+ const matches=i=>!filter||nodes[i][4]===filter-1;
+ let out=`<g>${rect(36,16,w-72,60,paper)}${label(42,46,full?'02  /  '+tr(name):'01  /  '+tr(name),30,ink,700,'start')}`;
+ ['Request~请求','Return~回传','Trust check~信任校验'].forEach((s,i)=>{
+  const x=w-698+i*220;
+  out+=edge(id,[[x,46],[x+58,46]],[0,2,1][i],i===1)+label(x+74,46,s,19,ink,550,'start')
+ });
+ out+='</g>';
+ areas.forEach(([x,y,a,b],i)=>{
+  const secure=full?i===9:i===5;
+  const key=full?['01','02','03','·','4A','4B','4C','05','·','·'][i]:i===5?'V':num(i);
+  out+='<g>'+rect(x,y,a,b,secure?'#F6E6DB':['#EEECE4','#E3ECE7','#F1ECE1','#F4EDE0','#E9E9E0'][i%5],secure?'#C25934':'#CBC6B9',9)+label(x+(full?[33,33,482,24,33,272,182,33,303,182][i]:[33,33,33,314,33,23][i]),y+17,key+'  /  '+tr(zones[m][i]),18,secure?red:teal,700,'start')+'</g>'
+ });
+ let tags='';
+ links.forEach(([from,to,risk,dash,pts,x,y],i)=>{
+  const fade=filter&&!matches(from)&&!matches(to);
+  const attrs=fade?' opacity=".16"':'';
+  out+=`<g${attrs}>${edge(id,pts,risk?1:dash?2:0,dash)}</g>`;
+  const s=tr(labels[m][i]);
+  if(!s)return;
+  const size=full?13:15;
+  const width=Math.ceil([...s].reduce((n,c)=>n+(c.charCodeAt(0)>255?1.1:.69),0)*size)+6;
+  tags+=`<g${attrs}>${rect(x-width/2,y-11,width,22,paper)}${label(x,y,s,size,risk?red:teal,640)}</g>`
+ });
+ nodes.forEach(([x,y,a,b,owner],i)=>{
+  const active=!full&&!staticImage&&i===state.node;
+  const tone=full?[1,2,2,0,0,0][owner]:[0,1,0,1,3,0,0,0,2,0,1,0,0,0,1,2,2,2][i];
+  const attrs=full?`data-owner="${owner}" opacity="${matches(i)?1:.17}"`:staticImage?'':`data-node="${i}" role="button" tabindex="0" aria-label="${tr(rows[i][0]).replaceAll('&','&amp;')}" aria-pressed="${active}"`;
+  const size=full?(a<255?18:b<60?16:22):a<300?22:25;
+  const words=full?rows[i]:rows[i].slice(0,2);
+  out+=`<g ${attrs}>${active?rect(x-5,y-5,a+10,b+10,'none','#C25934',10):''}${box(x,y,a,b,words,full&&i===6?3:tone,size,full?(b<60?14:a<255?15:17):19)}</g>`
+ });
+ foot.forEach(([x,y,a,b],i)=>{
+  out+='<g>'+rect(x,y,a,b,['#E5EDE8','#F0ECE2','#F9E9DC'][i])+notes[m][i].map((s,j)=>label(x+22,y+b/2+(j-1)*32,s,j?18:21,j?ink:i===2?red:teal,j?480:700,'start')).join('')+'</g>'
+ });
+ return canvas(id,w,h,out+tags,name)
+}
 
-const tabs=(id,items,n)=>'<div class="tabs" id="'+id+'">'+items.map((x,i)=>'<button data-on="'+id+'" data-i="'+i+'" aria-pressed="'+(i===n)+'">'+tr(x)+'</button>').join('')+'</div>';
+const tabs=(id,items,n)=>'<div class="tabs" data-group="'+id+'">'+items.map((x,i)=>'<button data-on="'+id+'" data-i="'+i+'" aria-pressed="'+(i===n)+'">'+tr(x)+'</button>').join('')+'</div>';
 function table(headers,rows,cls=''){
- return '<div class="scroll" tabindex="0"><table class="'+cls+'"><thead><tr>'+headers.map(x=>'<th>'+tr(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+tr(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ return '<div class="scroll" tabindex="0"><table class="'+cls+'"><thead><tr>'+headers.map(x=>'<th>'+tr(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-label="'+tr(headers[i])+'">'+tr(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
-function cards(items,cls='grid'){
- return '<div class="'+cls+'">'+items.map(([h,p])=>'<article class="panel"><h4>'+tr(h)+'</h4><p>'+tr(p)+'</p></article>').join('')+'</div>'
-}
-function chapter(n,title,intro,html){
- return '<section id="'+ids[n]+'"><div class="wrap"><div class="k">'+num(n)+' / '+tr(names[n])+'</div><h2>'+tr(title)+'</h2><p class="lede">'+tr(intro)+'</p>'+html+'</div></section>'
-}
-function fold(title,body){return '<details><summary>'+tr(title)+'</summary><div>'+body+'</div></details>'}
-function caption(s){return '<p class="note">'+tr(s)+'</p>'}
-function title(s){return '<h3>'+tr(s)+'</h3>'}
-const features=[["1. Check every handoff", "1. 在关键时刻检查交接", "Eight hooks cover a session from startup through shutdown. Before a tool runs, PreToolUse checks the role and path. A worker outside its scope gets exit code 2. At handoff, missing evidence sends the work back.", "八个钩子覆盖会话启动到结束。工具运行前，PreToolUse 检查角色和路径。越权写入会得到退出码 2。交卷时若缺少证据，系统退回补齐。"], ["2. Load skills on demand", "2. 按需加载技能", "One oh command line exposes tasks, artifacts and reviews. A short skill file tells an agent when to use them. PluginHost checks the SHA-256 digest in oh-plugins.lock before loading domain rules, keeping unused tools out of the prompt.", "统一的 oh 命令行提供任务、产物和验收入口。简短的技能文件说明何时调用。PluginHost 按 oh-plugins.lock 中的 SHA-256 摘要核验领域规则，避免无关工具占满提示词。"], ["3. Keep one task card in sync", "3. 让各端看到同一张任务卡", "A terminal reports explicit status via OSC 7501. Each connected interface updates one card per task in place. After a disconnect, since_seq retrieves missing events so a phone can pick up where a desktop left off.", "终端通过 OSC 7501 显式报告状态。每个界面为同一任务原地更新一张卡片。断线后按 since_seq 补齐缺失事件，手机就能接着电脑上的进度操作。"], ["4. Change teams without losing ownership", "4. 改变分工时同步移交执行权", "Board queues independent work, Lead coordinates overlapping changes and Swarm convenes a read-only discussion. Only a human or Lead can switch within allowed_gears. DRAINING_GEAR finishes the active step, captures a snapshot, advances gear_epoch and the fence, then installs new tool rules. On HTTP 429 the quota bridge cools the account and a fresh lease fences out the old worker.", "Board 排队分发独立任务，Lead 协调有交集的改动，Swarm 组织只读会诊。只有人或 Lead 能在 allowed_gears 内切档。DRAINING_GEAR 等当前步结束，拍快照，同步递增 gear_epoch 和栅栏号，再装入新工具权限。遇到 HTTP 429 限流，配额桥让账号进入冷却，新租约阻止旧写手继续操作。"], ["5. Release idle compute", "5. 等待审批时释放算力", "Cloud workers hold short leases. Before waiting for human approval, the controller confirms the last snapshot, enters AWAITING_DECISION and destroys the sandbox (0-Pod). A Swarm seat waiting for a mention stays PARKED with its workspace intact. Neither wait consumes model tokens.", "云端写手只持短期租约。等待人工审批前，控制面确认末步快照已落盘，进入 AWAITING_DECISION 并销毁沙箱（0-Pod）。等待点名的 Swarm 席位进入 PARKED，保留工作区。两种等待都不消耗模型词元。"], ["6. Rewind code and conversation together", "6. 同时撤回代码和对话", "To fork from step six, stop the old process, restore shadow_tree_sha from a separate Git object store and truncate a copy of the transcript to the paired line. Engines without line-based history start a clean session from the tree and a ledger summary.", "要从第六步分叉，先停旧进程，再从独立的 Git 对象库恢复 shadow_tree_sha，把对话副本截到配对行。引擎若没有逐行轨迹，就用该文件树和账本摘要开启干净会话。"], ["7. Ask an independent team to verify", "7. 让独立团队验收", "V1 runs mechanical checks. V2 gives SpecTester only the specification to write tests, such as submitting the same invoice twice. V3 gives a Reviewer from another model family the diff. Disagreements become DissentRecord entries. An unresolved critical finding blocks completion.", "V1 执行机械检查。V2 只给 SpecTester 规格，让它独立写出重复提交同一发票等测试。V3 由另一模型家族的 Reviewer 查看差异。分歧写入 DissentRecord，未关闭的最高级别异议阻止结项。"], ["8. Keep evidence close to the code", "8. 保留能追溯到源码的证据", "Freeze rules and roles (Z1) and verified facts sorted by memory_id (Z2) for the Run. Keep timestamps out of this reusable key/value cache prefix. Z3 holds masked history. Z4 takes new messages, stale notices and gear receipts. Tool output over 4 KB moves to artifact:// with the first and last ten lines and error context left in view.", "每次运行冻结规则与角色（Z1）和按 memory_id 排序的已验事实（Z2），前缀不混入时间戳，便于复用键值缓存。Z3 存放掩码处理过的历史，Z4 接收新消息、标旧通知与切档收据。超过 4 KB 的工具输出转存到 artifact://，保留首尾各十行和错误上下文。"]];
+
 const ddl=`CREATE TABLE edge_nodes (
   node_id TEXT PRIMARY KEY,
   owner_principal TEXT NOT NULL,
@@ -274,162 +580,7 @@ CREATE TABLE dissent_records (
 );
 
 CREATE INDEX idx_edge_nodes_owner_status ON edge_nodes(owner_principal, status);`;
-function coverArt(){
- const dots=Array.from({length:6},(_,i)=>{
-  const a=i*Math.PI/3,x=260+206*Math.cos(a),y=190+153*Math.sin(a);
-  return `<path d="M260 190 L${x} ${y}" stroke="#74bda9" stroke-dasharray="4 4"/><circle cx="${x}" cy="${y}" r="6" fill="#9ff4d6"/><circle cx="${x}" cy="${y}" r="11" stroke="#67ab9b" fill="none"/>`
- }).join('');
- const plate=(y,color,edge,face)=>`<g transform="translate(260 ${y})">
- <path d="M-136 -38L0 38 136 -38V-12L0 64 -136 -12Z" fill="${face}" stroke="${edge}"/>
- <path d="M0 38V64" stroke="${edge}"/>
- <path d="M-136 -38L0 -114 136 -38 0 38Z" fill="${color}" stroke="${edge}" stroke-width="1.5"/>
- ${[0,1,2,3,4,5].map(i=>`<path d="M${20+i*14} ${36-i*7.82}v10" stroke="${edge}" stroke-width="4"/>`).join('')}</g>`;
- return `<svg viewBox="0 0 520 390" role="img" aria-label="${t('One kernel and six connections','一个内核与六个接口')}">
- <defs><pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#396065"/></pattern></defs>
- <rect width="520" height="390" fill="url(#dot)"/>
- <path d="M7 30V8h22M491 8h22v22M7 360v22h22M491 382h22v-22" stroke="#649691" fill="none"/>
- ${dots}
- <g stroke="#7ecab6" fill="none" stroke-dasharray="3 5"><path d="M124 104V280M396 104V280M260 34V350"/><path d="M124 280L260 356 396 280"/></g>
- ${plate(294,'#1b4e57','#6cb0ad','#0c313d')}
- ${plate(224,'#1e726a','#6bdaba','#13514b')}
- ${plate(154,'#9df1d0','#c3ffe9','#37ad91')}
- <path d="M208 116l52 -29 52 29 -52 29z" stroke="#10353b" stroke-width="8" fill="none"/><path d="M239 116l21 -12 21 12 -21 12z" fill="#10353b"/>
- <g font-size="14" font-weight="600" font-family="monospace" fill="#baf4e2"><path d="M345 92l34 -35h113M172 261l-49 56H32" stroke="#baf4e2" fill="none"/>
- <text x="489" y="48" text-anchor="end">${t('L0 KERNEL','L0 内核')}</text><text x="33" y="338">${t('06 PORTS','06 端口')}</text></g></svg>`
-}
-function cover(){
- return `<div class="hero" id="top"><div class="wrap"><div class="cover"><div>
- <div class="k">${t('Multi-agent reference architecture','多智能体参考架构')}</div>
- <h1>${t('One kernel.<br><span>Six ports.</span>','一个内核。<br><span>六个端口。</span>')}</h1>
- <p>${t('o-harness coordinates coding agents across local machines and cloud sandboxes. Every handoff pairs the code with its conversation and the authority to continue.','o-harness 协调本地电脑与云沙箱中的编程智能体。每次交接都把代码、对话和继续执行的权限对应起来。')}</p>
- <div class="row"><a href="#architecture" class="cta">${t('Explore architecture','探索架构')} <span>↓</span></a><a href="#flows" class="cta">${t('Trace a run','跟踪一次运行')} <span>↗</span></a></div>
- <aside>${t('Design stage · Interactive examples simulate the proposed runtime.','设计阶段 · 页面交互模拟规划中的运行时。')}</aside></div>${coverArt()}</div>
- <div class="chapters">${ids.map((id,i)=>`<a href="#${id}"><b>${num(i)}</b>${tr(names[i])}</a>`).join('')}</div></div></div>`
-}
-function capabilities(){
- const problems=['Two workers can edit the same file after a retry.~重试后，两个写手可能同时修改同一文件。','A reconnect can hide the latest decision or duplicate an approval.~断线重连可能漏掉新决定，也可能重复审批。','Long logs crowd the specification out of the prompt.~长日志挤掉了模型需要遵守的规格。','A code rollback leaves the agent reasoning from a discarded patch.~只回退文件，智能体还记着废弃补丁。','An idle cloud sandbox costs money and may expose a credential.~空闲云沙箱仍计费，还可能暴露凭证。','Tests written from the patch can repeat the author’s mistake.~照着补丁写测试，容易重复作者的错误。'];
- return chapter(0,'Who owns the next step?~下一步由谁接手？','An agent fixing duplicate invoices hits a rate limit. Its replacement starts work. Then the first agent comes back online. That small interruption exposes six problems.~写手修复重复开票时遇到限流。接替者刚开始工作，原写手又上线了。一次小中断就能暴露六个问题。',
- '<div class="grid">'+problems.map((x,i)=>'<div class="problem"><b>'+num(i)+'</b>'+tr(x)+'</div>').join('')+'</div>'+
- title('Eight capabilities for one task~一个任务中的八项能力')+
- '<p>'+t('A Task follows the request. Each attempt is a Run. An immutable Mandate sets allowed paths, team structures and spending limits. A short lease names the current worker.','Task 记录需求，每次尝试是一个 Run。不可变的授权令 Mandate 限定路径、协作方式和预算。短期租约指定当前写手。')+'</p>'+
- cards(features.map(([a,b,c,d])=>[t(a,b),t(c,d)]),'pair'))
-}
-const nodes=[
- ['L0 kernel','Event[] + Command + nowMs → State + Outbox','Check the Mandate, advance state and decide which effects to queue. Time arrives as input.~校验授权、推进状态并决定待执行动作，时间由外部注入。','Only contracts. No process, database, cloud or model SDK, system clock or private channel fields.~仅导入 contracts。禁止进程、数据库、云或模型开发工具包、系统时钟和渠道私有字段。'],
- ['ContextCompiler','Z1 + Z2 + Z3 + Z4 → frame','Compile a stable prefix and mask stale observations.~编译稳定前缀并遮蔽过时观测。','Only contracts. No kernel internals, network or database.~只依赖 contracts，禁止引用内核实现、网络和数据库。'],
- ['SurfacePort','normalizeInbound(rawEvent)\npushLedgerDelta(runId, sinceSeq)\nupdateCardInPlace(cardId, revision, payload)','Normalize requests and replay missing events into one card.~统一请求格式，向任务卡补齐遗漏事件。','Keep interface libraries and vendor payloads outside the core.~界面库和厂商私有报文留在核心外。'],
- ['RunnerPort','startTurn(frame, role, hooks)\ndispatchHook(event, payload)\nselectQuotaSlot(req)','Choose an engine, run hooks and cool rate-limited accounts.~选择执行引擎、触发钩子并冷却受限账号。','No embedded provider credentials or direct storage adapter calls.~禁止内嵌供应商凭证或直接调用存储适配器。'],
- ['SandboxPort','allocate(runId, repo, baseSha, lease)\nsnapshotTree(runId, step)\nhydrateShadowTree(treeSha, targetWorktree)','Allocate a worktree or sandbox and restore a verified tree.~分配工作树或沙箱，恢复校验后的代码树。','No long-lived cloud keys or direct ledger access in a sandbox.~沙箱不得持有长期云密钥或直连账本。'],
- ['StorePort','commitTransition(cmd, expectedVersion, outbox[])\nbumpFencingToken(runId, reason)','Commit events with effects and advance the fence atomically.~把事件与待执行动作一并提交，原子推进栅栏。','Storage adapters cannot import a sibling interface adapter.~存储适配器禁止导入平级界面适配器。'],
- ['ContextMemoryPort','queryVerifiedAnchors(repo, baseSha, scope)\ninvalidateByDiff(changedRanges)','Return facts that still match their source locations.~返回仍与源码位置匹配的事实。','Unverified candidates cannot enter the default Z2 prefix.~未验证候选不得进入默认 Z2 前缀。'],
- ['VerifierPort','runMechanicalGates(treeSha)\nrunPatchBlindSpecTest(specOnly)\nrunCrossFamilyReview(diff, excludeFamily)','Run V1, V2 and V3 outside the writer’s environment.~在写手环境外执行 V1、V2、V3。','No patch for SpecTester. Exclude the writer’s model family from review.~盲测员看不到补丁，审查排除写手所属模型家族。'],
- ['oh-egress-proxy','OH_RUN_LEASE + active_fencing_token → allow / deny','Verify the lease, reserve funds and inject scoped credentials for model or Git traffic.~核验租约，流前预扣，为模型或 Git 请求代填受限凭证。','Separate trusted process. Never rely on a cached fence during a ledger outage.~独立可信进程，账本失联时禁用缓存栅栏放行。'],
- ['oh-sidecar','ExecStream(ExecRequest) → stream ExecChunk\nPackThinShadowTree(PackRequest) → PackReceipt','Stream command results and pack tree deltas in a cloud sandbox.~在云沙箱中回传命令结果并打包代码树增量。','No proxy imports, database driver or cloud SDK.~禁引代理实现、数据库驱动和云开发工具包。'],
- ['PluginHost','oh-plugins.lock + SHA-256 → plugin','Check a pinned package before loading its skills or hooks.~加载技能或钩子前核验锁定包。','No unpinned code or grader writes.~禁止未锁定代码和写入判分器。']
-];
-const canvas=(w,h,body,label)=>`<svg class="diagram" viewBox="0 0 ${w} ${h}" aria-label="${tr(label)}">${body}</svg>`;
-const box=(x,y,w,h,s,cls='')=>`<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/><text text-anchor="middle" x="${x+w/2}" y="${y+h/2+5}">${tr(s)}</text></g>`;
-const line=d=>`<path class="edge" d="${d}"/>`;
-let selected=0,impact=0,mode=0,sim=0,contract=0,flow=0,step=0;
-function architectureMap(){
- const groups=[['Interfaces & plugins~界面与插件',2,10],['Decisions & context~决策与上下文',0,1],['Adapters & gateway~适配器与出口',3,4,8],['Sandbox execution~沙箱执行',9],['Ledger & memory~账本与记忆',5,6],['Independent clean room~独立洁净室',7]];
- let y=6,body='';
- groups.forEach(([h,...ns],j)=>{
-  if(j===5)body+=`<path d="M6 ${y-4}h448" stroke="var(--hot)" stroke-dasharray="5 5"/>`;
-  body+=`<text x="6" y="${y+20}" class="caption ${j===5?'marked':'muted'}">${j===5?'V1–V3':num(j)} · ${tr(h)}</text>`;
-  ns.forEach((n,k)=>{
-   const x=6+(k%2)*228,top=y+30+Math.floor(k/2)*52;
-   body+=`<g role="button" tabindex="0" aria-pressed="${selected===n}" data-node="${n}" class="node ${selected===n?'chosen':''}">${box(x,top,ns.length===1||k===2?446:218,44,nodes[n][0])}</g>`
-  });y+=ns.length===3?142:90;
- });
- return canvas(460,y,body,'Five layers and an isolated verifier~五层架构与独立验收区')
-}
-const examples=[
- ['oh-core/packages/kernel','The previous worker tries to renew an obsolete lease. The kernel rejects the stale authority before queuing more work.~原写手试图沿用过时租约。内核拒绝旧授权，避免继续派发任务。'],
- ['oh-core/packages/context-compiler','Move the long test log out of the prompt, keeping the duplicate invoice error and a pointer to the full output.~卸载长测试日志，保留重复开票的报错和完整输出指针。'],
- ['WebLedgerHub / oh-ui-tui','The phone reconnects at event 42. Replay later events on the same invoice task card.~手机在事件 42 后重连，后续事件补到原开票任务卡。'],
- ['CliHarnessAdapter / HeadlessApiAdapter','The model reports HTTP 429. Report the account fingerprint to the quota bridge and request a new slot.~模型返回 HTTP 429。向配额桥报告账号指纹并请求新名额。'],
- ['LocalWorktreePtyAdapter / CloudSandboxAdapter','Restore step six in a fresh workspace so a replacement can reproduce the duplicate invoice.~在新工作区恢复第六步，让接手者复现重复开票。'],
- ['SqliteWalStore / PostgresObjectStore','A controller restart replays queued card updates. The idempotency key prevents a second effect.~控制面重启后重放排队的卡片更新，幂等键防止重复执行。'],
- ['LocalAnchorFts / OpenVikingAnchorStore','An old fact names a deleted invoice validation function. Recheck its source digest and quarantine the mismatch.~旧事实指向已删除的发票校验函数。复核源码摘要，隔离不匹配的记录。'],
- ['LocalCleanroomRunner / EphemeralVerifyPod','A blind tester submits one invoice twice. The reviewer checks the diff against the resulting evidence.~盲测员重复提交同一发票，审查员对照测试证据核验差异。'],
- ['oh-sandbox-plane/cmd/oh-egress-proxy','The old worker requests another model call after a takeover. The authoritative ledger has a higher fence. Return 409.~换棒后原写手继续请求模型，权威账本栅栏更高，返回 409。'],
- ['oh-sandbox-plane/cmd/oh-sidecar','Stream the test result from the last acknowledged offset after a controller restart.~控制面重启后，从上次已确认的位置续传测试结果。'],
- ['oh-core/packages/plugin-host','Load a pinned billing check. Reject a package whose digest differs from the lock file.~加载已锁定的开票检查，拒绝与锁文件摘要不符的包。']
-];
-function detail(){
- const [name,sig,desc,limit]=nodes[selected];
- return `<div class="k">${t('Selected component','选中组件')}</div><h3>${name}</h3><p>${tr(desc)}</p><h4>${t('Interface sketch','接口摘要')}</h4><pre>${sig}</pre><h4>${t('Dependency boundary','依赖边界')}</h4><p>${tr(limit)}</p>
- <h4>${t('Proposed implementation','规划实现')}</h4><code>${examples[selected][0]}</code>
- <div class="out"><h4>${t('In the invoice example','在开票案例中')}</h4>${tr(examples[selected][1])}</div>`
-}
-const changes=[
- ['Replace SQLite~替换 SQLite','StorePort','Bind PostgresObjectStore and test transactional replay. Task rules, interface and model selection stay unchanged.~改绑 PostgresObjectStore 并测试事务重放。任务规则、界面与模型选择保持不变。'],
- ['Add a chat client~新增聊天端','SurfacePort','Translate incoming events and card updates in an external client. No changes to the kernel or worktrees.~外部客户端翻译入站事件和卡片更新。内核与工作树无需改动。'],
- ['Change the quota pool~更换配额池','RunnerPort','Point the quota bridge at another provider and test cooldown reports. The storage schema stays fixed.~配额桥改接其他供应方，复测冷却上报。存储结构不变。'],
- ['Move tests to a pod~切换验收环境','VerifierPort','Bind EphemeralVerifyPod and verify read-only mounts. Keep the same V1–V3 rules.~改绑 EphemeralVerifyPod，检查只读挂载，沿用 V1–V3 规则。'],
- ['Change isolation~更换隔离方式','SandboxPort','Replace the local worktree adapter and test snapshot recovery. The approval signature stays fixed.~替换本地工作树适配器，验证快照恢复，审批签名保持不变。'],
- ['Share anchors~共享源码锚点','ContextMemoryPort','Switch local search to a shared index and rerun base checks. Z2 ordering stays fixed.~本地检索改接共享索引并重跑基线复核。Z2 排序不变。']
-];
-function radius(){
- const [,port,result]=changes[impact];
- return tabs('impact',changes.map(x=>x[0]),impact)+`<div class="out" aria-live="polite"><h4>${port}</h4>${tr(result)}</div>`
-}
-function architecture(){
- const repos=[
- ['oh-core','apps/daemon/src/main.ts\npackages/\n  contracts/\n  kernel/\n  context-compiler/\n  plugin-host/\n  surface-protocol/\n  adapters-local/\n  adapters-cloud/','Only main.ts wires adapters. The daemon processes queued effects. Transition rules stay in kernel. The compiler checks the stable prefix.~只有 main.ts 组装适配器。守护进程执行排队动作，迁移规则留在内核。编译器核验稳定前缀。'],
- ['oh-sandbox-plane','cmd/\n  oh-sidecar/main.go\n  oh-egress-proxy/main.go\ninternal/\n  protocol/sidecar.proto\n  workspace/shadow_snapshot.go\n  proxy/budget_enforcer.go','The sidecar streams commands and snapshots. Only the separately deployed proxy can inject credentials and reserve spend.~伴随进程回传命令与快照。只有独立部署的代理能代填凭证和预扣费用。'],
- ['oh-evals','frozen_manifest.sha256\nlocked_grader.py\nsuites/','Pin the manifest on the trusted controller. Run the grader in isolation with the evaluation directory mounted :ro. File mode 0444 alone is insufficient.~在可信控制面固定清单。隔离执行判分器，评测目录以 :ro 挂载，单靠 0444 文件权限不足。'],
- ['oh-deploy-gitops','base/\n  namespaces/oh-system.yaml\n  namespaces/oh-sandboxes.yaml\n  network-policies/sandbox-deny-all-egress.yaml\n  oss-lifecycle/staging-ttl-14d.json\noverlays/','Keep static services and dynamic workers in separate namespaces. Exclude dynamic pods from deployment pruning. Expire warm staging objects only.~静态服务和动态写手分属不同命名空间。部署清理排除动态实例，过期规则仅处理进入回放期的暂存对象。']
- ];
- return chapter(1,'One kernel, six independent ports~一个内核，六个平级端口','The same decision should hold whether the invoice patch lives on a laptop or in a sandbox. The kernel consumes events and injected time. Ports describe the work that adapters perform outside it.~发票补丁无论在电脑还是沙箱中，审批规则都应一致。内核接收事件和注入的时间。端口定义内核之外由适配器执行的工作。',
- caption('Select a node to inspect its contract. The numbered layers group runtime responsibilities. Verification runs separately.~点选节点查看契约。编号按运行时职责分层，独立验收区与写手隔离。')+
- `<div class="split"><div class="panel drawing" id="map">${architectureMap()}</div><article class="panel" id="detail" aria-live="polite">${detail()}</article></div>`+
- title('Four dependency rings~四圈依赖防火墙')+
- table(['Ring~圈层','Allowed dependencies~允许的依赖','Blocked imports~禁引边界'],[
- ['0 · L0 kernel','contracts','Processes, databases, SDKs, wall clock, private channel fields~进程、数据库、开发工具包、系统时钟与渠道私有字段'],
- ['1 · ContextCompiler','contracts','Kernel internals and all external I/O~内核实现和所有外部读写'],
- ['2 · '+t('Six ports','六个端口'),'Contracts and adapter-local utilities~契约和适配器内部公共工具','Sibling adapters or kernel internals~平级适配器或内核实现'],
- ['3 · oh-egress-proxy','Trusted credential and ledger services~可信凭证与账本服务','The sidecar cannot import proxy code~伴随进程禁止导入代理代码']
- ])+
- title('How far does a change travel?~一次变更会影响哪里？')+caption('Simulate a single change behind a stable contract. Real migrations also require integration tests.~模拟契约不变时的一项替换。实际迁移仍需集成测试。')+
- '<div id="radius">'+radius()+'</div>'+
- title('Three ways to extend the system~三种扩展方式')+
- cards([['Port','Replace one implementation behind a stable capability, such as a database adapter.~在稳定接口下替换一项实现，例如数据库适配器。'],['Bridge','Translate external protocols outside the process. Enforce timeouts, no ledger writes and no extra authority.~在独立进程翻译外部协议。限制超时，禁止直写账本和扩大授权。'],['Plugin','Layer skills, roles, hooks and checks on top. Pin package hashes in oh-plugins.lock.~叠加技能、角色、钩子与检查。在 oh-plugins.lock 固定包摘要。']])+
- title('Four repositories, four trust boundaries~四个仓库的信任边界')+caption('Proposed file layout. User interfaces, quota providers and business plugins live in independent repositories.~以下为规划中的核心文件。界面、配额服务和业务插件各自独立建仓。')+
- repos.map(([name,tree,note])=>fold(name,`<pre>${name}/\n${tree}</pre><p>${tr(note)}</p>`)).join(''))
-}
-const modes=['local','hybrid-edge','cloud'];
-function topology(items,marks=[]){
- return canvas(358,items.length*68,items.map((s,i)=>(i?line(`M179 ${i*68-19}v21m-5 -6 5 6 5 -6`):'')+box(5,i*68+3,348,46,s,marks.includes(i)?'chosen':'')).join(''),'Runtime path~运行路径')
-}
-function runtimePanel(){
- const descriptions=[
- ['One trusted host~单机可信环境','A local daemon uses SQLite with a write-ahead log and separate Git worktrees. Personal CLI OAuth logins remain on the host. Worktrees share user privileges. Run trusted code only.~本地守护进程使用开启预写日志的 SQLite 和独立 Git 工作树。个人命令行 OAuth 登录态留在本机。工作树共享用户权限，仅适合可信代码。'],
- ['Cloud control, local execution~云端控制，本地执行','The node initiates a secure WebSocket through network address translation (NAT). No inbound port is needed. A local policy checks typed requests and permitted roots. With code_stay_local=true, source, raw logs, personal OAuth and V1–V3 stay local. The cloud keeps conversation events, receipts and edge:// pointers.~节点主动通过网络地址转换（NAT）建立加密长连接，无需开放入站端口。本地策略校验类型化请求和允许目录。开启 code_stay_local=true 后，源码、原始日志、个人登录态和三关验收留在本地。云端保存对话事件、收据与 edge:// 指针。'],
- ['Disposable cloud workers~临时云端写手','A stateless controller leases isolated sandboxes. No personal OAuth or long-lived secrets enter them. State goes to the controller over mutually authenticated TLS. The sandbox has no direct database or object-store access. Model and Git traffic can leave only via oh-egress-proxy.~无状态控制面向隔离沙箱发放租约。沙箱没有个人登录态或长期凭证。状态通过双向认证的加密连接上报控制面，禁止直连数据库或对象存储。模型与 Git 流量只能经 oh-egress-proxy 出站。']
- ];
- const paths=[
- ['oh daemon · SQLite WAL','RunnerPort · CLI','SandboxPort · Git worktree',sim?'PARKED':'RUNNING'],
- ['oh-controller · PostgreSQL 16',sim?'WAIT_LOCAL_NODE':'EdgeTunnelHub ↔ oh node',sim?'0 · '+t('cloud workers','云端写手'):'node-policy.yaml','CLI · '+(sim?t('offline','离线'):t('local checks','本地验收'))],
- ['oh-controller · PostgreSQL 16',sim?'AWAITING_DECISION':'OH_RUN_LEASE',sim?'0-Pod':'oh-sidecar',sim?'1 · '+t('task card','任务卡'):'oh-egress-proxy']
- ];
- const explanations=[
- ['A worker owns the worktree. Stop the old process group before reuse.~写手持有工作树，复用前必须终止旧进程组。','A Swarm seat retains context without spending tokens until mentioned. The sandbox stays allocated.~Swarm 席位等待点名，保留上下文且不消耗词元，沙箱仍在。'],
- ['The bound node checks the latest fence and resumes from last_offset.~绑定节点检查最新栅栏号，从 last_offset 续传。','Queue the task for its target_node_id. Never move it to cloud execution. Recheck cancellation on reconnect.~按 target_node_id 排队，禁止转到云端执行。重连后复核任务是否已取消。'],
- ['The proxy checks the authoritative fence and reserves budget before opening a stream.~代理检查权威栅栏，并在发起流式请求前预扣预算。','Verify the paired cursor, destroy the sandbox and update one task card. A signed approval can resume work. Expiry cancels the Run and refunds the hold.~核验配对游标，销毁沙箱，原地更新单卡。有效签批可恢复运行。超时后取消运行并退还预留款。']
- ];
- return tabs('mode',modes,mode)+`<div class="split"><div><h4>${tr(descriptions[mode][0])}</h4><p>${tr(descriptions[mode][1])}</p>
- ${tabs('sim',['Running~执行中',['Park seat~等待点名','Take node offline~节点离线','Wait for approval~等待审批'][mode]],sim)}
- <div class="out" aria-live="polite">${tr(explanations[mode][sim])}</div></div><div class="panel drawing">${topology(paths[mode],[sim?mode===0?3:1:0])}</div></div>`
-}
-function runtime(){
- return chapter(2,'Where does the code run?~代码在哪里运行？','Start with the location of the source and credentials. Change the profile below and simulate what happens when a worker must wait.~先确定源码和凭证的落点，再切换运行模式，模拟写手需要等待时系统如何处理。',
- '<div id="profiles">'+runtimePanel()+'</div>'+
- title('Two pointers for one step~每一步的两类指针')+
- cards([['shadow_tree_sha','A separate Git index and pinned shadow references protect the working branch. In cloud mode a sidecar packs the delta above a read-only mirror. Pair the tree with a transcript cursor only after checking both digests.~独立 Git 索引和固定影子引用保护日常分支。云端伴随进程在只读镜像上打包增量。代码树和对话分片摘要都通过后才提交配对游标。'],['artifact://','Logs and reports carry a digest and visibility scope. Request slices through the controller. A 60-second signed URL grants access to one specific object only. Sandboxes never browse each other.~日志和报告带摘要及可见范围，通过控制面申请切片。有效期 60 秒的预签名地址仅允许访问指定对象。沙箱不得互访。']],'pair')+
- table(['Retention~保留阶段','Time to live~保留期限','Result~处理方式'],[['Active~活跃','Pinned~锁定','Keep every step available for rewind or wake-up.~保留每一步，供回退或唤醒。'],['After termination~终态后','7 days local · 14 days cloud~本地 7 天 · 云端 14 天','Expire staging and keep digest metadata.~清理暂存，保留摘要元数据。'],['Promoted~已晋升','Permanent~永久','Retain adopted evidence in durable storage.~将采纳的证据移入持久区。'],['Uncommitted orphan~未入账孤儿','24 hours~24 小时','Remove unreferenced uploads.~清理没有账本引用的上传。']]))
-}
+
 function hooks(){
  return table(['Event~事件','Action~内置动作','On failure~异常策略'],[
  ['session_start','Recheck anchors against base_sha and freeze Z2.~按 base_sha 复核锚点并冻结 Z2。','Block startup~拒绝启动'],
@@ -440,25 +591,15 @@ function hooks(){
  ['subagent_stop','Validate a six-field handoff receipt.~校验六字段交接收据。','Return incomplete work~退回补齐'],
  ['stop','Check open acceptance items and background work.~核对未验收项与后台任务。','Prevent premature exit~阻止提前退出'],
  ['session_end','Seal snapshot and transcript, then release quota.~封存快照与轨迹，再释放配额。','Block teardown until sealed~封存前禁止销毁']
- ])+title('Three lines of defense~三道机械防线')+cards([
+ ])+title('Three lines of defense~三道机械防线')+figure(guards(),'Enforcement~执行检查','Each check has a different point of intervention.~三种检查各有自己的拦截时机。')+cards([
  ['01 · '+t('Continuous integration','持续集成'),'CI uses dependency-cruiser and depguard to block forbidden TypeScript and Go imports before integration.~持续集成通过 dependency-cruiser 和 depguard 阻止 TypeScript 与 Go 越层导入。'],
  ['02 · PreToolUse','Before execution, reject Lead writes, unauthorized Swarm edits, paths outside scope, grader changes and fake test flags. Deny on parser failure. Use read-only mounts for read-only roles if hooks are unavailable.~执行前拒绝主控写入、会诊越权、路径越界、篡改判分和假测参数。解析异常也拒绝。缺钩子时为只读角色挂载只读目录。'],
  ['03 · V1','Check diff scope and secrets. Strip bypass flags, run native tests independently and execute pinned plugin checks. Emit a GateReceipt.~检查差异范围和敏感信息，移除跳测参数，独立执行原生测试与锁定插件检查，输出 GateReceipt。']
  ])
 }
-function stateGraph(){
- const states=['CREATED','LEASED','RUNNING','VERIFYING','COMPLETED'];
- let draw=states.map((s,i)=>(i?line(`M78 ${i*71-20}v24m-5 -6 5 6 5 -6`):'')+box(5,i*71+5,146,46,s,i===2?'chosen':'')).join('');
- draw+=line('M195 27H176V240H195M176 98H195M151 170H195');
- ['WAIT_LOCAL_NODE','PARKED','DRAINING_GEAR','AWAITING_DECISION'].forEach((s,i)=>draw+=box(195,i*71+5,196,46,s));
- draw+=line('M291 264v23m-5 -6 5 6 5 -6')+box(195,289,196,46,'CANCELLED');
- return canvas(396,344,draw,'Run states and waiting branches~运行主线与等待分支')+
- caption('The left path shows normal progress. The right shows waits and timeout. The matrix also covers retries, rewind and budget stops.~左侧为正常进度，右侧为等待及超时。下表还列出返工、撤回和预算停机。')
-}
-function states(){
- return '<div class="pair"><div class="panel drawing">'+stateGraph()+'</div><div>'+title('A Run can pause in different ways~运行有多种暂停方式')+
- '<p>'+t('A parked seat can wake on a mention. An offline node must reconnect. A pending approval needs a signed decision. Only the last case tears down a cloud sandbox while waiting.','等待点名的席位由提及唤醒，离线节点要等重连，待批任务要等签名决策。只有待批等待会主动销毁云沙箱。')+'</p></div></div>'+
- table(['Transition~状态迁移','Condition and effect~条件与结果'],[
+
+function transitionTable(){
+ return table(['Transition~状态迁移','Condition and effect~条件与结果'],[
  ['CREATED → LEASED','Validate Mandate and reserve budget before issuing a lease.~校验授权并预留预算，签发租约。'],
  ['LEASED → RUNNING','Authenticate sandbox readiness and start the session.~认证沙箱就绪消息，启动会话。'],
  ['CREATED / RUNNING ↔ WAIT_LOCAL_NODE','Queue until the bound node reconnects. Check cancellation first.~等待绑定节点重连，先检查是否取消。'],
@@ -497,15 +638,15 @@ function api(){
 }
 function permissions(){
  const r='Read~读',w='Write~写',rw='Read/write~读写',no='No write~禁写',deny='Denied~禁止';
- return caption('Seven roles × six data domains. Scroll the matrix horizontally on narrow screens. Access is checked before issuing a signed read.~七个角色与六个数据域。窄屏可横向滚动矩阵。签发读取授权前先检查权限。')+
+ return caption('Seven roles × six data domains. Access is checked before issuing a signed read.~七个角色与六个数据域。签发读取授权前先检查权限。')+
  table(['Role~角色','public_spec','impl_private','shadow_tree_sha','swarm_board','verify_receipt','oh-evals'],[
- ['Lead',rw,'Summary only~仅摘要','Pointer only~仅指针',rw,r,no],
- ['Worker',r,'Own scope~本人范围读写','Own tree only~仅写本人树','Mentions~仅点名','Failures on return~仅退回失败项',deny],
- ['Board Scheduler',r,'No body~禁读正文','Dispatch ref~调度引用','—','Status only~状态',no],
- ['Swarm Seat',r,'No edits~会诊禁改','Snapshot~只读快照',rw,r,no],
- ['V1 Gate',r,'Scan~只读扫描',':ro',deny,w,'Fixed scripts~仅固定脚本'],
- ['V2 SpecTester',r,'403','Spec only~仅规格','403','Test suite~写测试集',no],
- ['V3 Reviewer',r,'Diff only~仅读差异',':ro','No defense~禁读辩护稿','DissentRecord',':ro']
+ ['Lead~主控',rw,'Summary only~仅摘要','Pointer only~仅指针',rw,r,no],
+ ['Worker~工人',r,'Own scope~本人范围读写','Own tree only~仅写本人树','Mentions~仅点名','Failures on return~仅退回失败项',deny],
+ ['Board Scheduler~看板调度器',r,'No body~禁读正文','Dispatch ref~调度引用','—','Status only~状态',no],
+ ['Swarm Seat~会诊席位',r,'No edits~会诊禁改','Snapshot~只读快照',rw,r,no],
+ ['V1 Gate~V1 机械闸门',r,'Scan~只读扫描',':ro',deny,w,'Fixed scripts~仅固定脚本'],
+ ['V2 SpecTester~V2 盲测员',r,'403','Spec only~仅规格','403','Test suite~写测试集',no],
+ ['V3 Reviewer~V3 审查员',r,'Diff only~仅读差异',':ro','No defense~禁读辩护稿','DissentRecord',':ro']
  ],'matrix')+title('oh-egress-proxy')+
  caption('Check the signed lease against active_fencing_token in the authoritative ledger. Reserve funds atomically before streaming and settle after the response. Fail closed on lost authority, even with a cached value.~对照权威账本的 active_fencing_token 检查签名租约，流前原子预扣，结束后结算。权威库失联时即使有缓存也拒绝放行。')+
  table(['HTTP','Code~错误码','Reason for denial~拒绝原因'],[
@@ -516,15 +657,10 @@ function dataModel(){
  return caption('The proposed SQLite and PostgreSQL 16 schemas share these 12 tables. Events and the transactional outbox commit together. Idempotency keys prevent duplicate effects on replay.~以下 12 张表是 SQLite 与 PostgreSQL 16 共用的逻辑结构。事件与事务发件箱一并提交，幂等键防止重放时重复执行。')+
  '<pre id="ddl">'+ddl+'</pre>'
 }
-function rulePanel(){
- return tabs('contract',['8 hooks~八个钩子','Run states~运行状态','12 tables · SQL~十二张表 · SQL','APIs & CLI~接口与命令行','Access & errors~权限与错误码'],contract)+'<div id="ruleBody">'+[hooks,states,dataModel,api,permissions][contract]()+'</div>'
-}
-function contracts(){
- return chapter(3,'Guardrails and data contracts~防线、数据与协议','The ledger connects tool decisions to durable evidence. OH Surface API v1 and OH Quota Bridge API v1 are open contracts defined within o-harness. Neither is an industry standard.~账本把工具决策与持久证据连起来。OH Surface API v1 和 OH Quota Bridge API v1 均为 o-harness 内部定义的开放契约，非外部公认标准。','<div id="rules">'+rulePanel()+'</div>')
-}
+
 const flows=[
  ['Admission~任务准入',[
- [0,1,'Request an invoice fix and bind the allowed paths, gears and cost ceiling.~提交开票修复请求，限定路径、档位和费用上限。','tasks + mandates','Reject an invalid or expired mandate.~授权无效或过期则拒绝。'],
+ [0,1,'The host binds the requested change to a set of paths, permitted gears and a spending limit.~宿主根据变更请求签发授权令，限定路径、协作档位和费用上限。','tasks + mandates','Reject an invalid or expired mandate.~授权无效或过期则拒绝。'],
  [1,2,'Reserve the budget and create a numbered lease.~预留预算，创建带栅栏号的租约。','runs → LEASED · leases + budget_ledger','402 · BUDGET_EXHAUSTED'],
  [1,3,'Compile the four zones and allocate an isolated workspace.~编译四区上下文，分配独立工作区。','outbox_effects → RUNNING','401 · LEASE_INVALID']]],
  ['Execution~回合执行',[
@@ -532,11 +668,11 @@ const flows=[
  [3,2,'Send OSC 7501 status through the controller. Store large logs behind pointers.~通过控制面上报 OSC 7501 状态，大日志保存为指针。','events + artifacts','Reject a digest mismatch.~摘要不符则拒收。'],
  [1,2,'Pair the tree and transcript, settle actual usage and refresh the card.~配对代码树与轨迹，结算实际用量并刷新卡片。','cursors + budget_ledger + events','A missing fragment prevents cursor commit.~缺少分片时禁止提交游标。']]],
  ['Tool checks & takeover~工具拦截与换棒',[
- [3,1,'PreToolUse checks the invoice file against the worker’s allowed paths.~工具调用前核对发票文件是否在写手授权路径内。','Mandate · allowed_paths','Exit 2 on a forbidden path or parser error.~路径越界或解析异常则以退出码 2 拒绝。'],
+ [3,1,'PreToolUse checks the target file against the worker’s allowed paths.~工具调用前核对目标文件是否在写手授权路径内。','Mandate · allowed_paths','Exit 2 on a forbidden path or parser error.~路径越界或解析异常则以退出码 2 拒绝。'],
  [3,1,'Report HTTP 429 and cool the account fingerprint. Locally kill the old process group before reusing files.~上报 HTTP 429 并冷却账号指纹。本地复用文件前先终止旧进程组。','events · 429','No slots left → AWAITING_DECISION~无可用账号 → AWAITING_DECISION'],
  [1,2,'Advance the fence and issue a replacement lease. The first worker reconnects with the old number.~递增栅栏并签发新租约，原写手携旧编号重连。','runs.active_fencing_token + 1 · leases','409 · FENCING_STALE']]],
  ['Gear change~阶段切档',[
- [0,1,'A human or Lead requests a discussion. Board can only suggest escalation.~人或主控申请会诊，看板调度器只能建议升级。','runs → DRAINING_GEAR','403 · FORBIDDEN_ROLE / GEAR_NOT_ALLOWED'],
+ [0,1,'A human or Lead requests a discussion. The Board scheduler can only suggest a change.~人或主控申请会诊，看板调度器只能建议升级。','runs → DRAINING_GEAR','403 · FORBIDDEN_ROLE / GEAR_NOT_ALLOWED'],
  [1,3,'Stop assigning steps and seal the current tree when the active step finishes.~停止分发新步骤，等当前步结束后封存代码树。','cursors · shadow_tree_sha','A timeout terminates the old seat.~超时则终止旧席位。'],
  [1,2,'Increment epoch and fence together. Swap tool rules and put the GearSwitchReceipt in Z4. Preserve Z1/Z2.~同步递增档位代数和栅栏，替换工具规则，将 GearSwitchReceipt 写入 Z4，保留 Z1/Z2。','gear_epoch + 1 · active_fencing_token + 1 → RUNNING','Old seats lose their leases.~旧席位租约失效。']]],
  ['Staged artifacts~暂存与可见性',[
@@ -549,7 +685,7 @@ const flows=[
  [1,3,'Stop the old process, restore the tree and cut a transcript copy at the paired line. Start a child Run.~停旧进程、恢复树并把轨迹副本截到配对行。启动子运行。','runs.parent_run_id + cursors','Without line-based history, restart from the tree and ledger summary.~无逐行轨迹时从树和账本摘要新开会话。']]],
  ['Independent checks~三关独立验收',[
  [1,3,'V1 scans the diff and runs pinned checks on an isolated tree.~V1 在隔离树中扫描差异并执行锁定检查。','VERIFYING · GateReceipt','Return any failed gate.~任一检查失败即退回。'],
- [1,3,'V2 asks SpecTester to write a duplicate-submission test from the specification alone. Run it separately against the candidate.~V2 让盲测员仅依规格编写重复提交测试，再独立对候选版本运行。','artifacts · verify_receipt','403 on private patch access.~读取私有补丁返回 403。'],
+ [1,3,'SpecTester writes V2 tests from the specification alone. A separate environment runs them against the candidate.~V2 盲测员只看规格编写用例，再由独立环境对候选版本执行测试。','artifacts · verify_receipt','403 on private patch access.~读取私有补丁返回 403。'],
  [3,2,'V3 sends the diff to a different model family and records disagreements. Final approval promotes evidence.~V3 由不同模型家族审查差异并记录分歧。最终签批后晋升证据。','dissent_records · DissentRecord','An open P0 returns the Run to RUNNING.~未关闭 P0 则退回 RUNNING。']]],
  ['Memory & checks~记忆结晶',[
  [3,2,'Record a candidate with AnchorProvenance including file, lines, syntax digest and quote.~登记候选及 AnchorProvenance，包含文件、行范围、语法摘要与引文。','memory_anchors · CANDIDATE','Candidates stay out of Z2.~候选禁止进入 Z2。'],
@@ -561,23 +697,7 @@ const flows=[
  [1,3,'Send a typed NodeTaskEnvelope. Local policy checks roots and fences. The node compiles Z2 and runs checks.~发送类型化任务包。本地策略检查目录与栅栏，节点编译 Z2 并执行验收。','code_stay_local=true','No arbitrary remote shell or cloud fallback.~禁止任意远端命令和云端替代执行。'],
  [3,2,'Return receipts and conversation deltas through the controller. Resume from last_offset after disconnect.~经控制面回传收据与对话增量，断线后从 last_offset 续传。','events · edge:// · z1z2_prefix_hash','Stop locally if the Run was cancelled.~运行已取消则在本地停止。']]]
 ];
-function lanes(rows){
- const x=i=>50+100*i;
- let img=['Client~用户端','Control~控制面','Ledger~账本','Worker~执行端'].map((s,i)=>box(x(i)-47,3,94,40,s)+line(`M${x(i)} 43v${rows.length*52+4}`)).join('');
- rows.forEach(([a,b],i)=>{
- const y=i*52+74,dir=b>a?1:-1,end=x(b)-4*dir,c=i===step?'var(--accent)':'var(--soft)';
- img+=`<g><path d="M${x(a)} ${y}H${end}l${-9*dir} -6m${9*dir} 6l${-9*dir} 6" stroke="${c}" stroke-dasharray="${i===step?'none':'5 3'}" stroke-width="${i===step?3:1.5}" fill="none"/><circle cx="${x(a)}" cy="${y}" r="14" fill="${c}"/><text x="${x(a)}" y="${y+5}" text-anchor="middle" style="fill:var(--bg)">${i+1}</text></g>`
- });
- return canvas(400,rows.length*52+56,img,'Logical message lanes~逻辑消息泳道')
-}
-function wire(){
- const [name,rows]=flows[flow], [,,s,change,fail]=rows[step];
- return tabs('steps',flows.map(([h],i)=>num(i)+' · '+tr(h)),flow)+`<div class="split"><div class="panel"><h4>${tr(name)}</h4>${lanes(rows)}<div class="row controls"><button id="prev" ${step===0?'disabled':''}>← ${t('Back','上一步')}</button><span class="id">${step+1} / ${rows.length}</span><button class="primary" id="next">${step===rows.length-1?t('Restart','从头开始'):t('Next','下一步')} →</button></div></div>
- <div class="panel" aria-live="polite"><small>${t('Step','步骤')} ${num(step)}</small><p>${tr(s)}</p><h4>${t('Ledger or evidence','账本或证据')}</h4><code>${change}</code><h4 style="color:var(--hot)">${t('Exception path','异常分支')}</h4><p>${tr(fail)}</p></div></div>`
-}
-function wires(){
- return chapter(4,'Trace a task end to end~跟踪任务的每次交接','Pick a flow and step through it. Arrows show logical exchanges. Workers reach the ledger through the controller, never through a direct database connection. The execution lane also represents independent verifiers and edge nodes.~选择链路逐步查看。箭头表示逻辑交互。写手通过控制面访问账本，禁止直连数据库。执行端泳道也代表独立验收环境和本地节点。','<div id="wire">'+wire()+'</div>')
-}
+
 const glossary=[
  ['Task','任务','One request across attempts.~跨多次尝试的同一需求。'],
  ['Run','运行','One execution attempt, possibly forked from an earlier cursor.~一次执行尝试，可以从先前游标分叉。'],
@@ -597,90 +717,426 @@ const glossary=[
  ['Bridge','协议桥','An external process that translates protocols.~负责协议翻译的外部进程。'],
  ['Plugin','业务插件','A pinned package of skills, roles, hooks or checks.~版本锁定的技能、角色、钩子或检查包。']
 ];
-function definitions(query=''){
- const matches=glossary.filter(r=>r.join(' ').toLowerCase().includes(query.trim().toLowerCase()));
- return matches.length?cards(matches.map(([en,zh,desc])=>[t(en,zh+' · '+en),desc]),'pair'):caption('No matching terms.~没有匹配的术语。')
+
+const repos=[
+ [
+  ["pnpm-workspace.yaml", "Declare workspace packages~声明工作区包", "Keep external clients separate~外部客户端独立建仓"],
+  [".dependency-cruiser.cjs", "Check import direction~检查导入方向", "Reject cross-port imports~禁止端口互引"],
+  ["packages/contracts/src/mandate.ts", "Freeze scope, gears and budget~冻结路径、档位和预算", "No expansion by prompt~提示词不能扩权"],
+  ["packages/contracts/src/ports/store.port.ts", "Declare versioned commits~声明版本化提交", "No database driver~禁止数据库驱动"],
+  ["packages/contracts/src/ports/runner.port.ts", "Describe turns and interrupts~定义回合和中断", "No process launch~不启动进程"],
+  ["packages/contracts/src/ports/verifier.port.ts", "Describe evidence and dissent~定义证据与异议", "No worker self-approval~工人不得自批"],
+  ["packages/contracts/src/topology.ts", "Type gear changes and receipts~定义切档与收据类型", "No scheduler code~不包含调度实现"],
+  ["packages/contracts/src/artifact.ts", "Define URI, digest and retention~定义指针、摘要与保留期", "No storage client~不引入存储客户端"],
+  ["packages/contracts/src/hooks.ts", "Type eight lifecycle events~定义八种生命周期事件", "No engine-specific payload~隔离引擎私有报文"],
+  ["packages/contracts/src/quota-provider.ts", "Define three quota methods~定义三种配额方法", "No account secrets~不含账号密钥"],
+  ["packages/contracts/src/ports/sandbox.port.ts", "Describe allocation and snapshots~定义分配与快照", "No platform dependencies~不依赖平台"],
+  ["packages/kernel/src/gear-switcher.ts", "Drain steps and advance gear_epoch~排空步骤并递增档位代数", "Only Lead or human within scope~仅允许授权范围内的主控或人类"],
+  ["packages/kernel/src/fencing-guard.ts", "Compare the supplied fence~比较传入的栅栏编号", "No system time or I/O~禁止读取系统时间或外部数据"],
+  ["packages/kernel/src/verification-pipeline.ts", "Reduce receipts into a verdict~根据收据归约判定", "Open P0 blocks completion~未关闭 P0 阻止完成"],
+  ["packages/context-compiler/src/frame-builder.ts", "Assemble Z1 through Z4~编排四区上下文", "Never reorder frozen facts~禁止重排冻结事实"],
+  ["packages/context-compiler/src/tool-output-offloader.ts", "Replace large results with excerpts and a URI~用摘录和指针替代大输出", "Retain error context~必须保留错误上下文"],
+  ["packages/surface-protocol/src/decision-descriptor.ts", "Describe a signed card action~描述签名卡片操作", "No channel templates~不含渠道模板"],
+  ["packages/plugin-host/src/lock-verifier.ts", "Compare SHA-256 with the lock~核对锁文件中的摘要", "Reject digest mismatch~摘要不符禁止加载"],
+  ["packages/builtin-kit/hooks/session_start_hydrate.mjs", "Recheck anchors at base_sha~启动时按基线复核锚点", "Block on failed hydration~加载失败阻止启动"],
+  ["packages/builtin-kit/hooks/pre_tool_use_cage.mjs", "Check role, path and command~核对角色、路径与命令", "Exit 2 on denial~拒绝时退出码为 2"],
+  ["packages/builtin-kit/hooks/session_end_seal.mjs", "Seal tree and transcript~封存代码树和轨迹", "No early teardown~封存前不得销毁"],
+  ["packages/adapters-local/src/runner/hook-bridge.ts", "Map native events to the hook bus~映射引擎事件到总线", "Preserve mandatory hooks~保留强制钩子"],
+  ["apps/cli/src/commands/hook.ts", "Dispatch a named hook~分发指定钩子", "Verify plugin lock first~先验证插件锁"],
+  ["packages/adapters-local/src/verifier/local-cleanroom-runner.ts", "Run native tests independently~独立执行原生测试", "Ignore worker verdicts~不采信工人结论"],
+  ["packages/adapters-local/src/sandbox/shadow-git.ts", "Save tree objects in the shadow store~写入影子对象库", "Do not touch HEAD or the user index~不得改动 HEAD 或用户索引"],
+  ["packages/adapters-local/src/runner/quota-client.ts", "Select a slot and report usage~选择槽位并上报用量", "No hard-coded provider~不得写死供应商"],
+  ["apps/daemon/config/local.example.yaml", "Select profile and quota driver~指定部署模式与配额驱动", "No plain credentials~不写明文凭证"],
+  ["packages/adapters-local/src/store/sqlite-wal.store.ts", "Store events in a WAL transaction~在预写日志事务中保存事件", "No state policy in triggers~触发器不判断状态"],
+  ["packages/adapters-cloud/src/store/oss-artifact.store.ts", "Issue scoped object grants~签发单对象授权", "No long-lived credentials in pods~不得向容器下发长期凭证"],
+  ["packages/adapters-cloud/src/runner/lease-issuer.ts", "Sign short leases~签发短期租约", "Keep signing keys on the control plane~签名私钥留在控制面"],
+  ["packages/adapters-cloud/src/verifier/ephemeral-verify-pod.ts", "Run verification in a disposable pod~在一次性实例中验真", "No internet or worker writes~禁外网和工人写入"],
+  ["packages/adapters-cloud/src/edge/edge-tunnel-hub.ts", "Route typed tasks to paired nodes~向配对节点发送类型化任务", "No local login state~不保存本机登录态"],
+  ["apps/daemon/src/main.ts", "Wire profile-specific adapters~按部署模式装配适配器", "No transition policy~不得判断状态迁移"],
+  ["apps/daemon/src/hibernation-manager.ts", "Seal a cursor before releasing compute~封存游标再释放算力", "Wait for durable confirmation~必须等待持久化确认"],
+  ["apps/cli/src/commands/topo.ts", "Request a gear change~申请切档", "No direct ledger edits~不直写账本"],
+  ["packages/contracts/src/edge-node.ts", "Type node registration and task envelopes~定义节点注册与任务包", "No arbitrary shell field~禁止任意命令字段"],
+  ["packages/adapters-local/src/edge/reverse-tunnel-agent.ts", "Open an outbound tunnel and resume~发起反向长连并续传", "Source stays on its owner node~源码留在所属节点"],
+  ["apps/cli/src/commands/node.ts", "Pair and detach nodes~配对或解绑节点", "Require owner pairing~须由所有者配对"],
+  ["apps/daemon/config/node-policy.example.yaml", "Limit local roots and capabilities~限定本机目录与能力", "No remote policy changes~禁止远程改策略"],
+  ["apps/cli/src/commands/artifact.ts", "Read or promote evidence~读取或晋升证据", "Enforce visibility before access~先查可见性"],
+ ],
+ [
+  [".golangci.yml", "Enforce Go import boundaries~检查 Go 导入边界", "Keep proxy code out of the sidecar~边车不得导入代理"],
+  ["cmd/oh-sidecar/main.go", "Start the terminal supervisor~启动终端守护", "No database credentials~禁止数据库凭证"],
+  ["internal/ptyhost/osc7501.go", "Parse explicit status frames~解析显式状态帧", "Never infer state from terminal colors~禁止根据终端颜色猜态"],
+  ["internal/ptyhost/ringbuf.go", "Buffer recent terminal output~缓冲近期终端输出", "Bound memory usage~限制内存用量"],
+  ["internal/workspace/overlay_mount.go", "Mount a writable overlay~挂载可写叠加层", "Base mirror stays read-only~底层镜像只读"],
+  ["internal/workspace/shadow_snapshot.go", "Pack the current tree delta~打包当前树增量", "Use a single-object upload grant~仅用单对象上传授权"],
+  ["cmd/oh-egress-proxy/main.go", "Inject scoped upstream credentials~代填上游限权凭证", "Never log authorization headers~不得记录鉴权头"],
+  ["internal/proxy/lease_verifier.go", "Verify lease and authoritative fence~核验租约与权威栅栏", "Fail closed on loss of authority~权威库失联拒绝放行"],
+  ["images/verify-cleanroom/Dockerfile", "Build an offline verification image~构建离线验真镜像", "Exclude worker directories~不挂载工人目录"],
+ ],
+ [
+  ["frozen_manifest.sha256", "Pin evaluation digests~固定评测摘要", "Trust the control-plane copy only~只信任控制面副本"],
+  ["locked_grader.py", "Score the candidate in isolation~隔离判分", "Mount evals read-only~只读挂载评测目录"],
+  ["suites/", "Hold fixed test suites~保存冻结测试集", "No plugin or worker writes~禁止插件或工人写入"],
+ ],
+ [
+  ["base/namespaces/oh-sandboxes.yaml", "Define the sandbox namespace~定义沙箱命名空间", "Exclude transient workloads from reconciliation~不接管临时工作负载"],
+  ["base/network-policies/sandbox-deny-all-egress.yaml", "Limit outbound destinations~限制出向目标", "No unrestricted route~禁止任意出网"],
+  ["base/git-mirror-daemon/daemonset.yaml", "Maintain node-local mirrors~维护节点本地镜像", "Expose only read-only bases~只暴露只读底座"],
+  ["base/oss-lifecycle/staging-ttl-14d.json", "Expire warm cloud staging after 14 days~云端温态暂存保留 14 天", "Exclude durable evidence~排除永久证据"],
+  ["base/egress-proxy/secret-external.yaml", "Reference the proxy secret provider~引用代理密钥提供方", "No embedded secret values~不内嵌密钥值"],
+ ],
+];
+const changes=[
+ ['Replace SQLite~替换 SQLite','StorePort','Bind PostgresObjectStore and test transactional replay. Task rules, interface and model selection stay unchanged.~改绑 PostgresObjectStore 并测试事务重放。任务规则、界面与模型选择保持不变。'],
+ ['Add a chat client~新增聊天端','SurfacePort','Translate incoming events and card updates in an external client. No changes to the kernel or worktrees.~外部客户端翻译入站事件和卡片更新。内核与工作树无需改动。'],
+ ['Change the quota pool~更换配额池','RunnerPort','Point the quota bridge at another provider and test cooldown reports. The storage schema stays fixed.~配额桥改接其他供应方，复测冷却上报。存储结构不变。'],
+ ['Move tests to a pod~切换验收环境','VerifierPort','Bind EphemeralVerifyPod and verify read-only mounts. Keep the same V1–V3 rules.~改绑 EphemeralVerifyPod，检查只读挂载，沿用 V1–V3 规则。'],
+ ['Change isolation~更换隔离方式','SandboxPort','Replace the local worktree adapter and test snapshot recovery. The approval signature stays fixed.~替换本地工作树适配器，验证快照恢复，审批签名保持不变。'],
+ ['Share anchors~共享源码锚点','ContextMemoryPort','Switch local search to a shared index and rerun base checks. Z2 ordering stays fixed.~本地检索改接共享索引并重跑基线复核。Z2 排序不变。']
+];
+function inspector(){
+ const [name,,contract,limit]=overviewRows[state.node];
+ return `<div class="row"><small>${t('Node contract','节点契约')} / ${num(state.node)}</small><code>${state.node<15?'0'+(1+Math.floor(state.node/3)):'V'} · ${t('Figure 1','图 1')}</code></div>
+ <h4>${tr(name)}</h4>${paragraph(contract)}<p class="limit">${tr(limit)}</p>`
+}
+function cover(){
+ return `<div class="wrap hero">
+ <div class="intro"><div class="meta">${t('Architecture guide','架构设计指南')}</div>
+ <h1>${t('Who controls the <em>next step?</em>','谁能接手<br><em>下一步？</em>')}</h1>
+ <p>${t('When one coding agent takes over from another, both may still have a copy of the code. In o-harness, a numbered lease decides who can act. A snapshot tells the next agent where to resume.','编程智能体交接时，新旧两端可能都持有代码副本。o-harness 用带编号的租约确定谁能继续操作，用快照告诉接手者从哪一步恢复。')}</p>
+ ${caption('A reference design for local and cloud execution. All simulations run in this page.~这是一套面向本地与云端的参考设计。所有模拟都在本页完成。')}</div>
+ ${figure(mapSvg(),'Figure 1  /  System architecture~图 1  /  系统总架构','Follow ①–⑥ from a request to independent verification. Select a node to inspect its contract and restrictions.~沿 ① 至 ⑥ 从请求读到独立验真。选择节点，查看契约与依赖红线。')}
+ <aside id="inspector" aria-live="polite">${inspector()}</aside></div>`
+}
+function fileInfo(){
+ const [path,task,limit]=repos[state.repo][state.file];
+ return `<small>${t('File specification','路径规格')}</small><p><code>${owners[state.repo]}/${path}</code></p><h4>${tr(task)}</h4><p class="limit">${tr(limit)}</p>`
+}
+function tree(){
+ const root={};
+ repos[state.repo].forEach(([path],i)=>{
+  const parts=path.replace(/\/$/,'').split('/'),leaf=parts.pop();
+  let folder=root;
+  for(const key of parts) folder=folder[key]??={};
+  folder[leaf]=i
+ });
+ function show(folder,level){
+  return Object.entries(folder).map(([k,v])=>typeof v==='number'
+   ? `<button data-file="${v}" aria-pressed="${v===state.file}">${k}</button>`
+   : `<details ${level<1?'open':''}><summary>${k}/</summary>${show(v,level+1)}</details>`).join('')
+ }
+ return tabs('repo',owners.slice(0,4),state.repo)+`<div class="split"><div class="tree panel">${show(root,0)}</div><div id="file" class="panel" aria-live="polite">${fileInfo()}</div></div>`
+}
+function radius(){
+ const [,name,result]=changes[state.impact];
+ return tabs('impact',changes.map(r=>r[0]),state.impact)+`<div class="out" aria-live="polite"><small>${t('Affected contract','涉及契约')}</small><h4>${name}</h4>${paragraph(result)}</div>`
+}
+function architecture(){
+ return chapter(0,'Orthogonal by design~正交架构设计','A change of database should leave approval rules intact. The kernel makes that possible by deciding what must happen and leaving each external operation to a port with a narrow contract.~更换数据库时，审批规则应当保持原样。内核只决定下一步该做什么，每类外部操作交给一个职责明确的端口。',
+ title('One kernel, six ports~一个内核与六个端口')+
+ paragraph('INV-1 · L0 imports only contracts. It replays events with a command and an injected clock value. The same inputs produce the same state and outbox. Processes, database drivers, cloud and model SDKs, system clocks and channel fields stay outside.~INV-1 · L0 只依赖 contracts。内核用命令和外部传入的时间重放事件，同一组输入得到相同的状态与发件箱。进程、数据库驱动、云与模型 SDK、系统时钟和渠道字段都留在内核之外。')+
+ table(['Port~端口','Responsibility~职责','Contract methods~契约方法'],[
+ ['SurfacePort','Normalize requests and replay missing events.~归一化请求，补齐断线期间的事件。','normalizeInbound · pushLedgerDelta'],
+ ['RunnerPort','Select a quota slot and run a turn.~选择配额槽位，执行一个回合。','selectQuotaSlot · startTurn'],
+ ['SandboxPort','Own the workspace and capture its tree.~管理工作区，记录代码树。','allocate · snapshotTree'],
+ ['StorePort','Commit effects and reserve funds.~提交状态与操作，预留预算。','commitTransition · reserveBudget'],
+ ['ContextMemoryPort','Validate remembered facts against source.~对照源码复核历史事实。','queryVerifiedAnchors · reverifyAtBaseSha'],
+ ['VerifierPort','Collect evidence outside the writing environment.~在写入环境之外收集证据。','runPatchBlindSpecTest · runCrossFamilyReview']
+ ])+
+ title('Four dependency rings~四圈依赖防火墙')+
+ paragraph('The five layers in Figure 1 describe traffic at runtime. These four rings describe which code may depend on which package. Only apps/daemon wires the components together.~图 1 的五层展示运行时流量走向。这里的四圈约束代码可以导入哪些包。只有 apps/daemon 负责把组件组装在一起。')+
+ table(['Ring~圈层','Allowed dependency~允许的依赖','Boundary~禁止跨越的边界'],[
+ ['0 · kernel','contracts','Decisions use no external I/O.~决策过程不进行外部读写。'],
+ ['1 · ContextCompiler','contracts','The compiler never imports the kernel.~编译器不导入内核。'],
+ ['2 · Ports~2 · 六个端口','contracts','Adapters cannot import another port’s internals or mix local and cloud packages.~适配器不能引用其他端口的内部实现，本地包和云端包也不能互引。'],
+ ['3 · DMZ','oh-egress-proxy','The proxy runs separately. The sandbox sidecar cannot import proxy code.~代理独立运行，沙箱边车禁止导入代理代码。']
+ ])+
+ '<div id="blast">'+title('Change radius simulator~变更爆炸半径模拟器')+caption('Choose a change to see which adapter needs work and what to retest.~选择一个变更，查看需要调整的适配器与复测范围。')+'<div id="impact">'+radius()+'</div></div>'+
+ title('Where does an extension belong?~扩展应该放在哪一层？')+
+ cards([['Port~端口','A port defines what the host needs. StorePort can persist the same transition in SQLite or PostgreSQL.~端口定义宿主需要的能力。StorePort 可以把同一次状态迁移写入 SQLite 或 PostgreSQL。'],
+ ['Bridge~协议桥','A bridge translates an external protocol. An external quota service selects accounts without embedding provider logic in L0.~协议桥翻译外部协议。外部配额服务负责选号，L0 无需知道供应方的细节。'],
+ ['Plugin~插件','A plugin adds domain skills, roles or gates. PluginHost verifies its SHA-256 against oh-plugins.lock before loading it.~插件添加领域技能、角色或门禁。加载前，插件宿主对照 oh-plugins.lock 校验 SHA-256。']])+
+ title('Four proposed repositories~四个核心仓的目录设计')+caption('Explore the proposed file specifications. Clients, quota bridges and domain plugins live outside these four repositories.~展开目录查看规划中的文件规格。客户端、配额桥和领域插件独立于四个核心仓。')+'<div id="repo">'+tree()+'</div>')
+}
+function hookBus(){
+ const id='hooks';
+ let s=box(40,20,496,68,['Built-in hooks~内置钩子','builtin-kit/hooks/'],1)+box(624,20,496,68,['Pinned plugins~锁定的领域插件','hooks/hooks.json'],0)
+ +edge(id,[[288,88],[288,128]])+edge(id,[[872,88],[872,128]],2,true)
+ +box(140,128,880,68,['RunnerPort · LifecycleHookBridge','oh hook run'],3)+edge(id,[[580,196],[580,232]])
+ +rect(20,232,1120,204,'#EEECE4');
+ const events=['session_start','turn_start','pre_tool_use','post_tool_use','pre_compact','subagent_stop','stop','session_end'];
+ const desc=['Verify anchors~复核锚点','Update Z4~写入 Z4','Check scope~检查权限','Offload logs~卸载日志','Save evidence~保存证据','Check receipt~核对收据','Check open work~检查未完事项','Seal snapshot~封存快照'];
+ events.forEach((name,i)=>{
+  const x=40+i%4*272,y=i<4?264:360;
+  if(i%4)s+=edge(id,[[x-36,y+32],[x,y+32]]);
+  s+=box(x,y,236,64,[num(i)+'  '+name,desc[i]],[2,6].includes(i)?2:0,18,16)
+ });
+ s+=edge(id,[[1092,296],[1116,296],[1116,344],[28,344],[28,392],[40,392]],2,true);
+ return canvas(id,1160,456,s,'Lifecycle hook bus~生命周期钩子总线')
+}
+function guards(){
+ const id='guards';
+ let s='';
+ const rows=[
+ ['Build~构建期','Import rules~导入规则','TypeScript · Go','Block integration~阻断集成','dependency-cruiser','depguard'],
+ ['Before a tool call~工具调用前','PreToolUse','Role · path · command~角色、路径与命令','Deny · exit 2~拒绝执行 · 退出码 2','builtin-kit/hooks/','pre_tool_use_cage.mjs'],
+ ['Handoff~交卷时','V1','Diff · secrets · tests~差异、密钥与测试','Return for repair~退回返工','GateReceipt','shadow_tree_sha']
+ ];
+ rows.forEach(([name,a,b,c,d,e],i)=>{
+  const x=24+394*i,m=x+162;
+  s+=`<g>${rect(x,36,324,336,'#EEECE4')}${label(m,54,num(i)+'  /  '+tr(name),17,teal,650)}</g>`
+  +box(x+16,72,292,92,[a,b],1)+edge(id,[[m,164],[m,208]],1)
+  +box(x+16,208,292,54,[c],2,18)+edge(id,[[m,262],[m,298]],2,true)
+  +box(x+16,298,292,58,[d,e],0,17,15);
+  if(i)s+=edge(id,[[x-54,118],[x+16,118]])
+ });
+ return canvas(id,1160,396,s,'Three mechanical checks~三道机械防线')
+}
+function capabilities(){
+ return chapter(1,'Four capability domains~四大能力域','Once the interfaces are fixed, the next question is when a decision takes effect. Each domain below owns a different moment in the life of a Run.~端口分工明确后，还要确定约束在哪一刻生效。下面四个能力域分别负责执行、交接、上下文和验收。',
+ title('I. Enforce policy at the tool boundary~一、在工具调用边界执行规则')+
+ paragraph('RunnerPort maps each engine’s native events onto the same eight hooks. The process wrapper supplies missing start and end events. If an engine lacks a pre-tool hook, read-only roles require a read-only mount.~RunnerPort 把不同引擎的事件映射到八个统一钩子。缺失的首尾事件由进程包装器补发。引擎缺少调用前钩子时，只读角色必须使用只读挂载。')+
+ figure(hookBus(),'Lifecycle  /  8 events~生命周期  /  八个事件','Mandatory checks run alongside pinned domain hooks. A plugin cannot turn off the baseline.~内置检查与锁定的领域钩子共同生效，插件不能禁用底线规则。')+hooks()+
+ title('II. Transfer authority between agents~二、在智能体之间交接权限')+
+ paragraph('Board queues independent changes. Lead coordinates edits to shared files. Swarm invites read-only specialists and parks idle seats until mentioned. Only a human or Lead can select a gear allowed by the Mandate.~看板模式排队处理独立改动，主控模式协调共享文件上的修改，会诊模式让多名专家只读讨论，空闲席位等点名再唤醒。只有人或主控能选择授权令允许的档位。')+
+ paragraph('DRAINING_GEAR waits for the active step to finish. The kernel records a receipt in Z4, advances gear_epoch and the fence together, then installs new tool rules. A returning worker cannot spend against its old lease.~切档先进入 DRAINING_GEAR，等当前步骤结束。内核把收据写进 Z4，同步递增 gear_epoch 和栅栏号，再替换工具规则。旧工人重连后不能凭原租约继续消费。')+
+ title('III. Keep context reproducible~三、让上下文可以复现')+
+ paragraph('INV-6 · Each Run freezes rules and roles in Z1 and verified facts ordered by memory_id in Z2. Timestamps and mid-run updates would invalidate this reusable prefix. Z3 masks old observations, while Z4 receives messages, changes of gear and stale notices.~INV-6 · 每次运行把规则和角色冻结在 Z1，把按 memory_id 排序的已验证事实冻结在 Z2。时间戳和中途重排会破坏这段可复用前缀。Z3 遮蔽陈旧观测，Z4 接收新消息、切档收据和标旧通知。')+
+ paragraph('Tool output over 4 KB moves to artifact://. The frame retains the first and last ten lines and the context around errors, so an agent can request just the missing range.~超过 4 KB 的工具输出卸载到 artifact://。上下文保留首尾各十行和错误附近的内容，智能体可以按需读取缺失的行。')+
+ title('IV. Separate evidence from implementation~四、让验收证据独立于实现')+
+ paragraph('INV-4 · V1 reruns checks on the sealed tree. V2 gives SpecTester only the public specification, then runs its tests offline against the candidate. V3 assigns the diff to a different model family. Reviewers record disagreements in DissentRecord. An open P0 returns the work for repair.~INV-4 · V1 在封存树上重跑检查。V2 仅向盲测员提供公开规格，待其写好测试，再离线检验候选代码。V3 把差异交给另一模型家族审查。分歧记入 DissentRecord，未关闭的 P0 会触发返工。')+
+ paragraph('INV-7 · Only facts verified by all three stages qualify for default Z2. AnchorProvenance records the source location, quote and syntax digest. At startup the host checks each anchor against base_sha and marks mismatches STALE_NEEDS_REVERIFY.~INV-7 · 只有通过三关的事实才有资格进入默认 Z2。AnchorProvenance 记录源码位置、引文和语法摘要。宿主在启动时按 base_sha 复核，失配条目标记为 STALE_NEEDS_REVERIFY。')+
+ paragraph('Recurring findings can become deterministic checks. A trusted host or isolated verification pod runs locked_grader.py with evals/ mounted :ro. The control plane holds frozen_manifest.sha256 so a candidate cannot change its own scoring baseline.~反复出现的问题可以沉淀为确定性检查。可信宿主或独立验证实例以 :ro 挂载 evals/，隔离执行 locked_grader.py。控制面保管 frozen_manifest.sha256，候选代码无法改写自己的判分基准。'))
+}
+const modes=['local','hybrid-edge','cloud'];
+function panorama(){
+ const count=network.nodes.filter(r=>!state.owner||r[4]===state.owner-1).length;
+ return tabs('owner',['All~全部',...owners],state.owner)+figure(mapSvg(true),'Figure 2  /  '+count+' of 26 nodes~图 2  /  已突出 '+count+' 个节点，共 26 个','Filter by ownership to see where a change belongs. A and B connect outward. Their source trees stay on the device that owns them.~按仓库归属筛选，定位变更位置。设备 A 与 B 都主动向外连接，源码保留在所属设备。')
+}
+function topology(){
+ const {mode,simulation}=state,id='topology';
+ const stopped=simulation===1||simulation===3;
+ const boxes=[
+ [['oh CLI','oh.sock'],['apps/daemon','L0 kernel'],['Worktree~本地工作树','PTY · CLI'],['SQLite WAL','Shadow Git~影子 Git']],
+ [['oh-ui-web','SurfacePort'],['oh-controller','EdgeTunnelHub'],['oh node',stopped?'Offline~已离线':'WSS'],['Local files~本地文件','Coding CLIs~编程命令行']],
+ [['oh-ui-chatops','SurfacePort'],['oh-controller','StorePort'],[stopped?'0-Pod':'oh-sidecar',stopped?'Sealed~已封存':'OH_RUN_LEASE'],[stopped?'No traffic~无流量':'oh-egress-proxy','DMZ']]
+ ][mode];
+ let s='';
+ boxes.forEach((lines,i)=>{
+  const x=24+i*284;
+  s+=box(x,28,246,96,lines,i===1?3:i===2&&stopped?2:0,21,17);
+  if(i){
+   const inactive=stopped&&i>=2;
+   const pts=[[x-38,76],[x,76]];
+   s+=edge(id,mode===1&&i===2?pts.reverse():pts,inactive?1:0,inactive,mode===1&&i===2&&!inactive)
+  }
+ });
+ return canvas(id,1146,152,s,'Runtime topology~运行拓扑')
+}
+function simulate(){
+ const {mode,simulation}=state;
+ const scenarios=[
+ ['Working~执行中','HTTP 429','Take over~接棒'],
+ ['Connected~已连接','Offline~模拟离线','Reconnect~重新连接'],
+ ['Working~执行中','0-Pod','Approve~批准恢复','Expire~审批过期']
+ ];
+ const result=[
+ [['RUNNING','The daemon starts a local worktree and records each cursor in SQLite.~守护进程建立本地工作树，把每一步游标记入 SQLite。'],
+ ['429','Report the account fingerprint to the quota bridge for cooldown. Stop the old process group before sharing its files.~向配额桥上报账号指纹，进入冷却。复用目录前先终止旧进程组。'],
+ ['RUNNING','After SIGKILL, advance the fence and issue a new lease. Restore the paired cursor in the same worktree.~用 SIGKILL 终止旧进程组后递增栅栏号，签发新租约，在原工作树恢复配对游标。']],
+ [['RUNNING','A paired node opens an outbound tunnel. The controller routes a typed task to runs.target_node_id.~配对节点主动建立长连。控制面按 runs.target_node_id 路由类型化任务。'],
+ ['WAIT_LOCAL_NODE','With code_stay_local enabled, the task waits for the bound machine. No cloud worker fetches a copy.~启用 code_stay_local 后，任务等待绑定设备重新上线，云端不会拉取源码。'],
+ ['RUNNING','The node checks for cancellation and validates its local policy before resuming from last_offset.~节点先检查任务是否取消并核验本机策略，再从 last_offset 续传。']],
+ [['RUNNING','The sidecar relays terminal status to the controller. Only the proxy can inject upstream credentials.~边车把终端状态传给控制面，只有代理可以代填上游凭证。'],
+ ['AWAITING_DECISION','Commit the final cursor atomically, then destroy the sandbox. The card stays live with zero pods and zero model tokens.~原子提交末步游标后销毁沙箱。卡片仍可操作，等待期间零实例、零词元消耗。'],
+ ['RUNNING','A valid, unused signature authorizes a fresh lease and a new sandbox restored from the approved tree.~验签通过且操作未被使用，签发新租约，在新沙箱还原获批代码树。'],
+ ['CANCELLED','The approval expires. Cancel the Run and release the budget hold without starting a pod.~审批超时，取消运行并释放预留预算，无需启动实例。']]
+ ][mode][simulation];
+ return tabs('mode',modes,mode)+figure(topology(),'OH_PROFILE / '+modes[mode],'Choose a scenario below. A dashed red link marks an interrupted route.~选择下方场景，红色虚线表示通路中断。')+
+ tabs('simulation',scenarios[mode],simulation)+`<div class="out" aria-live="polite"><h4>${result[0]}</h4>${paragraph(result[1])}</div>`
+}
+function runtime(){
+ return chapter(2,'Where the code runs~三模运行时与安全边界','The same controller can delegate to a laptop or an isolated cloud worker. The choice determines where credentials live, how a task survives a disconnect and which machine may restore its files.~同一套控制逻辑可以把任务交给本机，也可以交给隔离的云端工人。部署模式决定凭证放在哪里、断线后如何续跑，以及哪台机器可以恢复文件。',
+ '<div id="owner">'+panorama()+'</div>'+
+ title('Three deployment profiles~三种部署模式')+'<div id="mode">'+simulate()+'</div>'+
+ title('What crosses the sandbox boundary?~什么可以穿过沙箱边界？')+
+ paragraph('INV-2 · A cloud sandbox holds no persistent secrets and has no direct database or object storage access. The sidecar reports over mutual TLS. For a large object the controller issues a single-object, 60-second signed URL. Model and Git traffic must pass through oh-egress-proxy with an Ed25519-signed OH_RUN_LEASE.~INV-2 · 云沙箱没有长期密钥，不能直连数据库或对象存储。边车通过双向认证连接上报状态。传输大文件时，控制面签发仅限单个对象的 60 秒预签名地址。模型和 Git 请求持 Ed25519 签名的 OH_RUN_LEASE，经 oh-egress-proxy 转发。')+
+ paragraph('INV-3 · Before starting a stream, the proxy checks the lease against active_fencing_token in PostgreSQL 16 and atomically reserves the budget. It settles actual use after the stream. A stale fence returns 409. Losing the authoritative ledger closes the route with 503, even if a cache survives.~INV-3 · 代理在开流前对照 PostgreSQL 16 权威账本的 active_fencing_token 核验租约，原子预扣预算，结束后按实际用量结算。栅栏过期返回 409。权威库失联时，即使缓存仍在，也会拒绝放行并返回 503。')+
+ paragraph('INV-5 · A channel updates one card per Task in place. A signature binds the approver, Mandate, tree_hash, revision, nonce and expiry. A replay or a changed tree invalidates the decision. AWAITING_DECISION releases the sandbox after sealing, while PARKED preserves a Swarm seat for the next mention.~INV-5 · 每个渠道为同一任务原地更新一张主卡。签名绑定审批人、授权令、代码树哈希、修订号、一次性随机数和有效期。重复请求或代码树改变都会使审批失效。AWAITING_DECISION 在封存后释放沙箱，PARKED 则保留会诊席位，等待下次点名。')+
+ title('Two staging pointers~两类暂存指针')+
+ table(['Pointer~指针','Local~本地','Cloud~云端'],[
+ ['shadow_tree_sha','A separate Git object store preserves the developer’s index.~独立 Git 对象库保留开发者原有暂存区。','Thin packs over a read-only mirror restore a step in a fresh workspace.~只读镜像与薄增量包可在新工作区恢复指定步骤。'],
+ ['artifact://','Sealed logs and reports live under &#126;/.oh/artifacts/.~日志与报告封存在 &#126;/.oh/artifacts/。','The controller checks visibility_scope before granting a read. Sandboxes never read each other’s files.~控制面先核验 visibility_scope 才授权读取，沙箱之间不互读。']
+ ])+
+ paragraph('Both pointers stay live throughout an active task. After termination, intermediate trees and logs expire after 7 days locally or 14 days in the cloud. Uncommitted orphans are swept after 24 hours. Explicitly promoted evidence moves to durable/ for permanent retention.~任务活跃期间两类指针都锁定保留。终态后，中间树和日志本地保留 7 天、云端保留 14 天。未提交的孤儿对象在 24 小时后清扫。显式晋升的证据转入 durable/ 永久保留。'))
+}
+function stateGraph(){
+ const id='states';
+ const cells=[
+ [20,32,'CREATED'],[308,32,'LEASED'],[596,32,'RUNNING',3],[884,32,'VERIFYING',1],
+ [20,174,'WAIT_LOCAL_NODE'],[308,174,'PARKED'],[596,174,'DRAINING_GEAR'],[884,174,'COMPLETED',1],
+ [20,316,'REWINDING'],[308,316,'BUDGET_ABORTED',2],[596,316,'AWAITING_DECISION',2],[884,316,'CANCELLED',2]
+ ];
+ const routes=[
+ [[268,64],[308,64]],[[556,64],[596,64]],[[844,52],[884,52]],[[884,78],[844,78]],
+ [[1008,96],[1008,174]],[[144,96],[144,174]],[[624,96],[624,116],[216,116],[216,174]],
+ [[668,96],[668,140],[432,140],[432,174]],[[720,96],[720,174]],
+ [[796,96],[796,120],[862,120],[862,270],[752,270],[752,316]],
+ [[844,348],[884,348]],[[844,362],[868,362],[868,252],[1008,252],[1008,238]],
+ [[596,78],[574,78],[574,291],[144,291],[144,316]],[[574,291],[432,291],[432,316]]
+ ];
+ const body=cells.map(([x,y,s,k])=>box(x,y,248,64,[s],k,19)).join('')+
+ routes.map((p,i)=>edge(id,p,[9,10,13].includes(i)?1:0,i>=11,[5,6,7,8,9,12].includes(i))).join('');
+ return canvas(id,1152,412,body,'Run transitions~运行状态迁移')
+}
+function wire(){
+ const {flow,step}=state;
+ const [name,rows]=flows[flow],[a,b,s,change,fail]=rows[step];
+ const roles=['Client~用户端','Control~控制面','Ledger~账本','Executor~执行端'];
+ return tabs('flow',flows.map(([h],i)=>num(i)+' · '+tr(h)),flow)+`<div class="split">
+ <div class="panel"><small>${t('Flow','链路')} ${num(flow)} / ${tr(name)}</small>
+ <h3>${tr(roles[a])} → ${tr(roles[b])}</h3>
+ <div class="row controls"><button id="prev" ${step===0?'disabled':''}>← ${t('Back','上一步')}</button><code>${step+1} / ${rows.length}</code><button id="next" class="primary">${step===rows.length-1?t('Restart','重新开始'):t('Next','下一步')} →</button></div></div>
+ <div class="panel" aria-live="polite"><h4>${t('Step','步骤')} ${num(step)}</h4>${paragraph(s)}<p><code>${tr(change)}</code></p><p class="limit">${tr(fail)}</p></div></div>`
+}
+function rulePanel(){
+ return tabs('contract',['12 tables · SQL~十二张表 · SQL','Transitions~迁移条件','APIs & CLI~接口与命令行','Access & errors~权限与错误码'],state.contract)+
+ [dataModel,transitionTable,api,permissions][state.contract]()
+}
+function contracts(){
+ return chapter(3,'The record of a Run~数据模型与协议契约','A Task is a request. Each attempt has its own Run, event sequence, leases and budget entries. The immutable Mandate sets the permitted paths, gears and spending limit before any agent starts.~任务代表一项需求。每次执行都有独立的运行记录、事件序列、租约和预算分录。在智能体启动前，不可变的授权令已经限定可改路径、协作档位和费用上限。',
+ title('How a Run changes state~运行状态机')+
+ figure(stateGraph(),'Run  /  State transitions~运行  /  状态迁移','Double arrows show a return path. Approval can resume execution or conclude a verified Run. Expiry cancels it. Rewind is available from every nonterminal state.~双向箭头表示可以返回。批准后可恢复执行，已验真并完成终审的运行也可结项。超时则取消。任一非终态均可撤回。')+
+ paragraph('A rewind stops the worker first. It restores shadow_tree_sha and cuts a transcript copy at the paired line. A fork gets a new Run. Engines without line-addressable history restart from the tree and a ledger summary.~双撤回先停止工人，再恢复 shadow_tree_sha，把对话副本截到游标配对的那一行。分叉会创建新运行。引擎不支持按行截断时，从代码树和账本摘要重新启动会话。')+
+ title('Contract reference~契约参考')+
+ paragraph('OH Surface API v1 and OH Quota Bridge API v1 are open contracts defined by o-harness for its own integrations. Neither is an industry standard.~OH Surface API v1 与 OH Quota Bridge API v1 都是 o-harness 框架内部定义的开放契约，非外部公认行业标准。')+
+ '<div id="contract">'+rulePanel()+'</div>'+title('Nine message flows~九条核心链路')+
+ caption('Step through each logical exchange. Workers reach the ledger through the controller. The executor also stands for a verification environment or a paired node.~逐步查看逻辑交互。工人经控制面访问账本，执行端也可代表验证环境或配对节点。')+'<div id="flow">'+wire()+'</div>')
+}
+function definitions(q=''){
+ return glossary.filter(([en,zh,s])=>[en,zh,tr(s)].join(' ').toLowerCase().includes(q.trim().toLowerCase())).map(([en,zh,s])=>`<article><h4>${t(en,zh+' · '+en)}</h4>${paragraph(s)}</article>`).join('')||caption('No matching term.~没有匹配的术语。')
 }
 function roadmap(){
- return chapter(5,'What still needs testing?~哪些假设还需要验证？','This is a proposed sequence of engineering work. The simulations describe decisions. They do not measure reliability, speed or cost.~以下是规划中的研发顺序。模拟展示决策逻辑，可靠性、速度与成本仍待实测。',
- cards([
- [t('Phase 1 · ','第一阶段 · ')+t('Local foundation','单机基础'),'Build the kernel, CLI, web client, tool checks, gear changes and dual rewind. Test recovery across transcript formats.~实现内核、命令行、网页、工具检查、切档与双撤回。验证不同对话格式的恢复。'],
- [t('Phase 2 · ','第二阶段 · ')+t('Independent evidence','独立证据'),'Add blind tests, cross-family review, retention and anchor checks. Measure extra model calls and false invalidations after formatting.~加入盲测、跨家族审查、回收与锚点复核。测量额外模型调用及格式化误标旧率。'],
- [t('Phase 3 · ','第三阶段 · ')+t('Cloud isolation','云端隔离'),'Build the sidecar, proxy, replicated controller and approval hibernation. A warm start below 300 ms is a target awaiting load tests.~建设伴随进程、代理、多副本控制面与休眠审批。温池启动低于 300 毫秒是待压测目标。']
- ])+title('Deployment trade-offs~部署方式对比')+table(['Profile~模式','Code and credentials~代码与凭证','Operational cost~工程代价'],[
- ['local','Trusted machine and personal CLI~可信机器和个人命令行','Shared host privileges and finite capacity~共享宿主权限，容量有限'],
- ['hybrid-edge','Local node with a remote task ledger~本地节点配远端任务账本','Requires a reachable node and reconnection logic~依赖节点在线和重连逻辑'],
- ['cloud','Isolated worker and separate credential proxy~隔离写手与独立凭证代理','Extra infrastructure and blocked egress during ledger outages~基础设施增加，账本故障时出向受阻']
- ])+title('Glossary~术语表')+
- `<input type="search" id="search" aria-label="${t('Search glossary','搜索术语')}" placeholder="${t('Search in English or Chinese…','输入中文或英文检索…')}"><div id="definitions">${definitions()}</div>`)
+ return chapter(4,'What remains to be built~实施路线与工程代价','A laptop replay test cannot predict what concurrent cloud workers will do. Each phase adds a failure mode to test before deployment.~单机重放通过后，还要验证多个云端工人同时操作时的行为。以下路线按阶段列出部署前需要验证的故障场景。',
+ '<div id="phases">'+cards([
+ ['01 · '+t('Local execution','单机执行'),'Build the kernel and CLI first. Replay events across a gear change and restore both the tree and transcript without touching the user’s Git index.~先实现内核和命令行。跨切档重放事件，恢复代码树与轨迹，并验证用户暂存区没有变化。'],
+ ['02 · '+t('Verification','独立验真'),'Test blind review, role-scoped artifact reads and anchor invalidation. Measure how often formatting alone marks valid facts stale.~验证盲测、产物分权读取和锚点失效。测量仅格式化代码时有效事实被误标旧的比例。'],
+ ['03 · '+t('Cloud isolation','云端隔离'),'Exercise proxy failures, concurrent reservations and cold recovery after approval. Measure mirror mount latency under load.~实测代理失联、并发预扣和批准后的冷恢复，在负载下测量镜像挂载延迟。']
+ ])+'</div>'+
+ title('Comparing coordination models~协作方式横向对照')+
+ table(['Approach~方案','Who owns progress?~谁保存进度？','Engineering cost~工程代价'],[
+ ['A single CLI~单一命令行','The local session holds the conversation and files.~本机会话维护对话和文件。','Simple to start. A handoff needs an explicit snapshot.~启动简单，跨人交接需要另存快照。'],
+ ['A shared queue~共享队列','The scheduler assigns work and tracks acknowledgements.~调度器派发任务并跟踪确认。','Parallel work is natural. A retry still needs a policy for stale writers.~便于并行，重试时仍需处理旧写手。'],
+ ['o-harness','The ledger links a lease, tree and evidence to a Run.~账本把租约、代码树和证据绑定到同一次运行。','Each handoff needs a durable cursor, a fence check and an adapter that can restore the workspace.~每次交接都要持久化游标、校验栅栏，并实现工作区恢复。']
+ ])+
+ paragraph('Independent tests and cross-family review consume extra model calls. A ledger outage deliberately stops cloud traffic. Keeping the source on an offline device delays recovery until that device returns. Latency and cost remain unmeasured.~独立盲测和跨家族审查会增加模型调用。账本失联会主动阻断云端请求。源码只留本机时，恢复必须等设备重新上线。延迟和花费仍有待实测。')+
+ title('Glossary~术语词典')+`<input type="search" id="dictionary" aria-label="${t('Search glossary','搜索词典')}" placeholder="${t('Search terms, e.g. lease','搜索术语，例如 租约')}"><div id="definitions" aria-live="polite">${definitions()}</div>`)
+}
+
+const ids=['architecture','capabilities','runtime','contracts','roadmap'];
+const names=['Architecture~架构','Capabilities~能力','Runtime~运行时','Contracts~契约','Roadmap~路线图'];
+function chapter(i,name,intro,content){
+ return `<section id="${ids[i]}"><div class="wrap"><div class="meta">${num(i)} / ${tr(names[i])}</div><h2>${tr(name)}</h2><p class="lead">${tr(intro)}</p>${content}</div></section>`
 }
 function render(){
- document.documentElement.lang=lang;
- document.title='o-harness · '+t('Multi-agent architecture','多智能体架构');
- $('header').innerHTML=`<div class="wrap bar"><a href="#top" class="logo"><svg viewBox="0 0 32 32" style="width:31px" aria-hidden="true"><path d="M16 2L29 9V23L16 30L3 23V9Z" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M16 9L23 13V19L16 23L9 19V13Z" fill="var(--accent)"/></svg>o-harness</a>
- <nav>${ids.map((x,i)=>`<a href="#${x}">${tr(names[i])}</a>`).join('')}</nav>
- <select id="jump" aria-label="${t('Chapters','章节')}"><option value="top">${t('Chapters','章节')}</option>${ids.map((x,i)=>`<option value="${x}">${tr(names[i])}</option>`).join('')}</select>
- <button id="language" lang="${t('zh','en')}">${t('中文','English')}</button></div>`;
- $('main').innerHTML=cover()+capabilities()+architecture()+runtime()+contracts()+wires()+roadmap();
- $('foot').innerHTML=`<div class="row"><span>o-harness · MIT</span><a href="#top">${t('Back to top','返回顶部')} ↑</a></div>`;
+ document.documentElement.lang=t('en','zh-CN');
+ document.title='o-harness · '+t('Architecture guide','架构设计指南');
+ document.querySelector('header').innerHTML=`<div class="wrap">
+ <a href="#top" class="brand"><i aria-hidden="true"></i>o-harness</a>
+ <button id="menu" aria-controls="nav" aria-expanded="false">${t('Index','目录')} ☰</button>
+ <nav id="nav">${ids.map((id,i)=>`<a href="#${id}"><span>${num(i)}</span>${tr(names[i])}</a>`).join('')}</nav>
+ <button id="lang" lang="${t('zh-CN','en')}">${t('中文','English')} ⇄</button></div>`;
+ document.querySelector('main').innerHTML=cover()+architecture()+capabilities()+runtime()+contracts()+roadmap();
+ document.querySelector('footer').innerHTML=`<span>o-harness / ${t('Reference architecture','参考架构')}</span><a href="#top">${t('Back to top','回到顶部')} ↑</a>`;
  highlight()
 }
-function current(){return ids.filter(id=>$(id).getBoundingClientRect().top<=105).at(-1)||'top'}
 function highlight(){
- const id=current();
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
- $('jump').value=id
+ const current=ids.filter(id=>$(id).getBoundingClientRect().top<100).at(-1);
+ for(const link of $('nav').children){
+  if(link.hash==='#'+current)link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current')
+ }
 }
 function language(){
- const markers='section h3,section .panel,section .tabs,section summary,section input';
- const visible=[...document.querySelectorAll(markers)];
- const anchor=visible.findIndex(el=>el.getBoundingClientRect().top>=74&&el.getBoundingClientRect().top<innerHeight*.75);
- const offset=visible[anchor]?.getBoundingClientRect().top;
- const id=current(),query=$('search').value,opened=[...document.querySelectorAll('details')].map(e=>e.open);
+ const anchor=[...document.querySelectorAll('main [id]:not(svg *),main h3')].filter(e=>e.getBoundingClientRect().top<=90).at(-1);
+ const titleIndex=[...document.querySelectorAll('main h3')].indexOf(anchor);
+ const offset=anchor?.getBoundingClientRect().top;
+ const paths=[...document.querySelectorAll('.tree details')].map(e=>e.open);
+ const search=$('dictionary').value;
  lang=t('zh','en');
- try{localStorage.setItem('oh-lang',lang)}catch{}
- try{const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch{}
+ query.searchParams.set('lang',lang);
+ query.hash=location.hash;
+ try{localStorage.setItem('lang',lang)}catch{}
+ history.replaceState(null,'',query);
  render();
- document.querySelectorAll('details').forEach((e,i)=>e.open=opened[i]);
- $('search').value=query;$('definitions').innerHTML=definitions(query);
- const target=document.querySelectorAll(markers)[anchor];
- if(target)scrollBy(0,target.getBoundingClientRect().top-offset);
- else $(id).scrollIntoView();
- $('language').focus({preventScroll:true})
+ document.querySelectorAll('.tree details').forEach((e,i)=>e.open=paths[i]);
+ $('dictionary').value=search;
+ $('definitions').innerHTML=definitions(search);
+ const target=anchor?.id?$(anchor.id):document.querySelectorAll('main h3')[titleIndex];
+ if(target)scrollBy(0,target.getBoundingClientRect().top-offset)
 }
-document.addEventListener('input',e=>{if(e.target.id==='search')$('definitions').innerHTML=definitions(e.target.value)});
-document.addEventListener('change',e=>{if(e.target.id==='jump')location.hash=e.target.value});
-document.addEventListener('keydown',e=>{
- if(e.target.hasAttribute('data-node')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
-});
+function pick(node){
+ state.node=Number(node.dataset.node);
+ for(const other of document.querySelectorAll('[data-node]')){
+  other.setAttribute('aria-pressed',String(other===node));
+  const outline=other.querySelector(':scope > rect');
+  if(outline)outline.remove()
+ }
+ const [x,y,w,h]=overview.nodes[state.node];
+ node.insertAdjacentHTML('afterbegin',rect(x-5,y-5,w+10,h+10,'none','#C25934',10));
+ $('inspector').innerHTML=inspector()
+}
+function update(key){
+ const panels={impact:radius,repo:tree,owner:panorama,mode:simulate,simulation:simulate,contract:rulePanel,flow:wire};
+ const panel=$(key==='simulation'?'mode':key);
+ const top=panel.getBoundingClientRect().top;
+ panel.innerHTML=panels[key]();
+ if(top<72&&key!=='simulation')panel.scrollIntoView({block:'start'})
+}
 document.addEventListener('click',e=>{
- const b=e.target.closest('button,[data-node]');
- if(!b)return;
- const n=Number(b.dataset.i);
- if(b.id==='language')return language();
- if(b.hasAttribute('data-node')){
-  selected=Number(b.dataset.node);
-  document.querySelectorAll('[data-node]').forEach(node=>{node.classList.toggle('chosen',node===b);node.setAttribute('aria-pressed',node===b)});
-  $('detail').innerHTML=detail();
-  if(innerWidth<=960)$('detail').scrollIntoView({block:'nearest'});
-  return
+ const el=e.target.closest('button,a,[data-node]');
+ if(!el)return;
+ const d=el.dataset;
+ if(el.id==='menu'){
+  el.setAttribute('aria-expanded',$('nav').classList.toggle('open'));return
  }
- switch(b.dataset.on||b.id){
- case 'impact':impact=n;$('radius').innerHTML=radius();break;
- case 'mode':mode=n;sim=0;$('profiles').innerHTML=runtimePanel();break;
- case 'sim':sim=n;$('profiles').innerHTML=runtimePanel();break;
- case 'contract':contract=n;$('rules').innerHTML=rulePanel();break;
- case 'steps':flow=n;step=0;$('wire').innerHTML=wire();break;
- case 'next':step=(step+1)%flows[flow][1].length;$('wire').innerHTML=wire();break;
- case 'prev':step=Math.max(0,step-1);$('wire').innerHTML=wire();break;
- default:return
+ $('nav').classList.remove('open');
+ $('menu').setAttribute('aria-expanded','false');
+ if(el.id==='lang')language();
+ else if(d.node!==undefined)pick(el);
+ else if(d.zoom!==undefined){
+  const area=el.closest('figure').querySelector('.drawing');
+  const zoom=area.classList.toggle('zoomed');
+  area.style.setProperty('--natural',area.querySelector('svg').getAttribute('width')+'px');
+  el.setAttribute('aria-pressed',zoom);
+  el.textContent=zoom?t('Fit −','适应宽度 −'):t('Enlarge ＋','放大 ＋')
+ }else if(d.file!==undefined){
+  state.file=Number(d.file);
+  for(const item of document.querySelectorAll('[data-file]'))item.setAttribute('aria-pressed',item===el);
+  $('file').innerHTML=fileInfo()
+ }else if(d.on){
+  state[d.on]=Number(d.i);
+  if(d.on==='flow')state.step=0;
+  if(d.on==='mode')state.simulation=0;
+  if(d.on==='repo')state.file=0;
+  update(d.on);
+  document.querySelector(`[data-on="${d.on}"][aria-pressed=true]`).focus({preventScroll:true})
+ }else if(el.id==='next'||el.id==='prev'){
+  state.step=(state.step+(el.id==='next'?1:-1))%flows[state.flow][1].length;
+  $('flow').innerHTML=wire();
+  $(el.id==='prev'&&!state.step?'next':el.id).focus({preventScroll:true})
  }
- const focus=b.id?$(b.id):$(b.dataset.on).children[n];
- (focus.disabled?$('next'):focus).focus({preventScroll:true})
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('[data-node]')&&['Enter',' '].includes(e.key)){
+  e.preventDefault();pick(e.target)
+ }
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='dictionary')$('definitions').innerHTML=definitions(e.target.value)
 });
 window.addEventListener('scroll',highlight,{passive:true});
 render();
-if(ids.includes(location.hash.slice(1)))$(location.hash.slice(1)).scrollIntoView();
+
 </script>
 </body>
 </html>
