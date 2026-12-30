@@ -1,6 +1,6 @@
 # o-harness
 
-[English](README.md) · [交互架构指南](docs/index.html)
+[English](README.md) · [交互架构指南](https://leo-good-staff.github.io/o-harness/?lang=zh)
 
 **一套让编程智能体可以交接工作的参考架构。** 工人断线后，接手者需要知道两件事。带编号的租约决定谁有权继续操作。游标把文件快照与当时的对话位置配成一对，让接手者从同一步恢复代码和上下文。
 
@@ -27,7 +27,7 @@
 
 四圈依赖边界分别约束内核、上下文编译器、六个端口和独立出向代理。增加一种能力时，**端口**规定宿主需要什么，**协议桥**负责对接配额服务等外部协议，**插件**提供领域技能、角色或检查。插件加载前，宿主会对照 `oh-plugins.lock` 核验内容摘要。
 
-四个规划中的核心仓按信任边界分工。`oh-core` 负责控制面。`oh-sandbox-plane` 构建沙箱边车和独立部署的出向代理。`oh-evals` 保存独立测试与判分器。`oh-deploy-gitops` 描述云端基础设施。[变更模拟器与目录树](docs/index.html#architecture)可以查看各类改动涉及哪些文件。
+四个规划中的核心仓按信任边界分工。`oh-core` 负责控制面。`oh-sandbox-plane` 构建沙箱边车和独立部署的出向代理。`oh-evals` 保存独立测试与判分器。`oh-deploy-gitops` 描述云端基础设施。[变更模拟器与目录树](https://leo-good-staff.github.io/o-harness/?lang=zh#architecture)可以查看各类改动涉及哪些文件。
 
 ## 02 · 四大能力域
 
@@ -71,7 +71,7 @@
 
 `shadow_tree_sha` 用来恢复文件，`artifact://` 指向按角色授权读取的证据。任务活跃期间，两类指针都锁定保留。终态后，中间对象本地保留 7 天、云端保留 14 天。未提交的孤儿对象在 24 小时后清理。显式晋升的证据永久保留。
 
-**OH Surface API v1** 规定任务控制和 `since_seq` 事件补齐。**OH Quota Bridge API v1** 规定槽位选择、结果上报和配额池快照。两者都是 o-harness 框架内部定义的开放契约，非外部公认行业标准。[查看状态机、SQL 和九条核心链路](docs/index.html#contracts)。
+**OH Surface API v1** 规定任务控制和 `since_seq` 事件补齐。**OH Quota Bridge API v1** 规定槽位选择、结果上报和配额池快照。两者都是 o-harness 框架内部定义的开放契约，非外部公认行业标准。[查看状态机、SQL 和九条核心链路](https://leo-good-staff.github.io/o-harness/?lang=zh#contracts)。
 
 ## 05 · 路线图与工程代价
 
@@ -79,4 +79,4 @@
 2. **证据质量。** 实测独立盲测增加的调用成本，以及仅格式化源码时锚点被误标旧的比例。
 3. **云端隔离。** 验证并发预扣、控制面失联与快照恢复。权威状态不可核验时，系统会牺牲可用性，主动阻断出向请求。
 
-[横向对照与词典](docs/index.html#roadmap) · [MIT 许可证](LICENSE)
+[横向对照与词典](https://leo-good-staff.github.io/o-harness/?lang=zh#roadmap) · [MIT 许可证](LICENSE)

@@ -1,6 +1,6 @@
 # o-harness
 
-[简体中文](README.zh-CN.md) · [Interactive architecture guide](docs/index.html)
+[简体中文](README.zh-CN.md) · [Interactive architecture guide](https://leo-good-staff.github.io/o-harness/?lang=en)
 
 **A reference architecture for handing work between coding agents.** When a worker disconnects, its replacement needs two things. A numbered lease establishes who may act. A cursor pairs a snapshot of the files with the corresponding point in the conversation, so the replacement can resume a coherent step.
 
@@ -27,7 +27,7 @@ A database migration should leave the rules for approving a change intact. The L
 
 The four dependency rings separate the kernel, the context compiler, the six ports and the external egress proxy. A **port** specifies a capability. A **bridge** translates an external protocol, such as the quota service. A **plugin** adds domain skills, roles or checks after the host verifies its digest against `oh-plugins.lock`.
 
-The proposed repositories follow trust boundaries. `oh-core` owns the controller. `oh-sandbox-plane` builds the sidecar and a separately deployed proxy. `oh-evals` holds independent tests and the grader. `oh-deploy-gitops` defines cloud infrastructure. The [change simulator and directory trees](docs/index.html#architecture) show where each kind of change belongs.
+The proposed repositories follow trust boundaries. `oh-core` owns the controller. `oh-sandbox-plane` builds the sidecar and a separately deployed proxy. `oh-evals` holds independent tests and the grader. `oh-deploy-gitops` defines cloud infrastructure. The [change simulator and directory trees](https://leo-good-staff.github.io/o-harness/?lang=en#architecture) show where each kind of change belongs.
 
 ## 02 · Four capability domains
 
@@ -71,7 +71,7 @@ One Task may have several Runs. The immutable Mandate limits paths, gears and sp
 
 `shadow_tree_sha` restores files. `artifact://` identifies evidence subject to role checks. Both remain pinned during active work. After termination, intermediate objects expire after 7 days locally or 14 days in the cloud. Uncommitted orphans expire after 24 hours. Explicitly promoted evidence persists.
 
-**OH Surface API v1** defines task control and event replay via `since_seq`. **OH Quota Bridge API v1** defines slot selection, outcome reporting and pool snapshots. Both are open contracts defined internally by o-harness. Neither is an industry standard. [Explore the state machine, SQL and nine message flows](docs/index.html#contracts).
+**OH Surface API v1** defines task control and event replay via `since_seq`. **OH Quota Bridge API v1** defines slot selection, outcome reporting and pool snapshots. Both are open contracts defined internally by o-harness. Neither is an industry standard. [Explore the state machine, SQL and nine message flows](https://leo-good-staff.github.io/o-harness/?lang=en#contracts).
 
 ## 05 · Roadmap and trade-offs
 
@@ -79,4 +79,4 @@ One Task may have several Runs. The immutable Mandate limits paths, gears and sp
 2. **Evidence quality.** Measure the cost of blind tests and how often formatting alone invalidates a source anchor.
 3. **Cloud isolation.** Test concurrent reservations, controller outages and restoration from a sealed cursor. The design trades availability for a hard stop when authority cannot be verified.
 
-[Comparison and glossary](docs/index.html#roadmap) · [MIT license](LICENSE)
+[Comparison and glossary](https://leo-good-staff.github.io/o-harness/?lang=en#roadmap) · [MIT license](LICENSE)
